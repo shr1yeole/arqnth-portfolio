@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface SlideData {
   title: string;
@@ -40,16 +39,6 @@ export default function SplashScreen() {
     }, 6000);
     return () => clearInterval(timer);
   }, []);
-
-  const handleNext = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setCurrentSlide((prev) => (prev + 1) % SLIDES.length);
-  };
-
-  const handlePrev = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setCurrentSlide((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
-  };
 
   const handleScreenClick = () => {
     router.push("/studio");
@@ -92,24 +81,6 @@ export default function SplashScreen() {
             <div className="absolute inset-0 bg-gradient-to-t from-charcoal/40 via-transparent to-charcoal/20 pointer-events-none" />
           </div>
         ))}
-      </div>
-
-      {/* Bottom Center: Prev/Next Carousel Arrows */}
-      <div className="absolute bottom-8 md:bottom-10 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">
-        <button
-          onClick={handlePrev}
-          className="w-10 h-10 bg-charcoal/70 hover:bg-canvas text-canvas hover:text-charcoal flex items-center justify-center transition-colors duration-200 cursor-pointer focus:outline-none"
-          aria-label="Previous image"
-        >
-          <ChevronLeft size={18} />
-        </button>
-        <button
-          onClick={handleNext}
-          className="w-10 h-10 bg-charcoal/70 hover:bg-canvas text-canvas hover:text-charcoal flex items-center justify-center transition-colors duration-200 cursor-pointer focus:outline-none"
-          aria-label="Next image"
-        >
-          <ChevronRight size={18} />
-        </button>
       </div>
     </div>
   );

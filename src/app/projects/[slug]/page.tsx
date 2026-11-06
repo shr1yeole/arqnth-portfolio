@@ -127,6 +127,77 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 </p>
               </div>
             )}
+
+            {/* 03 / Architectural Orthographic Floor Plan Drawing (Stitch Phase 9.4) */}
+            <div className="pt-10 border-t border-border-hairline space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-label-caps text-label-caps uppercase text-charcoal tracking-[0.18em]">
+                  Drawing Ref: GA-PL-02 // Ground Floor Plan &amp; Impluvium Cut
+                </span>
+                <span className="font-label-caps text-label-caps text-muted uppercase tracking-wider text-xs">
+                  Scale 1:100 @ A1
+                </span>
+              </div>
+
+              {/* Vector Architectural Line Drawing Representation */}
+              <div className="w-full aspect-[16/9] bg-canvas border border-border-hairline relative flex items-center justify-center overflow-hidden p-6 shadow-sm">
+                <svg
+                  className="w-full h-full text-charcoal/80 stroke-current fill-none stroke-[0.8]"
+                  viewBox="0 0 800 450"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  {/* Grid background */}
+                  <defs>
+                    <pattern id="arch-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#f0f0f0" strokeWidth="0.5" />
+                    </pattern>
+                  </defs>
+                  <rect width="100%" height="100%" fill="url(#arch-grid)" stroke="none" />
+
+                  {/* Perimeter boundary */}
+                  <rect x="60" y="40" width="680" height="370" stroke="#111111" strokeWidth="1.5" />
+
+                  {/* Thick structural concrete shear walls */}
+                  <rect x="60" y="40" width="180" height="370" fill="#f4f4f2" stroke="#111111" strokeWidth="2" />
+                  <rect x="560" y="40" width="180" height="370" fill="#f4f4f2" stroke="#111111" strokeWidth="2" />
+
+                  {/* Central Courtyard / Impluvium */}
+                  <rect x="290" y="110" width="220" height="230" stroke="#111111" strokeDasharray="4 2" />
+                  <circle cx="400" cy="225" r="45" stroke="#111111" strokeWidth="0.8" />
+                  <circle cx="400" cy="225" r="3" fill="#111111" />
+
+                  {/* Dimension markers and arrows */}
+                  <line x1="60" y1="20" x2="740" y2="20" stroke="#777777" strokeWidth="0.6" />
+                  <line x1="60" y1="15" x2="60" y2="25" stroke="#777777" strokeWidth="0.6" />
+                  <line x1="740" y1="15" x2="740" y2="25" stroke="#777777" strokeWidth="0.6" />
+                  <text x="400" y="15" fill="#777777" fontSize="9" fontFamily="Inter" letterSpacing="2" textAnchor="middle">
+                    34.00 METERS EAST-WEST FACING
+                  </text>
+
+                  {/* Axial Sightlines */}
+                  <line x1="400" y1="40" x2="400" y2="410" stroke="#ba1a1a" strokeWidth="0.75" strokeDasharray="6 4" />
+                  <text x="410" y="70" fill="#ba1a1a" fontSize="8" fontFamily="Inter">
+                    SOLAR NOON MERIDIAN
+                  </text>
+
+                  {/* Room Labels */}
+                  <text x="150" y="225" fill="#111111" fontSize="10" fontFamily="Inter" textAnchor="middle">
+                    THERMAL VAULT
+                  </text>
+                  <text x="650" y="225" fill="#111111" fontSize="10" fontFamily="Inter" textAnchor="middle">
+                    ATELIER CORE
+                  </text>
+                  <text x="400" y="230" fill="#111111" fontSize="9" fontFamily="Inter" textAnchor="middle">
+                    CISTERN
+                  </text>
+                </svg>
+              </div>
+
+              <div className="mt-4 flex flex-wrap items-center justify-between text-muted font-label-caps text-label-caps text-xs">
+                <span>FIGURE 1.1 — PRIMARY CONCRETE EMBANKMENT SHEAR AXIS</span>
+                <span>AUTODESK MONOGRAPH EXPORT // ARQNTH ARCHIVE</span>
+              </div>
+            </div>
           </div>
 
           {/* Right Column: Credits & Technical Register Panel */}

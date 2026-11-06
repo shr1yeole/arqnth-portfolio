@@ -50,11 +50,10 @@ export default function Header({ transparentInitially = false }: HeaderProps) {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 ${
-          scrolled
+        className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 ${scrolled
             ? "bg-background/95 backdrop-blur-sm border-b border-border-hairline shadow-none"
             : "bg-transparent border-b border-transparent"
-        }`}
+          }`}
       >
         <div className="h-20 w-full px-6 md:px-16 flex items-center justify-between">
           {/* Logo & Studio Name */}
@@ -78,11 +77,10 @@ export default function Header({ transparentInitially = false }: HeaderProps) {
                   <Link
                     key={link.name}
                     href={link.href}
-                    className={`font-label-caps text-label-caps uppercase tracking-[0.18em] transition-all duration-200 pb-0.5 ${
-                      active
+                    className={`font-label-caps text-label-caps uppercase tracking-[0.18em] transition-all duration-200 pb-0.5 ${active
                         ? "border-b border-primary text-on-surface opacity-100 font-medium"
                         : "text-on-surface-variant opacity-75 hover:opacity-100 hover:text-on-surface border-b border-transparent"
-                    }`}
+                      }`}
                   >
                     {link.name}
                   </Link>

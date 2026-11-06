@@ -2,9 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { Volume2, VolumeX, ArrowDown, ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
-import ArqnthLogo from "@/components/ui/ArqnthLogo";
+import { Volume2, VolumeX, ArrowDown, ChevronLeft, ChevronRight } from "lucide-react";
 
 interface SlideData {
   title: string;
@@ -158,88 +156,45 @@ export default function SplashScreen() {
         ))}
       </div>
 
-      {/* Top Header Overlay Bar */}
-      <div className="absolute top-0 left-0 right-0 z-30 px-6 md:px-16 pt-8 flex items-center justify-between text-canvas">
-        <div className="flex items-center gap-3">
-          <div className="relative h-7 w-7 flex-shrink-0 flex items-center justify-center">
-            <ArqnthLogo className="h-7 w-7" invert={true} />
-          </div>
-          <span className="font-label-caps text-label-caps uppercase tracking-[0.25em] text-canvas">
-            ArqNTH Designs LLP
-          </span>
-        </div>
-
-        <div className="flex items-center gap-6">
-          <button
-            onClick={toggleAudio}
-            className="flex items-center gap-2 font-label-caps text-label-caps uppercase tracking-[0.15em] text-canvas/80 hover:text-canvas transition-colors focus:outline-none cursor-pointer"
-            aria-label="Toggle ambient atmospheric sound"
-          >
-            {isMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
-            <span className="hidden sm:inline">
-              {isMuted ? "Atmosphere [Mute]" : "Atmosphere [432Hz Live]"}
-            </span>
-          </button>
-          <span className="hidden md:inline font-label-caps text-label-caps text-canvas/50 uppercase tracking-[0.15em]">
-            28.6139° N, 77.2090° E
-          </span>
-        </div>
+      {/* Bottom Bar: Ambient Audio (Bottom Left, icon-only) */}
+      <div className="absolute bottom-8 md:bottom-10 left-6 md:left-16 z-30">
+        <button
+          onClick={toggleAudio}
+          className="w-10 h-10 bg-charcoal/70 hover:bg-canvas text-canvas hover:text-charcoal flex items-center justify-center transition-colors duration-200 cursor-pointer focus:outline-none"
+          aria-label={isMuted ? "Play atmospheric audio" : "Mute atmospheric audio"}
+          title={isMuted ? "Sound Off (Click to activate)" : "Sound On (Click to mute)"}
+        >
+          {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+        </button>
       </div>
 
-      {/* Main Center Content */}
-      <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center pointer-events-none">
-        <span className="font-label-caps text-label-caps tracking-[0.35em] uppercase text-canvas/70 mb-4 block">
-          Architectural Monograph &amp; Spatial Practice
-        </span>
-        <h1 className="font-headline text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-normal text-canvas tracking-tight max-w-5xl leading-[1.08] mb-6">
-          Architecture as a Dialogue Between Light, Mass, &amp; Stillness.
-        </h1>
-        <div className="w-16 h-[1px] bg-canvas/40 mb-8" />
-        <p className="font-body text-canvas/80 text-sm md:text-base max-w-xl font-light tracking-wide">
-          Radical minimalism, monolithic thermal equilibrium, and permanent structural materials across the Indian subcontinent.
-        </p>
+      {/* Bottom Center: Prev/Next Carousel Arrows */}
+      <div className="absolute bottom-8 md:bottom-10 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">
+        <button
+          onClick={handlePrev}
+          className="w-10 h-10 bg-charcoal/70 hover:bg-canvas text-canvas hover:text-charcoal flex items-center justify-center transition-colors duration-200 cursor-pointer focus:outline-none"
+          aria-label="Previous plate"
+        >
+          <ChevronLeft size={18} />
+        </button>
+        <button
+          onClick={handleNext}
+          className="w-10 h-10 bg-charcoal/70 hover:bg-canvas text-canvas hover:text-charcoal flex items-center justify-center transition-colors duration-200 cursor-pointer focus:outline-none"
+          aria-label="Next plate"
+        >
+          <ChevronRight size={18} />
+        </button>
       </div>
 
-      {/* Bottom Bar: Slide Info, Scrub Controls & Enter Studio */}
-      <div className="absolute bottom-0 left-0 right-0 z-30 px-6 md:px-16 pb-10 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 text-canvas">
-        {/* Slide Counter & Location */}
-        <div className="space-y-1">
-          <div className="font-label-caps text-label-caps uppercase tracking-[0.2em] text-canvas">
-            {SLIDES[currentSlide].title}
-          </div>
-          <div className="font-label-caps text-[0.625rem] tracking-[0.15em] text-canvas/60 uppercase">
-            {SLIDES[currentSlide].location}
-          </div>
-        </div>
-
-        {/* Carousel Prev/Next Buttons */}
-        <div className="flex items-center gap-2">
-          <button
-            onClick={handlePrev}
-            className="w-10 h-10 bg-charcoal/70 hover:bg-canvas hover:text-charcoal flex items-center justify-center transition-colors duration-200 cursor-pointer focus:outline-none"
-            aria-label="Previous plate"
-          >
-            <ChevronLeft size={18} />
-          </button>
-          <button
-            onClick={handleNext}
-            className="w-10 h-10 bg-charcoal/70 hover:bg-canvas hover:text-charcoal flex items-center justify-center transition-colors duration-200 cursor-pointer focus:outline-none"
-            aria-label="Next plate"
-          >
-            <ChevronRight size={18} />
-          </button>
-        </div>
-
-        {/* Enter Studio CTA */}
-        <div className="flex items-center gap-4">
-          <button
-            onClick={scrollToOverview}
-            className="group flex items-center gap-3 px-6 py-3 bg-canvas text-charcoal hover:bg-primary-fixed transition-colors duration-200 font-label-caps text-label-caps uppercase tracking-[0.2em] cursor-pointer"
-          >
-            <span>ENTER STUDIO</span>
-            <ArrowDown size={14} className="group-hover:translate-y-0.5 transition-transform duration-200" />
-          </button>
-        </div>
+      {/* Bottom Right: Enter Studio CTA */}
+      <div className="absolute bottom-8 md:bottom-10 right-6 md:right-16 z-30">
+        <button
+          onClick={scrollToOverview}
+          className="group flex items-center gap-3 px-6 py-3 bg-canvas text-charcoal hover:bg-primary-fixed transition-colors duration-200 font-label-caps text-label-caps uppercase tracking-[0.2em] cursor-pointer shadow-lg"
+        >
+          <span>ENTER STUDIO</span>
+          <ArrowDown size={14} className="group-hover:translate-y-0.5 transition-transform duration-200" />
+        </button>
       </div>
     </div>
   );

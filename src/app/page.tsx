@@ -2,15 +2,11 @@ import Link from "next/link";
 import Image from "next/image";
 import SplashScreen from "@/components/home/SplashScreen";
 import Footer from "@/components/layout/Footer";
-import Header from "@/components/layout/Header";
 import { ArrowUpRight, ArrowUp } from "lucide-react";
 
 export default function Home() {
   return (
     <main className="min-h-screen bg-background">
-      {/* Header over page */}
-      <Header transparentInitially={true} />
-
       {/* Opening Splash Experience (Phase 5) */}
       <SplashScreen />
 

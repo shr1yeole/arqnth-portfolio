@@ -59,7 +59,7 @@ export default function Header({ transparentInitially = false }: HeaderProps) {
           {/* Studio Logo Only */}
           <div className="flex items-center">
             <Link href="/" className="flex items-center group py-2" aria-label="Home">
-              <ArqnthLogo className="h-11 w-11 md:h-12 md:w-12" />
+              <ArqnthLogo className="h-14 md:h-16 w-auto" />
             </Link>
           </div>
 

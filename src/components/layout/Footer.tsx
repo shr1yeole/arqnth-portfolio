@@ -10,7 +10,7 @@ export default function Footer() {
           <div className="md:col-span-4 flex flex-col justify-between space-y-4">
             <div className="space-y-4">
               <Link href="/" className="inline-block" aria-label="Home">
-                <ArqnthLogo className="h-14 w-14" />
+                <ArqnthLogo className="h-20 md:h-24 w-auto" />
               </Link>
               <p className="font-body-md text-body-md text-on-surface-variant max-w-sm">
                 Architectural monograph, tectonic research, and spatial practice rooted in permanence and environmental discipline.

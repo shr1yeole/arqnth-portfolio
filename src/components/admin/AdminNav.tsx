@@ -32,7 +32,7 @@ export default function AdminNav() {
         {/* Studio Admin Header */}
         <div className="space-y-3">
           <Link href="/" className="inline-block" aria-label="Return to website">
-            <ArqnthLogo className="h-10 w-10" invert={true} />
+            <ArqnthLogo className="h-14 w-auto" invert={true} />
           </Link>
           <h2 className="font-headline text-xl text-canvas">Atelier Console</h2>
         </div>

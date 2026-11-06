@@ -65,7 +65,7 @@ export default function AdminLoginPage() {
       <div className="max-w-md w-full mx-auto bg-surface-container-high/10 p-8 sm:p-12 border border-border-hairline/20 space-y-8">
         <div>
           <div className="mb-6">
-            <ArqnthLogo className="h-12 w-auto" invert={true} />
+            <ArqnthLogo className="h-14 w-14" invert={true} />
           </div>
           <h1 className="font-headline text-3xl text-canvas">Atelier Admin Access</h1>
           <p className="font-body text-xs text-canvas/70 font-light mt-2 leading-relaxed">

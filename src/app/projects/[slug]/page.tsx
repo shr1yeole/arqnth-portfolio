@@ -1,0 +1,289 @@
+import { Metadata } from "next";
+import { notFound } from "next/navigation";
+import Image from "next/image";
+import Link from "next/link";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import DepthRunway from "@/components/projects/DepthRunway";
+import { getProjectBySlug, getProjects } from "@/lib/supabase/db";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+
+interface PageProps {
+  params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const project = await getProjectBySlug(slug);
+
+  if (!project) {
+    return {
+      title: "Project Not Found",
+    };
+  }
+
+  return {
+    title: `${project.title} — ArqNTH Designs LLP`,
+    description: project.short_description || project.description.slice(0, 160),
+    openGraph: {
+      title: `${project.title} | ArqNTH Designs LLP`,
+      description: project.short_description || project.description.slice(0, 160),
+      images: [{ url: project.cover_image, width: 1200, height: 630, alt: project.title }],
+    },
+  };
+}
+
+export default async function ProjectDetailPage({ params }: PageProps) {
+  const { slug } = await params;
+  const project = await getProjectBySlug(slug);
+
+  if (!project) {
+    notFound();
+  }
+
+  const allProjects = await getProjects();
+  const relatedProjects = allProjects.filter((p) => p.slug !== project.slug).slice(0, 3);
+
+  // Fallback gallery images if project has only cover image
+  const galleryPlates =
+    project.gallery_images && project.gallery_images.length > 0
+      ? project.gallery_images
+      : [{ url: project.cover_image, title: project.title, caption: project.description }];
+
+  return (
+    <main className="min-h-screen bg-background text-on-surface">
+      <Header transparentInitially={false} />
+
+      {/* Top Breadcrumb & Project Header */}
+      <div className="w-full px-6 md:px-16 pt-28 pb-8 border-b border-border-hairline">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-2 font-label-caps text-label-caps uppercase tracking-[0.2em] text-muted hover:text-charcoal transition-colors"
+          >
+            <ArrowLeft size={13} />
+            <span>Return to Projects Register</span>
+          </Link>
+          <div className="font-label-caps text-label-caps uppercase tracking-widest text-muted">
+            Monograph Entry // {project.year}
+          </div>
+        </div>
+
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 pt-4">
+          <div>
+            <span className="font-label-caps text-label-caps uppercase tracking-[0.25em] text-muted block mb-2">
+              {project.location} • {project.project_type}
+            </span>
+            <h1 className="font-headline text-3xl sm:text-5xl md:text-6xl font-normal text-charcoal tracking-tight">
+              {project.title}
+            </h1>
+          </div>
+          {project.area && (
+            <div className="text-right">
+              <span className="font-label-caps text-label-caps text-muted uppercase tracking-widest block">
+                Total Enclosed Area
+              </span>
+              <span className="font-headline text-xl text-charcoal">{project.area}</span>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* PHASE 9.1 & 9.2: 3D DEPTH RUNWAY ENGINE */}
+      <DepthRunway plates={galleryPlates} projectTitle={project.title} />
+
+      {/* PHASE 9.3: ARCHITECTURAL DOSSIER & SPECIFICATIONS */}
+      <section className="w-full px-6 md:px-16 py-20 md:py-28 bg-canvas border-b border-border-hairline">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-gutter">
+          {/* Left Column: Project Narrative & Concept */}
+          <div className="md:col-span-8 space-y-10">
+            <div>
+              <span className="font-label-caps text-label-caps uppercase tracking-[0.25em] text-muted block mb-3">
+                01 / Curatorial Brief
+              </span>
+              <h2 className="font-headline text-2xl md:text-4xl text-charcoal mb-6 leading-snug">
+                {project.short_description || project.title}
+              </h2>
+              <div className="w-16 h-[1px] bg-charcoal mb-8" />
+              <p className="font-body text-base md:text-lg text-on-surface-variant font-light leading-relaxed whitespace-pre-line">
+                {project.description}
+              </p>
+            </div>
+
+            {project.design_approach && (
+              <div className="pt-8 border-t border-border-hairline space-y-4">
+                <span className="font-label-caps text-label-caps uppercase tracking-[0.25em] text-muted block">
+                  02 / Tectonic Approach &amp; Climate Strategy
+                </span>
+                <p className="font-body text-sm md:text-base text-on-surface-variant font-light leading-relaxed">
+                  {project.design_approach}
+                </p>
+              </div>
+            )}
+          </div>
+
+          {/* Right Column: Credits & Technical Register Panel */}
+          <div className="md:col-span-4 bg-surface-alt p-8 md:p-10 border border-border-hairline space-y-8">
+            <div>
+              <span className="font-label-caps text-label-caps uppercase tracking-[0.2em] text-muted block mb-2">
+                Monograph Index
+              </span>
+              <h3 className="font-headline text-xl text-charcoal">Architectural Credits</h3>
+            </div>
+
+            <div className="space-y-4 font-body text-xs">
+              <div className="pb-3 border-b border-border-hairline">
+                <span className="font-label-caps text-label-caps uppercase tracking-widest text-muted block mb-1">
+                  Principal Architect
+                </span>
+                <span className="font-medium text-charcoal">
+                  {project.credits?.principal_architect || "Nitin Nathani, AIA, IIA"}
+                </span>
+              </div>
+
+              <div className="pb-3 border-b border-border-hairline">
+                <span className="font-label-caps text-label-caps uppercase tracking-widest text-muted block mb-1">
+                  Lead Designer &amp; Details
+                </span>
+                <span className="font-medium text-charcoal">
+                  {project.credits?.lead_designer || "Aarohi Tandon, IIA"}
+                </span>
+              </div>
+
+              <div className="pb-3 border-b border-border-hairline">
+                <span className="font-label-caps text-label-caps uppercase tracking-widest text-muted block mb-1">
+                  Structural Engineering
+                </span>
+                <span className="font-medium text-charcoal">
+                  {project.credits?.structural_engineer || "Er. Vikramaditya Shah & Partners"}
+                </span>
+              </div>
+
+              <div className="pb-3 border-b border-border-hairline">
+                <span className="font-label-caps text-label-caps uppercase tracking-widest text-muted block mb-1">
+                  Landscape Collaborator
+                </span>
+                <span className="font-medium text-charcoal">
+                  {project.credits?.landscape_collaborator || "Studio Vana"}
+                </span>
+              </div>
+
+              <div>
+                <span className="font-label-caps text-label-caps uppercase tracking-widest text-muted block mb-1">
+                  Photography
+                </span>
+                <span className="font-medium text-charcoal">
+                  {project.credits?.photography || "Studio ArqNTH"}
+                </span>
+              </div>
+            </div>
+
+            <div className="pt-6 border-t border-border-hairline">
+              <Link
+                href="/contact-career"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 bg-charcoal text-canvas hover:bg-graphite transition-colors font-label-caps text-label-caps uppercase tracking-[0.2em]"
+              >
+                <span>Commission Inquiry</span>
+                <ArrowUpRight size={13} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* PHASE 9.4: TACTILE MATERIALITY & SPECIMEN REGISTER */}
+      {project.additional_content?.materials && (
+        <section className="w-full px-6 md:px-16 py-20 md:py-28 bg-surface-alt border-b border-border-hairline">
+          <div className="max-w-3xl mb-16">
+            <span className="font-label-caps text-label-caps uppercase tracking-[0.25em] text-muted block mb-2">
+              Tectonic Materiality
+            </span>
+            <h2 className="font-headline text-3xl md:text-5xl text-charcoal mb-4">
+              Tactile Materiality &amp; Specimen Register
+            </h2>
+            <p className="font-body text-sm text-on-surface-variant font-light leading-relaxed">
+              Every material utilized in {project.title} is specified according to strict mineral provenance, structural load capacity, and natural weathering characteristics.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+            {project.additional_content.materials.map((mat) => (
+              <div
+                key={mat.name}
+                className="bg-canvas p-6 border border-border-hairline flex flex-col justify-between"
+              >
+                <div>
+                  <span className="font-label-caps text-label-caps uppercase tracking-widest text-muted block mb-4">
+                    {mat.origin}
+                  </span>
+                  <h3 className="font-headline text-xl text-charcoal mb-2">{mat.name}</h3>
+                  <div className="text-xs text-muted font-label-caps uppercase tracking-wide mb-4">
+                    Finish: {mat.finish}
+                  </div>
+                </div>
+                <p className="font-body text-xs text-on-surface-variant font-light leading-relaxed pt-4 border-t border-border-hairline">
+                  {mat.spec}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* PHASE 9.5: RELATED MONOGRAPHS IN REGISTER */}
+      {relatedProjects.length > 0 && (
+        <section className="w-full px-6 md:px-16 py-24 md:py-32 bg-canvas">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-16 gap-6">
+            <div>
+              <span className="font-label-caps text-label-caps uppercase tracking-[0.25em] text-muted block mb-2">
+                Comparative Studies
+              </span>
+              <h2 className="font-headline text-3xl md:text-4xl text-charcoal">
+                Related Monographs in the Register
+              </h2>
+            </div>
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-2 font-label-caps text-label-caps uppercase tracking-[0.2em] text-charcoal hover:text-muted transition-colors group"
+            >
+              <span>Explore Complete Archive</span>
+              <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {relatedProjects.map((rel) => (
+              <Link
+                key={rel.id}
+                href={`/projects/${rel.slug}`}
+                className="group flex flex-col space-y-4"
+              >
+                <div className="relative w-full aspect-[16/10] bg-surface-container overflow-hidden border border-border-hairline">
+                  <Image
+                    src={rel.cover_image}
+                    alt={rel.title}
+                    fill
+                    className="object-cover grayscale contrast-125 group-hover:scale-105 transition-transform duration-700"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                  />
+                </div>
+                <div className="flex justify-between items-baseline pt-1">
+                  <h3 className="font-headline text-xl text-charcoal group-hover:text-muted transition-colors">
+                    {rel.title}
+                  </h3>
+                  <span className="font-label-caps text-label-caps text-muted">{rel.year}</span>
+                </div>
+                <p className="font-label-caps text-label-caps text-muted uppercase tracking-wider">
+                  {rel.location} • {rel.project_type}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <Footer />
+    </main>
+  );
+}
+

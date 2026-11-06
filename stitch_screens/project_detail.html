@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>ArqNTH Designs LLP — Architectural Practice</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Playfair+Display:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-surface": "#1a1c1b", "outline-variant": "#c4c7c7", "graphite": "#444444", "on-secondary-fixed": "#1b1c1c", "on-secondary-container": "#646464", "inverse-primary": "#c8c6c5", "tertiary-container": "#1d1b1a", "on-surface-variant": "#444748", "charcoal": "#111111", "on-background": "#1a1c1b", "on-error-container": "#93000a", "on-tertiary-fixed-variant": "#484645", "surface-container-highest": "#e2e3e1", "inverse-text": "#FFFFFF", "inverse-on-surface": "#f1f1ef", "primary-fixed-dim": "#c8c6c5", "tertiary-fixed-dim": "#cac6c3", "on-secondary-fixed-variant": "#464747", "primary-fixed": "#e5e2e1", "error": "#ba1a1a", "error-container": "#ffdad6", "surface-tint": "#5f5e5e", "tertiary-fixed": "#e6e1df", "primary-container": "#1c1b1b", "surface-dim": "#dadad8", "on-secondary": "#ffffff", "surface": "#f9f9f7", "on-tertiary-container": "#868381", "surface-container": "#eeeeec", "on-primary": "#ffffff", "surface-container-high": "#e8e8e6", "inverse-surface": "#2f3130", "on-tertiary": "#ffffff", "on-primary-fixed-variant": "#474646", "on-tertiary-fixed": "#1d1b1a", "on-error": "#ffffff", "surface-container-lowest": "#ffffff", "secondary": "#5e5e5e", "background": "#f9f9f7", "border-hairline": "#E5E5E5", "on-primary-fixed": "#1c1b1b", "surface-bright": "#f9f9f7", "surface-alt": "#F5F5F3", "canvas": "#FFFFFF", "muted": "#777777", "on-primary-container": "#858383", "secondary-fixed": "#e3e2e2", "secondary-fixed-dim": "#c7c6c6", "outline": "#747878", "surface-container-low": "#f4f4f2", "secondary-container": "#e3e2e2", "inverse-canvas": "#111111", "primary": "#000000", "tertiary": "#000000", "surface-variant": "#e2e3e1" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin": "4rem", "space-xl": "8rem", "gutter-mobile": "1rem", "gutter": "2rem", "space-lg": "4rem", "space-sm": "1rem", "space-md": "2rem", "margin-mobile": "1.5rem", "space-xs": "0.5rem" }, "fontFamily": { "headline-md": [ "Playfair Display" ], "headline-lg": [ "Playfair Display" ], "body-md": [ "Inter" ], "headline-lg-mobile": [ "Playfair Display" ], "headline-md-mobile": [ "Playfair Display" ], "title-md": [ "Inter" ], "label-md": [ "Inter" ], "display-hero-mobile": [ "Playfair Display" ], "display-hero": [ "Playfair Display" ], "headline-sm": [ "Playfair Display" ], "body-lg": [ "Inter" ], "label-caps": [ "Inter" ] }, "fontSize": { "headline-md": [ "2.25rem", { "lineHeight": "2.625rem", "letterSpacing": "0em", "fontWeight": "400" } ], "headline-lg": [ "3.5rem", { "lineHeight": "3.75rem", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "body-md": [ "0.9375rem", { "lineHeight": "1.625rem", "letterSpacing": "0.01em", "fontWeight": "300" } ], "headline-lg-mobile": [ "2.25rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "headline-md-mobile": [ "1.75rem", { "lineHeight": "2rem", "letterSpacing": "0em", "fontWeight": "400" } ], "title-md": [ "1.125rem", { "lineHeight": "1.625rem", "letterSpacing": "0em", "fontWeight": "500" } ], "label-md": [ "0.8125rem", { "lineHeight": "1.125rem", "letterSpacing": "0.05em", "fontWeight": "400" } ], "display-hero-mobile": [ "3rem", { "lineHeight": "3.25rem", "letterSpacing": "-0.01em", "fontWeight": "400" } ], "display-hero": [ "5rem", { "lineHeight": "5.25rem", "letterSpacing": "-0.02em", "fontWeight": "400" } ], "headline-sm": [ "1.5rem", { "lineHeight": "1.875rem", "letterSpacing": "0em", "fontWeight": "400" } ], "body-lg": [ "1.125rem", { "lineHeight": "1.875rem", "letterSpacing": "0em", "fontWeight": "300" } ], "label-caps": [ "0.6875rem", { "lineHeight": "1rem", "letterSpacing": "0.15em", "fontWeight": "500" } ] } } } };</script></head><body class="bg-canvas font-body-md text-on-surface antialiased selection:bg-charcoal selection:text-inverse-text"><header class="fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 pointer-events-none"><div class="h-20 w-full px-6 md:px-16 flex items-center justify-between pointer-events-auto"><div class="flex items-center gap-4"><img alt="ArqNTH Designs Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1V3drCV59RrALdxPthIvo6KaytXDR8PVrkcr9XJouR8biwMJKqB6jtWuIaZ9af4w7GwF3wd9k6OATNMEMSoBUEzxMSrPxAhRhgkhkcvyJY65Wxz5ec2XwH5D2Vkia4TUajb4zDfF1B3iW05g0W-RokhXxV5YcpB2oGiCe9rDHwTMJQUdQaFbQjGrl05QdWbKOP3XhsI7hiRNwJoFjaPRTd3Jx7En6JX8QmShfwiWT9bLQ"/><a class="font-label-caps text-label-caps uppercase tracking-[0.2em] text-on-surface hover:text-charcoal transition-opacity duration-200" data-path="projects" href="#">ArqNTH Designs LLP</a></div><div class="flex items-center gap-10"><nav class="hidden md:flex items-center gap-8 lg:gap-10" data-active-classes="border-b border-primary text-on-surface opacity-100"><a class="font-label-caps text-label-caps uppercase tracking-[0.18em] text-on-surface-variant opacity-75 hover:opacity-100 hover:text-on-surface transition-all duration-200 pb-0.5" data-path="studio" href="#">Studio</a><a class="font-label-caps text-label-caps uppercase tracking-[0.18em] text-on-surface-variant opacity-75 hover:opacity-100 hover:text-on-surface transition-all duration-200 pb-0.5" data-path="projects" href="#">Projects</a><a class="font-label-caps text-label-caps uppercase tracking-[0.18em] text-on-surface-variant opacity-75 hover:opacity-100 hover:text-on-surface transition-all duration-200 pb-0.5" data-path="news" href="#">News</a><a class="font-label-caps text-label-caps uppercase tracking-[0.18em] text-on-surface-variant opacity-75 hover:opacity-100 hover:text-on-surface transition-all duration-200 pb-0.5" data-path="contact-and-career" href="#">Contact + Career</a></nav><div class="flex items-center gap-4"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="w-full pt-20 bg-canvas min-h-screen"><div class="flex flex-col w-full">
+<!-- TOP SUB-HEADER: MONOGRAPH CATALOG BAR -->
+<section class="w-full bg-canvas px-6 md:px-16 py-4 flex flex-wrap items-center justify-between gap-4 border-b border-border-hairline">
+<div class="flex items-center gap-6">
+<a class="font-label-caps text-label-caps uppercase text-charcoal hover:text-muted transition-colors flex items-center gap-2 group" href="#">
+<span class="material-symbols-outlined text-[14px] group-hover:-translate-x-1 transition-transform">arrow_left_alt</span>
+<span>Return to Monograph Register (Projects)</span>
+</a>
+<span class="text-border-hairline hidden sm:inline">|</span>
+<span class="font-label-caps text-label-caps uppercase text-muted tracking-[0.2em] hidden sm:inline">
+        Plate No. 01 // Residential Monograph
+      </span>
+</div>
+<div class="flex items-center gap-6">
+<span class="font-label-caps text-label-caps text-muted uppercase tracking-[0.15em] hidden lg:inline">
+        Coordinates: 28.5355° N, 77.2612° E
+      </span>
+<button class="font-label-caps text-label-caps uppercase text-charcoal flex items-center gap-2 tracking-[0.15em] hover:text-muted transition-colors" id="audio-toggle">
+<span class="material-symbols-outlined text-[15px]" id="audio-icon">volume_off</span>
+<span id="audio-label">Atmosphere: Arid Courtyard Wind [Mute]</span>
+</button>
+</div>
+</section>
+<!-- SPLIT STAGE: PERSPECTIVE GALLERY (70%) + INDEPENDENT DOSSIER (30%) -->
+<section class="w-full h-auto lg:h-[calc(100vh-8.5rem)] min-h-[640px] flex flex-col lg:flex-row bg-canvas overflow-hidden">
+<!-- 70% DEPTH PERSPECTIVE GALLERY RUNWAY -->
+<div class="w-full lg:w-[70%] h-[580px] lg:h-full relative bg-surface-alt flex flex-col justify-between overflow-hidden select-none" id="runway-container">
+<!-- Top Subtle Stage Index Overlay -->
+<div class="absolute top-6 left-6 md:left-12 right-6 md:right-12 z-40 flex items-center justify-between pointer-events-none">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 rounded-full bg-charcoal inline-block animate-pulse"></span>
+<span class="font-label-caps text-label-caps uppercase text-charcoal tracking-[0.2em]">Spatial Runway Perspective • Stereotomic Trajectory</span>
+</div>
+<div class="font-label-caps text-label-caps text-muted uppercase tracking-[0.15em] hidden md:block">
+          Interactive Depth Matrix [Z-Shift]
+        </div>
+</div>
+<!-- 3D Perspective Stage Container -->
+<div class="w-full h-full relative flex items-center justify-center cursor-grab active:cursor-grabbing" id="perspective-stage" style="perspective: 1200px; transform-style: preserve-3d;">
+<!-- PLATE 01 -->
+<div class="depth-card absolute w-[82%] sm:w-[68%] md:w-[62%] max-w-[720px] aspect-[4/3] sm:aspect-[16/10] bg-surface-container shadow-2xl transition-all duration-700 ease-out origin-center cursor-pointer" data-index="0">
+<div class="relative w-full h-full overflow-hidden bg-charcoal group">
+<img class="w-full h-full object-cover grayscale contrast-125 brightness-95 group-hover:scale-105 transition-transform duration-700" data-alt="Architectural photograph of a massive raw board-formed concrete entrance portal with deep chiseled reveals, casting razor-sharp diagonal shadows under blazing arid sunlight, muted warm grey tones, minimalist monolithic brutalism in South Delhi." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1jBr-y3v5ADJnd0DOvuA1Di2Mq7szUobm6h-YBhxa4UmFA6YQF38NBlRb56JL9Yar5fEc_enkdQOciYE4d9JV2UiFEXj7_V903se6uSNSyF6BquzDDjoDlS3LjGLyvFUi2MfutPT7KwOTShK2K_r_TxqizYjHgUoxY2BVHR_14Wu2Rw2KLLY1b5LdyRb-3UbTTLq9oOzSAbDARBnwOqRQ31epjmbPPaUXa0BnNPco"/>
+<div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-6 left-6 right-6 flex items-end justify-between text-inverse-text">
+<div>
+<span class="font-label-caps text-label-caps uppercase text-inverse-text/70 tracking-[0.2em] block">Plate 01 // Exterior Portal</span>
+<h3 class="font-headline-sm text-headline-sm text-inverse-text mt-1">The Chiseled Entrance Portal &amp; Cast Shadow</h3>
+</div>
+<span class="font-label-caps text-label-caps tracking-[0.2em] text-inverse-text/70 uppercase">Elevation Axis</span>
+</div>
+</div>
+</div>
+<!-- PLATE 02 -->
+<div class="depth-card absolute w-[82%] sm:w-[68%] md:w-[62%] max-w-[720px] aspect-[4/3] sm:aspect-[16/10] bg-surface-container shadow-2xl transition-all duration-700 ease-out origin-center cursor-pointer" data-index="1">
+<div class="relative w-full h-full overflow-hidden bg-charcoal group">
+<img class="w-full h-full object-cover grayscale contrast-125 brightness-90 group-hover:scale-105 transition-transform duration-700" data-alt="Underground architectural view of a minimalist subterranean water cistern and thermal cooling labyrinth with still dark water reflecting monolithic concrete piers, soft raking skylight, deep shadows, atmospheric architectural photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCG6wjQJ5N-jWTOC2hAF6oNTFqqIhf8aLj3WeJiA_ExQPsVPD3Fa1jW9hpc3r8RInyLZXqxxaOcaWBgQ4nLVpNqkCOqPVHx4GfHU6OhwDC6Xtfi36iYu-J6SBDAArP-X_Se8zF8wg2F3uQQ-Kaqyx7rMwHTANBugVdo9O1qcYVowcm_GWAGYJJSWFZlR0R0F15wyMBTMN4UC9t_AoSIG28Cje3ig1rwO__c9PWb_J5a"/>
+<div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-6 left-6 right-6 flex items-end justify-between text-inverse-text">
+<div>
+<span class="font-label-caps text-label-caps uppercase text-inverse-text/70 tracking-[0.2em] block">Plate 02 // Sub-Ground</span>
+<h3 class="font-headline-sm text-headline-sm text-inverse-text mt-1">The Thermal Labyrinth &amp; Subterranean Cistern</h3>
+</div>
+<span class="font-label-caps text-label-caps tracking-[0.2em] text-inverse-text/70 uppercase">-3.80m Datum</span>
+</div>
+</div>
+</div>
+<!-- PLATE 03 -->
+<div class="depth-card absolute w-[82%] sm:w-[68%] md:w-[62%] max-w-[720px] aspect-[4/3] sm:aspect-[16/10] bg-surface-container shadow-2xl transition-all duration-700 ease-out origin-center cursor-pointer" data-index="2">
+<div class="relative w-full h-full overflow-hidden bg-charcoal group">
+<img class="w-full h-full object-cover grayscale contrast-125 brightness-95 group-hover:scale-105 transition-transform duration-700" data-alt="Sunken interior courtyard with towering board-formed concrete cantilevered canopies filtering bright zenithal sunlight onto honed grey stone paving with a singular native acacia tree, architectural simplicity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiVI1ERoVaXFFT557cPnrQoCMfaYt_IFDNIR7209Jrsp6-CfugrMkRKF43YAsYcdgsfUhFOXqSHdut_HQE_tQwErS4GvCqlK-bRZl8940ENrj9xwhp4yJTmShbk41zAPw32MAlTujUDWBlinUugni9A51PCaVg0Guryr53jGe0jzEMGAX-KuCIBBsda-QC5lSr0aqz_aPzyMoFH7rphtRSpKyCSOKe4u_5kcoW7kdl"/>
+<div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-6 left-6 right-6 flex items-end justify-between text-inverse-text">
+<div>
+<span class="font-label-caps text-label-caps uppercase text-inverse-text/70 tracking-[0.2em] block">Plate 03 // Light Well</span>
+<h3 class="font-headline-sm text-headline-sm text-inverse-text mt-1">Board-Formed Concrete Canopy &amp; Courtyard Light</h3>
+</div>
+<span class="font-label-caps text-label-caps tracking-[0.2em] text-inverse-text/70 uppercase">Impluvium</span>
+</div>
+</div>
+</div>
+<!-- PLATE 04 -->
+<div class="depth-card absolute w-[82%] sm:w-[68%] md:w-[62%] max-w-[720px] aspect-[4/3] sm:aspect-[16/10] bg-surface-container shadow-2xl transition-all duration-700 ease-out origin-center cursor-pointer" data-index="3">
+<div class="relative w-full h-full overflow-hidden bg-charcoal group">
+<img class="w-full h-full object-cover grayscale contrast-125 brightness-90 group-hover:scale-105 transition-transform duration-700" data-alt="Macro architectural detail of monolithic reclaimed teak wood joinery meeting polished dark grey Kota stone flooring, hairline shadow gap detail, tactile architectural craft and precision craftsmanship." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiL7vy5-iRnWOzerjW59UaLpjMu8ltq1yPfW3dnYSmtLga2q80XEPNMT2Ne3y9TDxC7DbBttzw3nWdhuF3FNKbTibEB8LKotkYBqldNN9WT0WimsIcPdD9BIPbPkJ4CH-pVLpFE_WYYwnmOLMRgoEvUOkjkmp3Q3LPkjjyquKX36wi--IAdoGwAG7FuaMKDZQQGs3B23EaxoFWmznFkwCSeTN2rhwoR3SHKa6zxEn4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-6 left-6 right-6 flex items-end justify-between text-inverse-text">
+<div>
+<span class="font-label-caps text-label-caps uppercase text-inverse-text/70 tracking-[0.2em] block">Plate 04 // Tectonic Join</span>
+<h3 class="font-headline-sm text-headline-sm text-inverse-text mt-1">Monolithic Teak &amp; Polished Kota Joinery</h3>
+</div>
+<span class="font-label-caps text-label-caps tracking-[0.2em] text-inverse-text/70 uppercase">Detail 1:1</span>
+</div>
+</div>
+</div>
+<!-- PLATE 05 -->
+<div class="depth-card absolute w-[82%] sm:w-[68%] md:w-[62%] max-w-[720px] aspect-[4/3] sm:aspect-[16/10] bg-surface-container shadow-2xl transition-all duration-700 ease-out origin-center cursor-pointer" data-index="4">
+<div class="relative w-full h-full overflow-hidden bg-charcoal group">
+<img class="w-full h-full object-cover grayscale contrast-200 brightness-105 group-hover:scale-105 transition-transform duration-700" data-alt="Crisp black and white architectural axonometric section rendering of a geometric residential compound with subterranean voids, light shafts, and solid concrete volumetric masses on pure white plane." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoBiH2INvVFxL-Cr6g4gA__W2sIJ2EQ2v0NIT_KqPb0YuV137tK7t6DQ0h1dAVXSyJTYsCDuimztzCIv9W2kdfEPbXz-OL2n-GZOvviGxidiMvvCN7g6dUHIyxpNZYPprVfueAq97k-ObY7hwK45JWbh8EmMxonMk6dmQsVIzuM9kLCdsGjLcohl8A02sZzWJzLL6BfAK_8y0qKi-fGioxkozvE-uq0e5c3UEo0dIo"/>
+<div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-6 left-6 right-6 flex items-end justify-between text-inverse-text">
+<div>
+<span class="font-label-caps text-label-caps uppercase text-inverse-text/70 tracking-[0.2em] block">Plate 05 // Orthographic</span>
+<h3 class="font-headline-sm text-headline-sm text-inverse-text mt-1">Tectonic Axonometric Section &amp; Massing</h3>
+</div>
+<span class="font-label-caps text-label-caps tracking-[0.2em] text-inverse-text/70 uppercase">Isometric 30°</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Runway Interactive Controls Footer -->
+<div class="p-6 md:px-12 md:py-8 z-40 bg-gradient-to-t from-canvas via-canvas/90 to-transparent flex flex-wrap items-center justify-between gap-6">
+<div class="flex items-center gap-6">
+<div class="flex items-baseline gap-2">
+<span class="font-display-hero text-headline-md text-charcoal leading-none" id="plate-counter-current">01</span>
+<span class="font-label-caps text-label-caps text-muted uppercase">/ 05</span>
+</div>
+<div class="w-24 sm:w-36 h-[2px] bg-border-hairline relative overflow-hidden">
+<div class="absolute top-0 left-0 bottom-0 bg-charcoal transition-all duration-500 w-[20%]" id="runway-progress-bar"></div>
+</div>
+<div class="hidden sm:flex flex-col">
+<span class="font-label-caps text-label-caps uppercase tracking-[0.15em] text-charcoal">Spatial Navigation</span>
+<span class="font-label-caps text-label-caps text-muted uppercase tracking-[0.1em]">Drag or scroll runway to shift plane</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="hidden md:block font-label-caps text-label-caps text-muted uppercase tracking-[0.18em] mr-4">
+            [ ← / → Arrow Keys ]
+          </div>
+<button aria-label="Previous plate" class="w-11 h-11 border border-charcoal text-charcoal hover:bg-charcoal hover:text-inverse-text transition-colors flex items-center justify-center" id="btn-prev">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+</button>
+<button aria-label="Next plate" class="w-11 h-11 border border-charcoal text-charcoal hover:bg-charcoal hover:text-inverse-text transition-colors flex items-center justify-center" id="btn-next">
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 30% DEDICATED PROJECT DOSSIER PANEL -->
+<div class="w-full lg:w-[30%] h-auto lg:h-full border-t lg:border-t-0 lg:border-l border-border-hairline bg-canvas flex flex-col overflow-y-auto" style="scrollbar-width: thin; scrollbar-color: #c4c7c7 transparent;">
+<div class="p-6 md:p-10 flex flex-col space-y-8">
+<!-- Dossier Top Identification -->
+<div class="space-y-3 pb-6 border-b border-border-hairline">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase tracking-[0.2em] text-muted">Architectural Monograph</span>
+<span class="font-label-caps text-label-caps uppercase px-2 py-0.5 bg-surface-container text-charcoal">Registered 2022</span>
+</div>
+<h1 class="font-headline-lg text-headline-md md:text-headline-lg text-charcoal leading-tight">
+            The Monolith House
+          </h1>
+<p class="font-body-md text-body-md text-on-surface-variant italic">
+            Brutalist Courtyard Sanctuary &amp; Thermal Mass Dwelling
+          </p>
+</div>
+<!-- Technical Specification Matrix -->
+<div class="space-y-4 pb-6 border-b border-border-hairline">
+<h4 class="font-label-caps text-label-caps uppercase tracking-[0.2em] text-charcoal">Spatial Indices &amp; Parameters</h4>
+<div class="grid grid-cols-2 gap-y-3 text-left">
+<div>
+<span class="font-label-caps text-label-caps uppercase text-muted block">Location</span>
+<span class="font-body-md text-body-md text-charcoal font-normal">South Delhi, NCR, Bharat</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps uppercase text-muted block">Typology</span>
+<span class="font-body-md text-body-md text-charcoal font-normal">Monolithic Residence</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps uppercase text-muted block">Built Area</span>
+<span class="font-body-md text-body-md text-charcoal font-normal">950 m² / 10,225 sq.ft</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps uppercase text-muted block">Temporal Marker</span>
+<span class="font-body-md text-body-md text-charcoal font-normal">2020—2022 (Built)</span>
+</div>
+<div class="col-span-2">
+<span class="font-label-caps text-label-caps uppercase text-muted block">Thermodynamic Logic</span>
+<span class="font-body-md text-body-md text-charcoal font-normal">Subterranean Labyrinth &amp; Passive Evaporative Impluvium</span>
+</div>
+</div>
+</div>
+<!-- Curatorial Narrative & Manifesto -->
+<div class="space-y-4 pb-6 border-b border-border-hairline">
+<h4 class="font-label-caps text-label-caps uppercase tracking-[0.2em] text-charcoal">Curatorial Manifesto</h4>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed text-justify">
+            Conceived as an excavation rather than an assembly, The Monolith House investigates the dialectic between heavy insulating concrete mass and razor-sharp incisions of daylight. The residence turns inward away from Delhi’s harsh urban density, organizing five habitable tectonic volumes around a deep sunken impluvium.
+          </p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed text-justify">
+            The material palette is purposefully unadorned: fly-ash pozzolanic concrete cast against rough-sawn pine planks, unpolished grey Kota stone slabs, oiled teak screens, and raw brass hardware that records atmospheric weathering over seasonal monsoon cycles.
+          </p>
+</div>
+<!-- Credits & Collaborators Table -->
+<div class="space-y-4 pb-6 border-b border-border-hairline">
+<h4 class="font-label-caps text-label-caps uppercase tracking-[0.2em] text-charcoal">Practice Registry</h4>
+<dl class="space-y-2">
+<div class="flex justify-between py-1 border-b border-border-hairline/60">
+<dt class="font-label-caps text-label-caps uppercase text-muted">Principal Architects</dt>
+<dd class="font-label-caps text-label-caps uppercase text-charcoal">Nitin Nathani &amp; Aarohi Tandon</dd>
+</div>
+<div class="flex justify-between py-1 border-b border-border-hairline/60">
+<dt class="font-label-caps text-label-caps uppercase text-muted">Structural Eng.</dt>
+<dd class="font-label-caps text-label-caps uppercase text-charcoal">Mahendra Raj Consultants</dd>
+</div>
+<div class="flex justify-between py-1 border-b border-border-hairline/60">
+<dt class="font-label-caps text-label-caps uppercase text-muted">Landscape Ecology</dt>
+<dd class="font-label-caps text-label-caps uppercase text-charcoal">Vana Environmental Design</dd>
+</div>
+<div class="flex justify-between py-1">
+<dt class="font-label-caps text-label-caps uppercase text-muted">Photography</dt>
+<dd class="font-label-caps text-label-caps uppercase text-charcoal">Edmund Sumner / ArqNTH</dd>
+</div>
+</dl>
+</div>
+<!-- Direct Actions -->
+<div class="space-y-3 pt-2">
+<a class="w-full py-4 bg-charcoal text-inverse-text font-label-caps text-label-caps uppercase tracking-[0.2em] flex items-center justify-center gap-3 hover:bg-graphite transition-colors" href="#">
+<span class="material-symbols-outlined text-[16px]">download</span>
+            Download Folio (PDF • 18MB)
+          </a>
+<a class="w-full py-4 border border-charcoal text-charcoal font-label-caps text-label-caps uppercase tracking-[0.2em] flex items-center justify-center gap-3 hover:bg-charcoal hover:text-inverse-text transition-colors" href="#">
+<span>Inquire on Commissions</span>
+<span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 01: SPATIAL EXCAVATION & CLIMATIC STRATEGY -->
+<section class="w-full px-6 md:px-16 py-20 md:py-28 bg-canvas border-b border-border-hairline">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-gutter">
+<!-- Section Title & Statement -->
+<div class="lg:col-span-4 flex flex-col justify-between space-y-6">
+<div>
+<span class="font-label-caps text-label-caps uppercase text-muted tracking-[0.2em] block mb-2">Section 01 // Spatial Excavation</span>
+<h2 class="font-headline-lg text-headline-md md:text-headline-lg text-charcoal leading-tight">
+            Subterranean Geothermal Massing
+          </h2>
+</div>
+<div class="space-y-4">
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            Delhi experiences ambient summer extremes exceeding 46°C. The Monolith House negates mechanical cooling dependency by sinking 40% of its habitable volume below street level.
+          </p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+            By embedding habitable bedrooms and private reading dens beneath earth datum, the structure taps the constant 24°C sub-surface thermal inertia, drawing air across a wet-step impluvium to generate continuous stack-effect ventilation.
+          </p>
+</div>
+<div class="border-t border-border-hairline pt-4">
+<div class="flex items-center gap-4">
+<span class="font-display-hero text-headline-sm text-charcoal leading-none">-9.4°C</span>
+<span class="font-label-caps text-label-caps uppercase text-muted tracking-[0.15em]">Passive temperature drop recorded during summer peak solstices</span>
+</div>
+</div>
+</div>
+<!-- Orthographic Line Drawing Plan Detail -->
+<div class="lg:col-span-8 flex flex-col space-y-4">
+<div class="w-full bg-surface-alt p-6 md:p-10 border border-border-hairline relative">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-caps text-label-caps uppercase text-charcoal tracking-[0.18em]">Drawing Ref: GA-PL-02 // Ground Floor Plan &amp; Impluvium Cut</span>
+<span class="font-label-caps text-label-caps text-muted uppercase">Scale 1:100 @ A1</span>
+</div>
+<!-- Vector Architectural Line Drawing Representation -->
+<div class="w-full aspect-[16/9] bg-canvas border border-border-hairline relative flex items-center justify-center overflow-hidden p-6">
+<svg class="w-full h-full text-charcoal/80 stroke-current fill-none stroke-[0.8]" viewbox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
+<!-- Grid background -->
+<defs>
+<pattern height="40" id="grid" patternunits="userSpaceOnUse" width="40">
+<path d="M 40 0 L 0 0 0 40" fill="none" stroke="#f0f0f0" stroke-width="0.5"></path>
+</pattern>
+</defs>
+<rect fill="url(#grid)" height="100%" stroke="none" width="100%"></rect>
+<!-- Perimeter boundary -->
+<rect height="370" stroke="#111111" stroke-width="1.5" width="680" x="60" y="40"></rect>
+<!-- Thick structural concrete shear walls -->
+<rect fill="#f4f4f2" height="370" stroke="#111111" stroke-width="2" width="180" x="60" y="40"></rect>
+<rect fill="#f4f4f2" height="370" stroke="#111111" stroke-width="2" width="180" x="560" y="40"></rect>
+<!-- Central Courtyard / Impluvium -->
+<rect height="230" stroke="#111111" stroke-dasharray="4 2" width="220" x="290" y="110"></rect>
+<circle cx="400" cy="225" r="45" stroke="#111111" stroke-width="0.8"></circle>
+<circle cx="400" cy="225" fill="#111111" r="3"></circle>
+<!-- Dimension markers and arrows -->
+<line stroke="#777777" stroke-width="0.6" x1="60" x2="740" y1="20" y2="20"></line>
+<line stroke="#777777" stroke-width="0.6" x1="60" x2="60" y1="15" y2="25"></line>
+<line stroke="#777777" stroke-width="0.6" x1="740" x2="740" y1="15" y2="25"></line>
+<text fill="#777777" font-family="Inter" font-size="9" letter-spacing="2" text-anchor="middle" x="400" y="15">34.00 METERS EAST-WEST FACING</text>
+<!-- Axial Sightlines -->
+<line stroke="#ba1a1a" stroke-dasharray="6 4" stroke-width="0.75" x1="400" x2="400" y1="40" y2="410"></line>
+<text fill="#ba1a1a" font-family="Inter" font-size="8" x="410" y="70">SOLAR NOON MERIDIAN</text>
+<!-- Room Labels -->
+<text fill="#111111" font-family="Inter" font-size="10" text-anchor="middle" x="150" y="225">THERMAL VAULT</text>
+<text fill="#111111" font-family="Inter" font-size="10" text-anchor="middle" x="650" y="225">ATELIER CORE</text>
+<text fill="#111111" font-family="Inter" font-size="9" text-anchor="middle" x="400" y="230">CISTERN</text>
+</svg>
+</div>
+<div class="mt-4 flex flex-wrap items-center justify-between text-muted font-label-caps text-label-caps">
+<span>FIGURE 1.1 — PRIMARY CONCRETE EMBANKMENT SHEAR AXIS</span>
+<span>AUTODESK MONOGRAPH EXPORT // ARQNTH ARCHIVE</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 02: MATERIALITY & TACTILE SAMPLE ARCHIVE -->
+<section class="w-full px-6 md:px-16 py-20 md:py-28 bg-surface-alt border-b border-border-hairline">
+<div class="w-full mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<span class="font-label-caps text-label-caps uppercase text-muted tracking-[0.2em] block mb-2">Section 02 // Material Monograph</span>
+<h2 class="font-headline-lg text-headline-md md:text-headline-lg text-charcoal">
+          Tactile Materiality &amp; Specimen Register
+        </h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+        Raw, mineral matter left uncoated to record local dust, sunlight weathering, and natural hygroscopic breathing.
+      </p>
+</div>
+<!-- 4 Material Swatches Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Material 01 -->
+<div class="bg-canvas border border-border-hairline flex flex-col group hover:border-charcoal transition-colors">
+<div class="w-full aspect-[4/3] bg-charcoal overflow-hidden relative">
+<img class="w-full h-full object-cover grayscale contrast-125 group-hover:scale-105 transition-transform duration-500" data-alt="Macro close-up photograph of rough board-formed concrete surface showing wood grain impressions from raw pine boards, pozzolanic ash aggregate, sharp texture, architectural detail shot." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWg54tg8jSi1O8eIKgaIde4blyTpR3UuAeoB73SHFFLriYR6vs9fTwXx7kkcSR8kEkPQA_lMi8ftCmupljfzIY26TvHSmCJAARWwC5YiEowIJXHWYIOAMYqaVYLjq1LaSQbciB9ZQklHYUDuiPfw3eR4-e6uUnFoQ6RqFtPtrh7aosWw4p6Zk9_H4XkexiKRkTr4zaoAN3P3RdAIuzycs8uTKgEbe9smsmd87opFns"/>
+<span class="absolute top-3 left-3 bg-canvas/90 px-2 py-0.5 font-label-caps text-label-caps uppercase text-charcoal">MAT-01</span>
+</div>
+<div class="p-6 flex flex-col justify-between flex-grow space-y-4">
+<div>
+<h3 class="font-title-md text-title-md text-charcoal font-semibold">Pozzolanic Concrete</h3>
+<p class="font-label-caps text-label-caps uppercase text-muted mt-1">40% Fly-Ash Mix // Spruce Board Shuttering</p>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">
+            High thermal lag envelope. Formwork planks were charred lightly prior to casting to transfer deep relief graining.
+          </p>
+<div class="pt-3 border-t border-border-hairline flex justify-between font-label-caps text-label-caps text-muted">
+<span>Finish: Raw Unsealed</span>
+<span>Density: 2,400 kg/m³</span>
+</div>
+</div>
+</div>
+<!-- Material 02 -->
+<div class="bg-canvas border border-border-hairline flex flex-col group hover:border-charcoal transition-colors">
+<div class="w-full aspect-[4/3] bg-charcoal overflow-hidden relative">
+<img class="w-full h-full object-cover grayscale contrast-125 group-hover:scale-105 transition-transform duration-500" data-alt="Close up photograph of natural unpolished grey Kota stone slab texture with delicate mineral veining and matte 200-grit honed finish, architectural tactile material." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAla-U6GUDwA-MWOGiQm1Evm3pFaoKEuP419LiQOY6zR6befLpBebqVzQIUd81uOMjU-FryHPPYDPLhIKQJzZsPvMnhdmnFffw_3-7ro_k8ZhJ1oQmFzL-B9Z3vIbEgjiJk5OY0y3ydSGsvw0Xcl6QtA1lqoNX-UEJ-uNTDlVkGKFL-0Sr0Oip_KZco9Zi4dUAqDV1mc6YpeUCahSPrI3bhltKDMdmJ2JaH_0G72EYq"/>
+<span class="absolute top-3 left-3 bg-canvas/90 px-2 py-0.5 font-label-caps text-label-caps uppercase text-charcoal">MAT-02</span>
+</div>
+<div class="p-6 flex flex-col justify-between flex-grow space-y-4">
+<div>
+<h3 class="font-title-md text-title-md text-charcoal font-semibold">Riverbed Kota Stone</h3>
+<p class="font-label-caps text-label-caps uppercase text-muted mt-1">200-Grit Diamond Honed // Rajasthan Quarry</p>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">
+            Retains thermal coolness under bare feet throughout Delhi summers. Precision hairline dry-stacked joints.
+          </p>
+<div class="pt-3 border-t border-border-hairline flex justify-between font-label-caps text-label-caps text-muted">
+<span>Finish: Silk Matte</span>
+<span>Thickness: 45mm Slab</span>
+</div>
+</div>
+</div>
+<!-- Material 03 -->
+<div class="bg-canvas border border-border-hairline flex flex-col group hover:border-charcoal transition-colors">
+<div class="w-full aspect-[4/3] bg-charcoal overflow-hidden relative">
+<img class="w-full h-full object-cover grayscale contrast-125 group-hover:scale-105 transition-transform duration-500" data-alt="Close-up of hand-chiseled Dholpur beige sandstone block masonry showing rough tactile grooves carved by local stonemasons, monochrome architectural texture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2DM1Ay0Wk5lKKLUqAiTCQ7wHxUtBEjC5TbL_pm5l2XcvJ5Y-6wktQb_HVHZQ4SDs-ZOU55XQGIibjxnndhi8SO7gegIhdVsUHQJHZ1U-ZrxeePnlJJeCzPcAWWCt8q2POVkUuiZ6FBLEex9wECbWZ4ZjSlJctiej09Vzis68ZuQIddJTjnmDuHjvo790T1ZdJmXWlqEwD6X-RwfInRiLKKS-zSEz218xD08L3LsSW"/>
+<span class="absolute top-3 left-3 bg-canvas/90 px-2 py-0.5 font-label-caps text-label-caps uppercase text-charcoal">MAT-03</span>
+</div>
+<div class="p-6 flex flex-col justify-between flex-grow space-y-4">
+<div>
+<h3 class="font-title-md text-title-md text-charcoal font-semibold">Dholpur Sandstone</h3>
+<p class="font-label-caps text-label-caps uppercase text-muted mt-1">Hand-Chiseled Ashlar // Craftsman Masonry</p>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">
+            Provides external perimeter shading baffles. Hand-tooled grooves dissipate direct thermal solar radiation.
+          </p>
+<div class="pt-3 border-t border-border-hairline flex justify-between font-label-caps text-label-caps text-muted">
+<span>Finish: Split Chisel</span>
+<span>Origin: Rajasthan</span>
+</div>
+</div>
+</div>
+<!-- Material 04 -->
+<div class="bg-canvas border border-border-hairline flex flex-col group hover:border-charcoal transition-colors">
+<div class="w-full aspect-[4/3] bg-charcoal overflow-hidden relative">
+<img class="w-full h-full object-cover grayscale contrast-125 group-hover:scale-105 transition-transform duration-500" data-alt="Architectural macro shot of weathered dark architectural bronze metal plate with natural uneven oxidation patina and brushed edges, minimalist luxury hardware detail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCugU782UIOhfQpGYoPckUBqRbt4_zZSppUZ5srrMVBaIH1dLc8xLED1WHOl4bZaqDTTKLFUn6JCiK-DhoF7i2zRNuu6sWJRkU5oe2nCi3Zo0FfRrqQn7k2qU85hUEdHRcLWEtSYMqdKR7iP9_t8bXTICf6Pm33pIbcI6t45GYkgmC-SSIZ7_x17MQImf0FKcFVK7YZqB1dAeqiYqaWncgDbdiPm41COhsRodSZ73wR"/>
+<span class="absolute top-3 left-3 bg-canvas/90 px-2 py-0.5 font-label-caps text-label-caps uppercase text-charcoal">MAT-04</span>
+</div>
+<div class="p-6 flex flex-col justify-between flex-grow space-y-4">
+<div>
+<h3 class="font-title-md text-title-md text-charcoal font-semibold">Architectural Bronze</h3>
+<p class="font-label-caps text-label-caps uppercase text-muted mt-1">Natural Brown Patina // Cold Wax Preservation</p>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">
+            Used on expansive 4-meter pivot doors and hand-turned joinery sleeves. Reacts gracefully to human touch.
+          </p>
+<div class="pt-3 border-t border-border-hairline flex justify-between font-label-caps text-label-caps text-muted">
+<span>Finish: Unlacquered</span>
+<span>Alloy: CuSn8 Bronze</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 03: CONSTRUCTION CHRONOLOGY & SITE LOG -->
+<section class="w-full px-6 md:px-16 py-20 md:py-28 bg-canvas border-b border-border-hairline">
+<div class="w-full mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<span class="font-label-caps text-label-caps uppercase text-muted tracking-[0.2em] block mb-2">Section 03 // Construction Field Log</span>
+<h2 class="font-headline-lg text-headline-md md:text-headline-lg text-charcoal">
+          Tectonic Casting &amp; Site Assemblage
+        </h2>
+</div>
+<div class="font-label-caps text-label-caps uppercase text-muted tracking-[0.15em]">
+        Site Log: 28 Months Excavation to Handover
+      </div>
+</div>
+<!-- 3 Site Progress Panels -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Stage 01 -->
+<div class="space-y-4">
+<div class="w-full aspect-[16/11] bg-charcoal overflow-hidden border border-border-hairline">
+<img class="w-full h-full object-cover grayscale contrast-125 hover:scale-105 transition-transform duration-700" data-alt="Black and white construction photograph showing deep bedrock earth excavation with steel shoring and foundation trench digging under heavy crane in dusty Delhi sunlight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAej49eM6Sa2xPoQw-tzbXScZG7c8MEZv9jTuyCFP23TkJ08GzZoORxBnHB_b3wUHXlL24Ey5wUdwppFNKpNcJsw37ADl8q8WQMHQqJdPVN89_P-e8YfQznx-uCrrluk9uyOkL_dWnJhEQ7HFcav2VVZh92iZW37mVTwR6Ete6kvDMwzvY2Wk9sY2ldT9b8kWDWt2sxQnjVNCXFJJGFtX2EV6LzYX9-Ryxbaqcha2X5"/>
+</div>
+<div class="flex items-baseline justify-between border-b border-border-hairline pb-2">
+<span class="font-label-caps text-label-caps uppercase text-charcoal tracking-[0.15em]">Phase 01: Sub-Datum Excavation</span>
+<span class="font-label-caps text-label-caps uppercase text-muted">Month 04 // 2020</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Pneumatic rock excavation through quartzite ridge strata down to 5.2 meters. Casting of 1,200mm raft slab to resist seasonal groundwater pressure.
+        </p>
+</div>
+<!-- Stage 02 -->
+<div class="space-y-4">
+<div class="w-full aspect-[16/11] bg-charcoal overflow-hidden border border-border-hairline">
+<img class="w-full h-full object-cover grayscale contrast-125 hover:scale-105 transition-transform duration-700" data-alt="Monochrome architectural construction photograph of complex wooden formwork shuttering with rebar steel tie-rods precisely aligned before continuous concrete pouring." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1La5-dIV-nYJ-E1Y1S3eFb1h00ASXt8PvRSWo_mOmty8PMJguMBSh5UH5efQG_wI48wNxxCq5eiKpIdO53xHABlk_T8xYNmlfldHiP7cddkbL7yyODTJBBvDhcM1DEFJ_mIl4X8W-gYDeDM7RLs081bjXdu3QobeGMskoX9JXNq1HrWHt0oUm4T0M2vekH3mfx3USeReUALo2uBXrLRbcIdN-ztRc29Z-BlgR4lMl"/>
+</div>
+<div class="flex items-baseline justify-between border-b border-border-hairline pb-2">
+<span class="font-label-caps text-label-caps uppercase text-charcoal tracking-[0.15em]">Phase 02: Shuttering Precision</span>
+<span class="font-label-caps text-label-caps uppercase text-muted">Month 14 // 2021</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Assembly of custom pine board forms. Tie-rod holes were spaced at strict 600mm metric intervals to integrate into the ultimate visual rhythm.
+        </p>
+</div>
+<!-- Stage 03 -->
+<div class="space-y-4">
+<div class="w-full aspect-[16/11] bg-charcoal overflow-hidden border border-border-hairline">
+<img class="w-full h-full object-cover grayscale contrast-125 hover:scale-105 transition-transform duration-700" data-alt="Raw concrete monumental building during final de-shuttering phase showing clean form lines, monolithic cantilevers, and dramatic skylight apertures against bright sky." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChdzjo3wPVkVr9l8rceh1usNBvg0YYO8DbCvItbIPL1-w6JgSsWhQmLUhy_ZMhQMVbiOzGFmrKWk-x1pQ3W0TqUQW-9kRsvI9zPPx2KCX2Bp6ZynAkPSn6Anacx3P1U0LZiQQpL-30aduHd061NQydpBJF6Lnv9el2bTpQ16JguidCkoDkb4jtfx3l2zoUw-K7VMbTalPt7b8ewW6Lnb-x9zmNlyWRQ8ZhaElLuiEY"/>
+</div>
+<div class="flex items-baseline justify-between border-b border-border-hairline pb-2">
+<span class="font-label-caps text-label-caps uppercase text-charcoal tracking-[0.15em]">Phase 03: The Striking of Formwork</span>
+<span class="font-label-caps text-label-caps uppercase text-muted">Month 22 // 2022</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Simultaneous removal of 35-meter continuous beam forms. The cured concrete skin emerged without honeycombing or segregation defects.
+        </p>
+</div>
+</div>
+</section>
+<!-- SECTION 04: RELATED MONOGRAPHS & WORKS -->
+<section class="w-full px-6 md:px-16 py-20 md:py-28 bg-canvas">
+<div class="w-full mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<span class="font-label-caps text-label-caps uppercase text-muted tracking-[0.2em] block mb-2">Curatorial Continuum</span>
+<h2 class="font-headline-lg text-headline-md md:text-headline-lg text-charcoal">
+          Related Monographs in the Register
+        </h2>
+</div>
+<a class="font-label-caps text-label-caps uppercase tracking-[0.2em] text-charcoal hover:text-muted transition-colors flex items-center gap-2 group" href="#">
+<span>Explore Complete Archive (42 Works)</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+<!-- 3 Monograph Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Related 01 -->
+<a class="group flex flex-col space-y-4" href="#">
+<div class="w-full aspect-[16/10] bg-surface-container overflow-hidden border border-border-hairline">
+<img class="w-full h-full object-cover grayscale contrast-125 group-hover:scale-105 transition-transform duration-700" data-alt="Minimalist architectural pavilion set amidst coastal coconut groves with slim concrete roof canopy hovering above reflecting water pool in Alibaug India, architectural monograph." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgm2UzHNEbnzylvMKcQupa-jr24w5oZmEx5GRvlszGFbeUif_-Y_Twe08efvM5A-XGxGOX7LvH1egCnJt1seDPCh9vC1P1_rRL9ryqJN_4lpU5baVQhf8A4Sh0B8KvikwGE5s8DIf5T9aFEWnmoMHYrFz_neNGr9mEXWrJDsUKtySc7UtBl49iS5VgdEIzOXsZBmrfcav6U28WK2DuH-1eWgVHdMFNumyB9a6G0K0g"/>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between text-muted font-label-caps text-label-caps uppercase tracking-[0.15em]">
+<span>Alibaug, Maharashtra</span>
+<span>2024 — Built</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-charcoal group-hover:text-graphite transition-colors">
+            Vayu Pavilion
+          </h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            A wind-permeable concrete canopy dedicated to coastal acoustic observation.
+          </p>
+</div>
+</a>
+<!-- Related 02 -->
+<a class="group flex flex-col space-y-4" href="#">
+<div class="w-full aspect-[16/10] bg-surface-container overflow-hidden border border-border-hairline">
+<img class="w-full h-full object-cover grayscale contrast-125 group-hover:scale-105 transition-transform duration-700" data-alt="Monolithic brick and sandstone university center featuring immense geometric arches and quiet library colonnades in Jaipur India, black and white architectural photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsHS-4oZN-Tn05KTZqQjLv2BzhGxQQT9GdpNraW8FO5x-uwPJYyBuJHR4CFH2NObFr8-X9EPtANUJ0rvVxtL-O6oE2kWIQacsEz705jwRqDGgRndPFOyQvdOV0UxDq6lk4tpjxx62awrunat-Xmt48CTggtBIHhk756oGF_X6gxy-_K-xOhslqRkQzllP9n3IEYIoXJJv5I_OiKcPgMPow8qiYu48uhjQR5P76cwZs"/>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between text-muted font-label-caps text-label-caps uppercase tracking-[0.15em]">
+<span>Jaipur, Rajasthan</span>
+<span>2022 — Built</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-charcoal group-hover:text-graphite transition-colors">
+            Nalanda Center for Humanities
+          </h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Civic archive and scholarly cloisters constructed with load-bearing red sandstone.
+          </p>
+</div>
+</a>
+<!-- Related 03 -->
+<a class="group flex flex-col space-y-4" href="#">
+<div class="w-full aspect-[16/10] bg-surface-container overflow-hidden border border-border-hairline">
+<img class="w-full h-full object-cover grayscale contrast-125 group-hover:scale-105 transition-transform duration-700" data-alt="Modern stepped geometric stone stepwell capturing rainwater amidst misty Western Ghats mountain landscape, stepped monolithic terraces, poetic architectural photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoIDJ9fA3_xxRsnPVvZjcxa7binDwQji6uonrVhijahyptxGw9Md4MAvv5ZUjpT0kwJ1EzJosU-Y39y14cleYbbpQmRxCN_CLd1mRSQCo3p4JHZWx5SA5VNVJlQZCTKwQYe8NBiRjddnV0T-ookH8dkOicICzTaKe3FKUOpIT87FQ_wG-TqhjzaO9RdDf-Hchvz1blkFH47ryHfHKq0anWWKYLF9SOjAr4UY9LXRRv"/>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between text-muted font-label-caps text-label-caps uppercase tracking-[0.15em]">
+<span>Lonavala, Western Ghats</span>
+<span>2024 — Landscape</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-charcoal group-hover:text-graphite transition-colors">
+            Ghat Stepwell &amp; Reserve
+          </h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Reinterpreting traditional subterranean stepwells for ecological rainwater preservation.
+          </p>
+</div>
+</a>
+</div>
+</section>
+<!-- JAVASCRIPT DEPTH PERSPECTIVE RUNWAY ENGINE -->
+<script>
+    (function initDepthRunwayEngine() {
+      const cards = Array.from(document.querySelectorAll('.depth-card'));
+      const counterEl = document.getElementById('plate-counter-current');
+      const progressBar = document.getElementById('runway-progress-bar');
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const stage = document.getElementById('perspective-stage');
+      const runwayContainer = document.getElementById('runway-container');
+
+      if (!cards.length) return;
+
+      const totalPlates = cards.length;
+      let currentIndex = 0;
+      let isDragging = false;
+      let startX = 0;
+      let currentDelta = 0;
+
+      // Depth parameters per relative delta (k = cardIndex - activeIndex)
+      // k = 0: Active focus
+      // k > 0: Receding into the background along perspective runway
+      // k < 0: Slid out to the left foreground
+      function renderCards(targetIndex) {
+        cards.forEach((card, idx) => {
+          const delta = idx - targetIndex;
+
+          if (delta === 0) {
+            // ACTIVE FOCUS
+            card.style.transform = `translateX(0px) translateZ(0px) rotateY(0deg) scale(1)`;
+            card.style.opacity = '1';
+            card.style.zIndex = '30';
+            card.style.filter = 'blur(0px)';
+            card.style.pointerEvents = 'auto';
+          } else if (delta > 0) {
+            // RECEDING PLANES
+            const xShift = delta * 180 + Math.pow(delta, 1.3) * 60;
+            const zShift = -delta * 220;
+            const yRot = -Math.min(delta * 4, 16);
+            const scale = Math.max(1 - delta * 0.16, 0.35);
+            const opacity = Math.max(0.9 - delta * 0.22, 0.08);
+            const blur = Math.min((delta - 1) * 2.5, 8);
+
+            card.style.transform = `translateX(${xShift}px) translateZ(${zShift}px) rotateY(${yRot}deg) scale(${scale})`;
+            card.style.opacity = opacity.toString();
+            card.style.zIndex = (30 - delta).toString();
+            card.style.filter = `blur(${blur}px)`;
+            card.style.pointerEvents = 'auto';
+          } else {
+            // DISMISSED TO LEFT
+            const xShift = delta * 260;
+            const zShift = delta * 120;
+            const yRot = Math.abs(delta) * 8;
+            const scale = Math.max(1 + delta * 0.1, 0.6);
+            const opacity = '0';
+
+            card.style.transform = `translateX(${xShift}px) translateZ(${zShift}px) rotateY(${yRot}deg) scale(${scale})`;
+            card.style.opacity = opacity;
+            card.style.zIndex = '5';
+            card.style.filter = 'blur(4px)';
+            card.style.pointerEvents = 'none';
+          }
+        });
+
+        // Update Counter & Progress
+        if (counterEl) {
+          counterEl.textContent = `0${targetIndex + 1}`;
+        }
+        if (progressBar) {
+          const percent = ((targetIndex + 1) / totalPlates) * 100;
+          progressBar.style.width = `${percent}%`;
+        }
+      }
+
+      function goTo(index) {
+        if (index < 0) index = 0;
+        if (index >= totalPlates) index = totalPlates - 1;
+        currentIndex = index;
+        renderCards(currentIndex);
+      }
+
+      function nextPlate() {
+        goTo((currentIndex + 1) % totalPlates);
+      }
+
+      function prevPlate() {
+        goTo((currentIndex - 1 + totalPlates) % totalPlates);
+      }
+
+      // Button Handlers
+      if (btnNext) btnNext.addEventListener('click', nextPlate);
+      if (btnPrev) btnPrev.addEventListener('click', prevPlate);
+
+      // Card click-to-activate
+      cards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const idx = parseInt(card.getAttribute('data-index') || '0', 10);
+          if (idx !== currentIndex) {
+            goTo(idx);
+          }
+        });
+      });
+
+      // Keyboard Controls
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          nextPlate();
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          prevPlate();
+        }
+      });
+
+      // Mouse Drag & Touch Scrubbing
+      if (stage) {
+        const onStart = (clientX) => {
+          isDragging = true;
+          startX = clientX;
+          currentDelta = 0;
+        };
+
+        const onMove = (clientX) => {
+          if (!isDragging) return;
+          currentDelta = clientX - startX;
+        };
+
+        const onEnd = () => {
+          if (!isDragging) return;
+          isDragging = false;
+          if (currentDelta < -50) {
+            nextPlate();
+          } else if (currentDelta > 50) {
+            prevPlate();
+          }
+        };
+
+        stage.addEventListener('mousedown', (e) => onStart(e.clientX));
+        window.addEventListener('mousemove', (e) => onMove(e.clientX));
+        window.addEventListener('mouseup', onEnd);
+
+        stage.addEventListener('touchstart', (e) => onStart(e.touches[0].clientX), { passive: true });
+        window.addEventListener('touchmove', (e) => onMove(e.touches[0].clientX), { passive: true });
+        window.addEventListener('touchend', onEnd);
+      }
+
+      // Wheel Navigation with throttle
+      let wheelCooldown = false;
+      if (runwayContainer) {
+        runwayContainer.addEventListener('wheel', (e) => {
+          if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || Math.abs(e.deltaY) > 20) {
+            if (wheelCooldown) return;
+            wheelCooldown = true;
+            if (e.deltaY > 0 || e.deltaX > 0) {
+              nextPlate();
+            } else {
+              prevPlate();
+            }
+            setTimeout(() => { wheelCooldown = false; }, 400);
+          }
+        }, { passive: true });
+      }
+
+      // Audio Atmosphere Toggle Micro-interaction
+      const audioToggle = document.getElementById('audio-toggle');
+      const audioIcon = document.getElementById('audio-icon');
+      const audioLabel = document.getElementById('audio-label');
+      let isPlaying = false;
+
+      if (audioToggle && audioIcon && audioLabel) {
+        audioToggle.addEventListener('click', () => {
+          isPlaying = !isPlaying;
+          if (isPlaying) {
+            audioIcon.textContent = 'volume_up';
+            audioLabel.textContent = 'Atmosphere: Arid Courtyard Wind [Live 432Hz]';
+            audioToggle.classList.add('text-muted');
+          } else {
+            audioIcon.textContent = 'volume_off';
+            audioLabel.textContent = 'Atmosphere: Arid Courtyard Wind [Mute]';
+            audioToggle.classList.remove('text-muted');
+          }
+        });
+      }
+
+      // Initial Render
+      renderCards(0);
+    })();
+  </script>
+</div></main><footer class="w-full bg-surface-alt border-t border-border-hairline"><div class="w-full px-6 md:px-16 py-12 md:py-16"><div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-gutter mb-12"><div class="md:col-span-4 flex flex-col justify-between space-y-4"><div class="space-y-2"><span class="font-label-caps text-label-caps uppercase text-charcoal tracking-[0.2em] block">ArqNTH Designs LLP</span><p class="font-body-md text-body-md text-on-surface-variant max-w-sm">Architectural monograph, tectonic research, and spatial practice rooted in permanence and environmental discipline.</p></div><div class="font-label-caps text-label-caps text-muted uppercase tracking-[0.15em]">28.6139° N, 77.2090° E — New Delhi</div></div><div class="md:col-span-2 md:col-start-6 space-y-3"><span class="font-label-caps text-label-caps uppercase text-on-surface tracking-[0.15em] block">Navigation</span><ul class="space-y-2"><li class="leading-none"><a class="font-label-caps text-label-caps uppercase text-on-surface-variant hover:text-charcoal transition-colors" data-path="studio" href="#">Studio</a></li><li class="leading-none"><a class="font-label-caps text-label-caps uppercase text-on-surface-variant hover:text-charcoal transition-colors" data-path="projects" href="#">Projects</a></li><li class="leading-none"><a class="font-label-caps text-label-caps uppercase text-on-surface-variant hover:text-charcoal transition-colors" data-path="news" href="#">Archive</a></li><li class="leading-none"><a class="font-label-caps text-label-caps uppercase text-on-surface-variant hover:text-charcoal transition-colors" data-path="contact-and-career" href="#">Inquiries</a></li></ul></div><div class="md:col-span-3 space-y-3"><span class="font-label-caps text-label-caps uppercase text-on-surface tracking-[0.15em] block">Colophon &amp; Index</span><ul class="space-y-2"><li class="leading-none"><a class="font-label-caps text-label-caps uppercase text-on-surface-variant hover:text-charcoal transition-colors" href="#">Instagram</a></li><li class="leading-none"><a class="font-label-caps text-label-caps uppercase text-on-surface-variant hover:text-charcoal transition-colors" href="#">LinkedIn</a></li><li class="leading-none"><a class="font-label-caps text-label-caps uppercase text-on-surface-variant hover:text-charcoal transition-colors" href="#">ArchDaily Archive</a></li><li class="leading-none"><a class="font-label-caps text-label-caps uppercase text-on-surface-variant hover:text-charcoal transition-colors" href="#">Divisare Portfolio</a></li></ul></div><div class="md:col-span-3 space-y-3"><span class="font-label-caps text-label-caps uppercase text-on-surface tracking-[0.15em] block">Studio Practice</span><p class="font-body-md text-body-md text-on-surface-variant">All drawings, photography, and models documented under international monograph register. Peer-reviewed tectonic publications 2018–2025.</p></div></div><div class="pt-8 border-t border-border-hairline flex flex-col sm:flex-row items-baseline justify-between gap-4"><div class="font-label-caps text-label-caps text-muted uppercase tracking-[0.15em]">© 2025 ArqNTH Designs LLP. All Architectural Rights Reserved.</div><div class="font-label-caps text-label-caps text-muted uppercase tracking-[0.15em]">Typographic System: Playfair × Inter Grotesque</div></div></div></footer></body></html>

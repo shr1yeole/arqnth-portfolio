@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f7;
+    color: #1a1c1b;
+    font-family: var(--font-inter), sans-serif;
+    font-weight: 300;
+    selection-background-color: #111111;
+    selection-color: #ffffff;
+  }
+
+  ::selection {
+    background-color: #111111;
+    color: #ffffff;
+  }
+
+  main > :first-child {
+    margin-top: 0 !important;
+  }
+
+  main > :last-child {
+    margin-bottom: 0 !important;
+  }
+}
+
+/* Hide scrollbars for ultra-clean architectural magazine appearance */
+::-webkit-scrollbar {
+  display: none;
+  width: 0px;
+  height: 0px;
+}
+
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Depth Runway 3D Engine */
+.perspective-stage {
+  perspective: 1200px;
+  perspective-origin: center center;
+  transform-style: preserve-3d;
+}
+
+.depth-card {
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity, filter;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+/* Custom architectural hairline borders */
+.border-hairline {
+  border-color: #E5E5E5;
+}
+
+.border-b-hairline {
+  border-bottom: 1px solid #E5E5E5;
+}
+
+.border-t-hairline {
+  border-top: 1px solid #E5E5E5;
+}
+
+.border-r-hairline {
+  border-right: 1px solid #E5E5E5;
+}
+
+.border-l-hairline {
+  border-left: 1px solid #E5E5E5;
+}
+
+/* Minimal input style */
+.architectural-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #E5E5E5;
+  border-radius: 0;
+  padding: 0.75rem 0;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.9375rem;
+  color: #1a1c1b;
+  transition: border-color 0.2s ease;
+  width: 100%;
+}
+
+.architectural-input:focus {
+  outline: none;
+  border-bottom-color: #111111;
+}
+
+.architectural-input::placeholder {
+  color: #999999;
+  font-weight: 300;
+}
+

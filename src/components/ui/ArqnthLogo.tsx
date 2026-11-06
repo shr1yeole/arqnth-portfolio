@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 export default function ArqnthLogo({
-  className = "h-14 md:h-16 w-auto",
+  className = "h-24 md:h-28 w-auto",
   invert = false,
 }: {
   className?: string;

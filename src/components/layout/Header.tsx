@@ -55,11 +55,11 @@ export default function Header({ transparentInitially = false }: HeaderProps) {
             : "bg-transparent border-b border-transparent"
           }`}
       >
-        <div className="h-20 w-full px-6 md:px-16 flex items-center justify-between">
+        <div className="min-h-[96px] md:min-h-[112px] py-3 w-full px-6 md:px-16 flex items-center justify-between">
           {/* Studio Logo Only */}
           <div className="flex items-center">
-            <Link href="/" className="flex items-center group py-2" aria-label="Home">
-              <ArqnthLogo className="h-14 md:h-16 w-auto" />
+            <Link href="/" className="flex items-center group py-1" aria-label="Home">
+              <ArqnthLogo className="h-24 md:h-28 w-auto" />
             </Link>
           </div>
 

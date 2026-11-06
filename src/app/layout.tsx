@@ -90,7 +90,7 @@ export default function RootLayout({
     "name": "ArqNTH Designs LLP",
     "alternateName": "ArqNTH",
     "url": "https://arqnth.com",
-    "logo": "https://lh3.googleusercontent.com/aida/AEtjO1V3drCV59RrALdxPthIvo6KaytXDR8PVrkcr9XJouR8biwMJKqB6jtWuIaZ9af4w7GwF3wd9k6OATNMEMSoBUEzxMSrPxAhRhgkhkcvyJY65Wxz5ec2XwH5D2Vkia4TUajb4zDfF1B3iW05g0W-RokhXxV5YcpB2oGiCe9rDHwTMJQUdQaFbQjGrl05QdWbKOP3XhsI7hiRNwJoFjaPRTd3Jx7En6JX8QmShfwiWT9bLQ",
+    "logo": "https://arqnth.com/logo.svg",
     "description": "An architectural monograph practice cultivating radical spatial discipline, monolithic thermal mass, and timeless modern silence across the Indian subcontinent.",
     "foundingDate": "2014",
     "founders": [

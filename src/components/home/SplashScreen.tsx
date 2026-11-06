@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Volume2, VolumeX, ArrowDown, ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
+import ArqnthLogo from "@/components/ui/ArqnthLogo";
 
 interface SlideData {
   title: string;
@@ -159,15 +160,9 @@ export default function SplashScreen() {
 
       {/* Top Header Overlay Bar */}
       <div className="absolute top-0 left-0 right-0 z-30 px-6 md:px-16 pt-8 flex items-center justify-between text-canvas">
-        <div className="flex items-center gap-4">
-          <div className="relative h-7 w-7">
-            <Image
-              src="https://lh3.googleusercontent.com/aida/AEtjO1V3drCV59RrALdxPthIvo6KaytXDR8PVrkcr9XJouR8biwMJKqB6jtWuIaZ9af4w7GwF3wd9k6OATNMEMSoBUEzxMSrPxAhRhgkhkcvyJY65Wxz5ec2XwH5D2Vkia4TUajb4zDfF1B3iW05g0W-RokhXxV5YcpB2oGiCe9rDHwTMJQUdQaFbQjGrl05QdWbKOP3XhsI7hiRNwJoFjaPRTd3Jx7En6JX8QmShfwiWT9bLQ"
-              alt="ArqNTH Designs Logo"
-              fill
-              className="object-contain invert brightness-0"
-              sizes="28px"
-            />
+        <div className="flex items-center gap-3">
+          <div className="relative h-7 w-7 flex-shrink-0 flex items-center justify-center">
+            <ArqnthLogo className="h-7 w-7" invert={true} />
           </div>
           <span className="font-label-caps text-label-caps uppercase tracking-[0.25em] text-canvas">
             ArqNTH Designs LLP

@@ -3,8 +3,8 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import Image from "next/image";
 import { User, Menu, X, ArrowUpRight } from "lucide-react";
+import ArqnthLogo from "@/components/ui/ArqnthLogo";
 
 interface HeaderProps {
   transparentInitially?: boolean;
@@ -59,16 +59,9 @@ export default function Header({ transparentInitially = false }: HeaderProps) {
         <div className="h-20 w-full px-6 md:px-16 flex items-center justify-between">
           {/* Logo & Studio Name */}
           <div className="flex items-center gap-4">
-            <Link href="/" className="flex items-center gap-4 group">
-              <div className="relative h-7 w-7 flex-shrink-0">
-                <Image
-                  src="https://lh3.googleusercontent.com/aida/AEtjO1V3drCV59RrALdxPthIvo6KaytXDR8PVrkcr9XJouR8biwMJKqB6jtWuIaZ9af4w7GwF3wd9k6OATNMEMSoBUEzxMSrPxAhRhgkhkcvyJY65Wxz5ec2XwH5D2Vkia4TUajb4zDfF1B3iW05g0W-RokhXxV5YcpB2oGiCe9rDHwTMJQUdQaFbQjGrl05QdWbKOP3XhsI7hiRNwJoFjaPRTd3Jx7En6JX8QmShfwiWT9bLQ"
-                  alt="ArqNTH Designs Logo"
-                  fill
-                  className="object-contain"
-                  sizes="28px"
-                  priority
-                />
+            <Link href="/" className="flex items-center gap-3 group">
+              <div className="relative h-7 w-7 flex-shrink-0 flex items-center justify-center">
+                <ArqnthLogo className="h-7 w-7" />
               </div>
               <span className="font-label-caps text-label-caps uppercase tracking-[0.2em] text-on-surface group-hover:text-charcoal transition-opacity duration-200">
                 ArqNTH Designs LLP

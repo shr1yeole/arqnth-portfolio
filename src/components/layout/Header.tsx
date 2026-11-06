@@ -56,15 +56,10 @@ export default function Header({ transparentInitially = false }: HeaderProps) {
           }`}
       >
         <div className="h-20 w-full px-6 md:px-16 flex items-center justify-between">
-          {/* Logo & Studio Name */}
-          <div className="flex items-center gap-4">
-            <Link href="/" className="flex items-center gap-3 group">
-              <div className="relative h-7 w-7 flex-shrink-0 flex items-center justify-center">
-                <ArqnthLogo className="h-7 w-7" />
-              </div>
-              <span className="font-label-caps text-label-caps uppercase tracking-[0.2em] text-on-surface group-hover:text-charcoal transition-opacity duration-200">
-                ArqNTH Designs LLP
-              </span>
+          {/* Studio Logo Only */}
+          <div className="flex items-center">
+            <Link href="/" className="flex items-center group py-2" aria-label="Home">
+              <ArqnthLogo className="h-10 md:h-12 w-auto" invert={!scrolled} />
             </Link>
           </div>
 

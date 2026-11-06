@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ArqnthLogo from "@/components/ui/ArqnthLogo";
 
 export default function Footer() {
   return (
@@ -7,10 +8,10 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-gutter mb-12">
           {/* Studio Info */}
           <div className="md:col-span-4 flex flex-col justify-between space-y-4">
-            <div className="space-y-2">
-              <span className="font-label-caps text-label-caps uppercase text-charcoal tracking-[0.2em] block">
-                ArqNTH Designs LLP
-              </span>
+            <div className="space-y-4">
+              <Link href="/" className="inline-block" aria-label="Home">
+                <ArqnthLogo className="h-12 w-auto" />
+              </Link>
               <p className="font-body-md text-body-md text-on-surface-variant max-w-sm">
                 Architectural monograph, tectonic research, and spatial practice rooted in permanence and environmental discipline.
               </p>
@@ -124,7 +125,7 @@ export default function Footer() {
         {/* Legal & Typographic Note */}
         <div className="pt-8 border-t border-border-hairline flex flex-col sm:flex-row items-baseline justify-between gap-4">
           <div className="font-label-caps text-label-caps text-muted uppercase tracking-[0.15em]">
-            © 2025 ArqNTH Designs LLP. All Architectural Rights Reserved.
+            © 2025. All Architectural Rights Reserved.
           </div>
           <div className="font-label-caps text-label-caps text-muted uppercase tracking-[0.15em]">
             Typographic System: Playfair × Inter Grotesque

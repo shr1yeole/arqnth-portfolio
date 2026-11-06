@@ -20,8 +20,8 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://arqnth.com"),
   title: {
-    default: "ArqNTH Designs LLP — Architectural Practice",
-    template: "%s | ArqNTH Designs LLP",
+    default: "Architectural Practice & Spatial Monograph",
+    template: "%s",
   },
   description: "An architectural monograph practice cultivating radical spatial discipline, monolithic thermal mass, and timeless modern silence across the Indian subcontinent.",
   keywords: [

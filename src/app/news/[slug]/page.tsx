@@ -104,7 +104,7 @@ export default async function NewsArticlePage({ params }: PageProps) {
           </div>
           <div className="flex justify-between items-center text-muted font-label-caps text-label-caps uppercase tracking-widest pt-3 text-[0.625rem]">
             <span>Exhibition &amp; Specimen Documentation</span>
-            <span>Photograph: Studio ArqNTH</span>
+            <span>Photograph: Studio Archive</span>
           </div>
         </div>
 

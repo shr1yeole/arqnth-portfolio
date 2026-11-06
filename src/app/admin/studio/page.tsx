@@ -58,7 +58,7 @@ export default async function AdminStudioPage() {
               </label>
               <textarea
                 rows={3}
-                defaultValue="Rooted in the extreme climate conditions of the subcontinent, ArqNTH designs spaces of tectonic permanence—where concrete, basalt, and rammed earth temper atmospheric turbulence into sanctuaries of contemplative calm."
+                defaultValue="Rooted in the extreme climate conditions of the subcontinent, the studio designs spaces of tectonic permanence—where concrete, basalt, and rammed earth temper atmospheric turbulence into sanctuaries of contemplative calm."
                 className="w-full px-4 py-2.5 bg-background border border-border-hairline text-charcoal font-body text-sm outline-none resize-none"
               />
             </div>

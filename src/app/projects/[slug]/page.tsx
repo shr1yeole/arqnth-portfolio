@@ -195,7 +195,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
               <div className="mt-4 flex flex-wrap items-center justify-between text-muted font-label-caps text-label-caps text-xs">
                 <span>FIGURE 1.1 — PRIMARY CONCRETE EMBANKMENT SHEAR AXIS</span>
-                <span>AUTODESK MONOGRAPH EXPORT // ARQNTH ARCHIVE</span>
+                <span>AUTODESK MONOGRAPH EXPORT // ARCHIVE REGISTER</span>
               </div>
             </div>
           </div>
@@ -251,7 +251,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                   Photography
                 </span>
                 <span className="font-medium text-charcoal">
-                  {project.credits?.photography || "Studio ArqNTH"}
+                  {project.credits?.photography || "Studio Archive"}
                 </span>
               </div>
             </div>

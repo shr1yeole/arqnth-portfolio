@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import ArqnthLogo from "@/components/ui/ArqnthLogo";
 import { 
   LayoutDashboard, 
   Building2, 
@@ -29,10 +30,10 @@ export default function AdminNav() {
     <aside className="w-full md:w-64 bg-charcoal text-canvas p-6 flex flex-col justify-between min-h-screen border-r border-border-hairline/20">
       <div className="space-y-8">
         {/* Studio Admin Header */}
-        <div>
-          <span className="font-label-caps text-[0.625rem] text-canvas/50 uppercase tracking-[0.25em] block mb-1">
-            ArqNTH Designs LLP
-          </span>
+        <div className="space-y-3">
+          <Link href="/" className="inline-block" aria-label="Return to website">
+            <ArqnthLogo className="h-9 w-auto" invert={true} />
+          </Link>
           <h2 className="font-headline text-xl text-canvas">Atelier Console</h2>
         </div>
 

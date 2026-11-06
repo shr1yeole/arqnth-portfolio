@@ -8,8 +8,8 @@ import { ArrowUpRight, ArrowRight } from "lucide-react";
 import NewsletterForm from "@/components/news/NewsletterForm";
 
 export const metadata: Metadata = {
-  title: "News & Chronicles — ArqNTH Designs LLP",
-  description: "Archival dispatches, critical monographs, biennale essays, and construction chronicles from ArqNTH Designs.",
+  title: "News & Chronicles — Architectural Dispatches",
+  description: "Archival dispatches, critical monographs, biennale essays, and construction chronicles.",
 };
 
 export default async function NewsPage() {

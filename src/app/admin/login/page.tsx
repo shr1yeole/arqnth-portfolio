@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Lock, ArrowRight } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import ArqnthLogo from "@/components/ui/ArqnthLogo";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -63,12 +64,9 @@ export default function AdminLoginPage() {
 
       <div className="max-w-md w-full mx-auto bg-surface-container-high/10 p-8 sm:p-12 border border-border-hairline/20 space-y-8">
         <div>
-          <div className="w-10 h-10 rounded-full bg-canvas/10 flex items-center justify-center text-canvas mb-4">
-            <Lock size={16} />
+          <div className="mb-6">
+            <ArqnthLogo className="h-12 w-auto" invert={true} />
           </div>
-          <span className="font-label-caps text-label-caps uppercase tracking-[0.25em] text-canvas/50 block mb-1">
-            ArqNTH Designs LLP
-          </span>
           <h1 className="font-headline text-3xl text-canvas">Atelier Admin Access</h1>
           <p className="font-body text-xs text-canvas/70 font-light mt-2 leading-relaxed">
             Authorized studio partners &amp; curators only. All access transactions are logged to the monograph register.
@@ -136,7 +134,7 @@ export default function AdminLoginPage() {
       </div>
 
       <div className="text-center font-label-caps text-label-caps text-canvas/40 uppercase tracking-[0.15em] text-[0.625rem]">
-        © 2025 ArqNTH Designs LLP. All Architectural Rights Reserved.
+        © 2025. All Architectural Rights Reserved.
       </div>
     </main>
   );

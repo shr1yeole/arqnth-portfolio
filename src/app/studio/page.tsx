@@ -7,7 +7,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { getTeam } from "@/lib/supabase/db";
 
 export const metadata: Metadata = {
-  title: "Studio — ArqNTH Designs LLP",
+  title: "Studio — Architectural Practice & Spatial Monograph",
   description: "An architectural monograph practice cultivating radical spatial discipline, monolithic thermal mass, and timeless modern silence across the Indian subcontinent.",
 };
 
@@ -56,7 +56,7 @@ export default async function StudioPage() {
               Architecture as a Dialogue Between Light, Mass, and Human Stillness.
             </h1>
             <p className="font-body text-canvas/80 text-lg md:text-xl max-w-2xl font-light leading-relaxed mb-10">
-              Rooted in the extreme climate conditions of the subcontinent, ArqNTH designs spaces of tectonic permanence—where concrete, basalt, and rammed earth temper atmospheric turbulence into sanctuaries of contemplative calm.
+              Rooted in the extreme climate conditions of the subcontinent, the studio designs spaces of tectonic permanence—where concrete, basalt, and rammed earth temper atmospheric turbulence into sanctuaries of contemplative calm.
             </p>
             <div className="flex items-center gap-6">
               <a
@@ -278,7 +278,7 @@ export default async function StudioPage() {
             Leadership of the Practice
           </h2>
           <p className="font-body text-sm text-on-surface-variant font-light leading-relaxed">
-            ArqNTH is directed by founding partners combining three decades of international field practice, academic research at CEPT &amp; ETH Zürich, and material authorship.
+            The practice is directed by founding partners combining three decades of international field practice, academic research at CEPT &amp; ETH Zürich, and material authorship.
           </p>
         </div>
 

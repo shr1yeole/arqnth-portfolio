@@ -6,7 +6,7 @@ import { getProjects } from "@/lib/supabase/db";
 import { ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Projects & Monograph Register — ArqNTH Designs LLP",
+  title: "Projects & Monograph Register",
   description: "Monographic archive of built and realized architectural works across private residential, institutional, and cultural typologies.",
 };
 

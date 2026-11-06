@@ -7,7 +7,7 @@ import { getCareers } from "@/lib/supabase/db";
 import { Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Contact & Careers — ArqNTH Designs LLP",
+  title: "Contact & Careers",
   description: "Atelier locations in New Delhi and Bengaluru. Private commissions and speculative career applications.",
 };
 
@@ -147,7 +147,7 @@ export default async function ContactCareerPage() {
             </div>
 
             <p className="font-body text-sm md:text-base text-on-surface-variant font-light leading-relaxed">
-              ArqNTH operates not as a commercial production facility, but as a disciplined architectural laboratory. We do not rush design iterations. Every project is tested through physical casts, thermal simulations, and slow joinery mockups.
+              The practice operates not as a commercial production facility, but as a disciplined architectural laboratory. We do not rush design iterations. Every project is tested through physical casts, thermal simulations, and slow joinery mockups.
             </p>
 
             <div className="space-y-4 pt-4 border-t border-border-hairline text-xs font-body text-on-surface-variant font-light leading-relaxed">

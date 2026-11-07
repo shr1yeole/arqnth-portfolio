@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { User, Menu, X, ArrowUpRight } from "lucide-react";
 import ArqnthLogo from "@/components/ui/ArqnthLogo";
 
@@ -11,7 +10,6 @@ interface HeaderProps {
 }
 
 export default function Header({ transparentInitially = false }: HeaderProps) {
-  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(!transparentInitially);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -41,12 +39,6 @@ export default function Header({ transparentInitially = false }: HeaderProps) {
     { name: "CONTACT + CAREER", href: "/contact-career" },
   ];
 
-  const isActive = (href: string) => {
-    if (href === "/projects") return pathname.startsWith("/projects");
-    if (href === "/news") return pathname.startsWith("/news");
-    return pathname === href;
-  };
-
   return (
     <>
       <header
@@ -66,21 +58,15 @@ export default function Header({ transparentInitially = false }: HeaderProps) {
           {/* Desktop Navigation */}
           <div className="flex items-center gap-8 lg:gap-10">
             <nav className="hidden md:flex items-center gap-8 lg:gap-10">
-              {navLinks.map((link) => {
-                const active = isActive(link.href);
-                return (
-                  <Link
-                    key={link.name}
-                    href={link.href}
-                    className={`font-label-caps text-label-caps uppercase tracking-[0.18em] transition-all duration-200 pb-0.5 ${active
-                        ? "border-b border-primary text-on-surface opacity-100 font-medium"
-                        : "text-on-surface-variant opacity-75 hover:opacity-100 hover:text-on-surface border-b border-transparent"
-                      }`}
-                  >
-                    {link.name}
-                  </Link>
-                );
-              })}
+              {navLinks.map((link) => (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className="font-label-caps text-label-caps uppercase tracking-[0.18em] text-on-surface-variant opacity-80 hover:opacity-100 hover:text-on-surface transition-all duration-200"
+                >
+                  {link.name}
+                </Link>
+              ))}
             </nav>
 
             {/* Admin Access Button */}

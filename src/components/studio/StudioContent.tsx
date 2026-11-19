@@ -58,11 +58,11 @@ export default function StudioContent() {
         });
       }
 
-      // Caption offset to accommodate double size
+      // Caption offset to accommodate double size without overlapping
       if (captionRef.current) {
         gsap.to(captionRef.current, {
-          y: clamped === 0 ? 38 : 0,
-          scale: clamped === 0 ? 1.12 : 1.0,
+          y: clamped === 0 ? 98 : 0,
+          scale: clamped === 0 ? 1.08 : 1.0,
           duration: 1.05,
           ease: "power3.inOut",
           overwrite: "auto",
@@ -187,9 +187,9 @@ export default function StudioContent() {
         { x: 0, y: 0, opacity: 0, scale: 0.65 }
       );
 
-      // Start portrait at double size (1.85) and offset caption
+      // Start portrait at double size (1.85) and place caption safely below the expanded image
       gsap.set(portraitRef.current, { scale: 1.85 });
-      gsap.set(captionRef.current, { y: 38, scale: 1.12 });
+      gsap.set(captionRef.current, { y: 98, scale: 1.08 });
 
       const introTl = gsap.timeline({ delay: 0.2 });
 
@@ -212,16 +212,16 @@ export default function StudioContent() {
         );
       }
 
-      // Founder text slides up smoothly
+      // Founder text slides up smoothly into place well below the double-sized image
       if (captionRef.current) {
         introTl.fromTo(
           captionRef.current,
           {
-            y: 16,
+            y: 118,
             opacity: 0,
           },
           {
-            y: 0,
+            y: 98,
             opacity: 1,
             duration: 0.9,
             ease: "power3.out",
@@ -465,15 +465,15 @@ export default function StudioContent() {
           </div>
         </div>
 
-        {/* Dynamic High-Visibility Scroll Prompt Pinned at Bottom (Scroll-Only Cue) */}
+        {/* Sleek Minimalist Scroll Prompt Pinned at Bottom (Reduced Size) */}
         <div
           ref={scrollPromptRef}
-          className="absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1.5 select-none pointer-events-none"
+          className="absolute bottom-5 md:bottom-7 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1 select-none pointer-events-none"
         >
-          <div className="flex items-center gap-2.5 px-5 py-2 rounded-full bg-neutral-900 text-white shadow-lg">
-            <span className="font-mono text-xs md:text-[13px] uppercase tracking-[0.22em] font-medium text-white">
+          <div className="flex items-center gap-2 px-3.5 py-1 md:px-4 md:py-1.5 rounded-full bg-neutral-900 text-white shadow-md">
+            <span className="font-mono text-[10px] md:text-[11px] uppercase tracking-[0.2em] font-medium text-white">
               {step === 0
-                ? "Scroll to explore & unfold 01"
+                ? "Scroll to explore"
                 : step === 1
                 ? "Scroll to unfold 02"
                 : step === 2
@@ -484,7 +484,7 @@ export default function StudioContent() {
             </span>
             {step < 4 && (
               <ChevronDown
-                size={16}
+                size={12}
                 className="animate-bounce text-white/90"
               />
             )}

@@ -15,19 +15,24 @@ interface SlideData {
 
 const SLIDES: SlideData[] = [
   {
-    title: "Monolithic Light Well",
+    title: "Gateway Waterfront Promenade & Amphitheater",
     image: "/images/splash/splash-1.jpg",
-    alt: "Monolithic raw concrete circular atrium with central skylight casting directional beam on circular floor plinth and curved concrete staircase",
+    alt: "Civic waterfront stepped amphitheater and monumental promenade framed by the Gateway of India harbor and sailboats",
   },
   {
-    title: "Curvilinear Pavilion at Dusk",
+    title: "Brick Masonry Arch Garden Courtyard",
     image: "/images/splash/splash-2.jpg",
-    alt: "Sweeping organic curved architectural pavilion facade with illuminated warm interior glazing against dusk twilight",
+    alt: "Linear urban park courtyard articulated with exposed brick vaulted arch gateways, geometric paved plazas, and timber pergolas",
   },
   {
-    title: "Parametric Cultural Forum",
+    title: "Solar-Equipped High-Rise Monograph Tower",
     image: "/images/splash/splash-3.jpg",
-    alt: "Expansive white parametric shell architectural complex and reflective stone plaza with public sculptures",
+    alt: "Aerial perspective of modern multi-story residential and commercial towers featuring terracotta and precast cladding with solar array roofscape",
+  },
+  {
+    title: "Travertine Marble Grand Atrium",
+    image: "/images/splash/splash-4.jpg",
+    alt: "Monumental luxury lobby interior with soaring travertine stone columns, cantilevered glass meeting mezzanine, and floating halo luminaires",
   },
 ];
 

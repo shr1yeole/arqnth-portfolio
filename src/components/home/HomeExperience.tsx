@@ -4,8 +4,10 @@ import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { gsap } from "gsap";
-import ArqnthLogo from "@/components/ui/ArqnthLogo";
 import Logo3D from "@/components/home/Logo3D";
+import StudioContent from "@/components/studio/StudioContent";
+import { TeamMember } from "@/types";
+import { INITIAL_TEAM } from "@/lib/data/initialData";
 
 interface SlideData {
   title: string;
@@ -36,20 +38,21 @@ const SLIDES: SlideData[] = [
   },
 ];
 
-export default function HomeExperience() {
+interface HomeExperienceProps {
+  initialTeam?: TeamMember[];
+}
+
+export default function HomeExperience({ initialTeam }: HomeExperienceProps) {
   const router = useRouter();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
+  const team = initialTeam && initialTeam.length > 0 ? initialTeam : INITIAL_TEAM;
 
   const splashRef = useRef<HTMLDivElement>(null);
   const splashInnerRef = useRef<HTMLDivElement>(null);
+  const studioContainerRef = useRef<HTMLDivElement>(null);
 
-  // Prefetch the /studio route so navigation is instantaneous
-  useEffect(() => {
-    router.prefetch("/studio");
-  }, [router]);
-
-  // Auto slide interval (6000ms) strictly across only these 4 images
+  // Auto slide interval (6000ms) strictly cycling the 4 architectural project images
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % SLIDES.length);
@@ -57,13 +60,14 @@ export default function HomeExperience() {
     return () => clearInterval(timer);
   }, []);
 
-  // When splash is clicked, slide up curtain smoothly and redirect to /studio
+  // When splash is clicked, slide up curtain smoothly to reveal the Studio page
   const handleOpenStudio = () => {
     if (isAnimating) return;
     setIsAnimating(true);
 
     const splash = splashRef.current;
     const splashInner = splashInnerRef.current;
+    const studioContainer = studioContainerRef.current;
 
     if (!splash) {
       router.push("/studio");
@@ -73,7 +77,9 @@ export default function HomeExperience() {
     // GSAP high-end curtain slide-up
     const tl = gsap.timeline({
       onComplete: () => {
-        router.push("/studio");
+        // Completely take splash offscreen & update URL to /studio seamlessly
+        splash.style.display = "none";
+        window.history.replaceState(null, "", "/studio");
       },
     });
 
@@ -97,11 +103,31 @@ export default function HomeExperience() {
         0
       );
     }
+
+    // 3. Studio page mounted directly underneath scales & reveals smoothly with ZERO black screen
+    if (studioContainer) {
+      tl.fromTo(
+        studioContainer,
+        {
+          opacity: 0.8,
+          scale: 0.985,
+          y: 30,
+        },
+        {
+          opacity: 1,
+          scale: 1,
+          y: 0,
+          duration: 1.15,
+          ease: "power3.out",
+        },
+        0.05
+      );
+    }
   };
 
   return (
-    <div className="relative w-full h-screen bg-charcoal overflow-hidden select-none">
-      {/* 1. CINEMATIC FULL-SCREEN SPLASH CURTAIN (ONLY THE 4 SPECIFIED IMAGES) */}
+    <div className="relative w-full min-h-screen bg-background overflow-hidden">
+      {/* 1. CINEMATIC FULL-SCREEN SPLASH CURTAIN (WITH 4 PROJECT RENDERS & INTERACTIVE 3D LOGO) */}
       <div
         ref={splashRef}
         id="intro-viewport"
@@ -148,6 +174,11 @@ export default function HomeExperience() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* 2. STUDIO PAGE MOUNTED DIRECTLY UNDERNEATH (PREVENTS ANY BLACK SCREEN DURING TRANSITION) */}
+      <div ref={studioContainerRef} className="relative z-30 w-full min-h-screen">
+        <StudioContent team={team} />
       </div>
     </div>
   );

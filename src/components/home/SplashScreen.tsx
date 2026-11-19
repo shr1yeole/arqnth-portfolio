@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import ArqnthLogo from "@/components/ui/ArqnthLogo";
+import Logo3D from "@/components/home/Logo3D";
 
 interface SlideData {
   title: string;
@@ -70,8 +71,8 @@ export default function SplashScreen() {
           <div
             key={slide.image}
             className={`absolute inset-0 w-full h-full transition-all duration-[1200ms] ease-out ${idx === currentSlide
-                ? "opacity-100 scale-105 z-10"
-                : "opacity-0 scale-100 z-0 pointer-events-none"
+              ? "opacity-100 scale-105 z-10"
+              : "opacity-0 scale-100 z-0 pointer-events-none"
               }`}
           >
             <Image
@@ -87,10 +88,13 @@ export default function SplashScreen() {
           </div>
         ))}
 
-        {/* Centered Brand Logo (Doubled Size with High-Contrast ARQ Text) */}
-        <div className="absolute inset-0 z-20 flex items-center justify-center pointer-events-none p-6 select-none">
-          <div className="drop-shadow-[0_12px_40px_rgba(0,0,0,0.65)]">
-            <ArqnthLogo className="h-64 sm:h-80 md:h-[28rem] lg:h-[32rem] w-auto max-h-[75vh]" invert={true} />
+        {/* Centered Interactive 3D Brand Logo Monolith */}
+        <div className="absolute inset-0 z-20 flex items-center justify-center p-4 select-none pointer-events-none">
+          <div className="pointer-events-auto w-full max-w-[24rem] sm:max-w-[28rem] md:max-w-[32rem] lg:max-w-[36rem] h-[65vh] sm:h-[70vh] md:h-[75vh] flex items-center justify-center">
+            <Logo3D
+              className="w-full h-full"
+              onEnterStudio={handleScreenClick}
+            />
           </div>
         </div>
       </div>

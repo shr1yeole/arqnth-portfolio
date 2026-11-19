@@ -13,9 +13,7 @@ export default function ArqnthLogo({
       alt="ARQ Nth DESIGNS"
       width={488}
       height={743}
-      className={`object-contain transition-all duration-200 ${className} ${
-        invert ? "brightness-0 invert" : ""
-      }`}
+      className={`object-contain transition-opacity duration-200 ${className}`}
       priority
     />
   );

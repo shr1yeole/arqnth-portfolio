@@ -87,10 +87,10 @@ export default function SplashScreen() {
           </div>
         ))}
 
-        {/* Centered Brand Logo */}
+        {/* Centered Brand Logo (Doubled Size with High-Contrast ARQ Text) */}
         <div className="absolute inset-0 z-20 flex items-center justify-center pointer-events-none p-6 select-none">
-          <div className="drop-shadow-[0_10px_30px_rgba(0,0,0,0.55)]">
-            <ArqnthLogo className="h-32 sm:h-44 md:h-56 w-auto" invert={true} />
+          <div className="drop-shadow-[0_12px_40px_rgba(0,0,0,0.65)]">
+            <ArqnthLogo className="h-64 sm:h-80 md:h-[28rem] lg:h-[32rem] w-auto max-h-[75vh]" invert={true} />
           </div>
         </div>
       </div>

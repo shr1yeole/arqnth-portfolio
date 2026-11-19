@@ -1,17 +1,21 @@
 import { Metadata } from "next";
 import Header from "@/components/layout/Header";
+import HorizontalProjectsGallery from "@/components/projects/HorizontalProjectsGallery";
 
 export const metadata: Metadata = {
-  title: "Projects & Monograph Register",
+  title: "Projects & Monograph Register | ArqNTH Designs",
   description:
-    "Monographic archive of built and realized architectural works across private residential, institutional, and cultural typologies.",
+    "Curated monographic archive of built and realized architectural works across private residential, institutional, and cultural typologies.",
 };
 
 export default function ProjectsPage() {
   return (
-    <main className="w-full min-h-screen bg-white">
-      {/* Pristine White Canvas with Transparent Header */}
+    <main className="relative w-full h-screen overflow-hidden bg-black">
+      {/* Transparent Header with Active PROJECTS Label */}
       <Header alwaysTransparent={true} />
+
+      {/* Cinematic Horizontal Scrolling Cards Showcase with Expanding Zoom */}
+      <HorizontalProjectsGallery />
     </main>
   );
 }

@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import ArqnthLogo from "@/components/ui/ArqnthLogo";
 
 interface SlideData {
   title: string;
@@ -85,6 +86,13 @@ export default function SplashScreen() {
             <div className="absolute inset-0 bg-gradient-to-t from-charcoal/40 via-transparent to-charcoal/20 pointer-events-none" />
           </div>
         ))}
+
+        {/* Centered Brand Logo */}
+        <div className="absolute inset-0 z-20 flex items-center justify-center pointer-events-none p-6 select-none">
+          <div className="drop-shadow-[0_10px_30px_rgba(0,0,0,0.55)]">
+            <ArqnthLogo className="h-32 sm:h-44 md:h-56 w-auto" invert={true} />
+          </div>
+        </div>
       </div>
     </div>
   );

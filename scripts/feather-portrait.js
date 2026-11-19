@@ -4,7 +4,7 @@ async function createFeatheredImage() {
   const meta = await sharp('public/images/founder.jpg').metadata();
   const w = meta.width;
   const h = meta.height;
-  const r = 90; // smooth corner radius
+  const r = 40; // smooth corner radius
   const feather = 15; // feather reduced to half (from 30 down to 15)
   const inset = 30; // tighter inset matching the half-feather
 

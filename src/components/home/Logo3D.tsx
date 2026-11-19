@@ -33,8 +33,8 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
     const width = container.clientWidth || 500;
     const height = container.clientHeight || 500;
 
-    const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 100);
-    camera.position.set(0, 0, 7.8);
+    const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
+    camera.position.set(0, 0, 7.5);
 
     const renderer = new THREE.WebGLRenderer({
       alpha: true,
@@ -44,33 +44,33 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.35;
+    renderer.toneMappingExposure = 1.3;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     container.appendChild(renderer.domElement);
 
-    // --- Studio Caustic & Glass Lighting ---
+    // --- Architectural Studio Lighting ---
     // 1. Warm ambient bounce
-    const ambientLight = new THREE.AmbientLight(0xfffbf5, 1.4);
+    const ambientLight = new THREE.AmbientLight(0xfff8f0, 1.3);
     scene.add(ambientLight);
 
-    // 2. High-intensity key directional light (produces sharp glass specular lines)
-    const keyLight = new THREE.DirectionalLight(0xffffff, 3.0);
-    keyLight.position.set(5.0, 6.5, 6.0);
+    // 2. High-angle architectural key light (creates crisp top/side shadows)
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.6);
+    keyLight.position.set(4.5, 6.0, 5.5);
     scene.add(keyLight);
 
-    // 3. Cool fill light for subtle chromatic refraction
-    const fillLight = new THREE.DirectionalLight(0xbfdbfe, 1.3);
-    fillLight.position.set(-5.5, -3.5, 4.0);
+    // 3. Cool secondary rim / fill light
+    const fillLight = new THREE.DirectionalLight(0xcfdbe6, 1.1);
+    fillLight.position.set(-5.0, -3.0, 3.5);
     scene.add(fillLight);
 
-    // 4. Interactive dynamic cursor light (creates animated reflections through the glass prism)
-    const cursorLight = new THREE.PointLight(0xffffff, 4.2, 14, 1.2);
-    cursorLight.position.set(0, 0, 3.2);
+    // 4. Interactive dynamic cursor light (tracks mouse across 3D coordinates)
+    const cursorLight = new THREE.PointLight(0xffffff, 3.5, 12, 1.2);
+    cursorLight.position.set(0, 0, 3.0);
     scene.add(cursorLight);
 
-    // 5. Backlight rim (illuminates the frosted interior and internal caustics)
-    const rimLight = new THREE.PointLight(0xa5cbf5, 2.6, 10, 1.4);
-    rimLight.position.set(0, 0, -3.0);
+    // 5. Backlight rim
+    const rimLight = new THREE.PointLight(0xb4d4e6, 2.0, 8, 1.5);
+    rimLight.position.set(0, 0, -2.5);
     scene.add(rimLight);
 
     // --- 3D Logo Monolith Construction ---
@@ -105,131 +105,54 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
     const shadowTexture = textureLoader.load("/logo-shadow.png");
 
     // Contact Shadow Plane (Suspended dynamic shadow)
-    const shadowGeo = new THREE.PlaneGeometry(modelWidth * 1.7, modelHeight * 1.45);
+    const shadowGeo = new THREE.PlaneGeometry(modelWidth * 1.6, modelHeight * 1.4);
     const shadowMat = new THREE.MeshBasicMaterial({
       map: shadowTexture,
       transparent: true,
-      opacity: 0.6,
+      opacity: 0.65,
       depthWrite: false,
     });
     const shadowMesh = new THREE.Mesh(shadowGeo, shadowMat);
-    shadowMesh.position.set(0, -0.22, -0.5);
+    shadowMesh.position.set(0, -0.2, -0.45);
     rootGroup.add(shadowMesh);
 
-    // --- 1. GLASSMORPHIC BACKING MONOLITH TABLET ---
-    // Smooth rounded beveled crystal glass plate that floats directly behind the logo
-    const plateW = modelWidth * 1.28;
-    const plateH = modelHeight * 1.16;
-    const plateRadius = 0.22;
-    const plateShape = new THREE.Shape();
-    const px = -plateW / 2;
-    const py = -plateH / 2;
-
-    plateShape.moveTo(px + plateRadius, py);
-    plateShape.lineTo(px + plateW - plateRadius, py);
-    plateShape.quadraticCurveTo(px + plateW, py, px + plateW, py + plateRadius);
-    plateShape.lineTo(px + plateW, py + plateH - plateRadius);
-    plateShape.quadraticCurveTo(px + plateW, py + plateH, px + plateW - plateRadius, py + plateH);
-    plateShape.lineTo(px + plateRadius, py + plateH);
-    plateShape.quadraticCurveTo(px, py + plateH, px, py + plateH - plateRadius);
-    plateShape.lineTo(px, py + plateRadius);
-    plateShape.quadraticCurveTo(px, py, px + plateRadius, py);
-
-    const plateExtrudeSettings = {
-      depth: 0.07,
-      bevelEnabled: true,
-      bevelSegments: 4,
-      steps: 1,
-      bevelSize: 0.035,
-      bevelThickness: 0.035,
-    };
-    const glassPlateGeo = new THREE.ExtrudeGeometry(plateShape, plateExtrudeSettings);
-    glassPlateGeo.center();
-
-    // Pure frosted architectural crystal glass material
-    const glassPlateMat = new THREE.MeshPhysicalMaterial({
-      color: 0xffffff,
-      transmission: 0.91,
-      opacity: 0.82,
-      transparent: true,
-      roughness: 0.17,
-      ior: 1.52,
-      thickness: 0.75,
-      specularIntensity: 1.0,
-      specularColor: new THREE.Color(0xffffff),
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.06,
-      attenuationColor: new THREE.Color(0xdceeff),
-      attenuationDistance: 1.1,
-      reflectivity: 0.92,
-      depthWrite: false,
-      side: THREE.DoubleSide,
-    });
-    const glassPlateMesh = new THREE.Mesh(glassPlateGeo, glassPlateMat);
-    glassPlateMesh.position.set(0, 0, -0.06);
-    modelGroup.add(glassPlateMesh);
-
-    // Beveled crystal edge highlight wireframe (characteristic of glassmorphic borders)
-    const glassEdgesGeo = new THREE.EdgesGeometry(glassPlateGeo, 28);
-    const glassEdgesMat = new THREE.LineBasicMaterial({
-      color: 0xffffff,
-      transparent: true,
-      opacity: 0.38,
-      linewidth: 1,
-    });
-    const glassEdgesLine = new THREE.LineSegments(glassEdgesGeo, glassEdgesMat);
-    glassPlateMesh.add(glassEdgesLine);
-
-    // --- 2. 3D FROSTED CRYSTAL LOGO RELIEF ---
-    // Front Face (Polished & Frosted Optical Glass with beveled normal prism)
+    // Front Face Material (Monolithic brushed titanium / fine limestone)
     const frontMat = new THREE.MeshPhysicalMaterial({
       map: logoTexture,
       normalMap: normalTexture,
-      normalScale: new THREE.Vector2(2.2, 2.2),
-      roughness: 0.2,
-      metalness: 0.1,
-      transmission: 0.88,
-      ior: 1.5,
-      thickness: 0.85,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.07,
-      reflectivity: 0.9,
-      specularIntensity: 1.0,
-      attenuationColor: new THREE.Color(0xecf4ff),
-      attenuationDistance: 0.9,
+      normalScale: new THREE.Vector2(1.8, 1.8),
+      roughness: 0.3,
+      metalness: 0.22,
+      clearcoat: 0.5,
+      clearcoatRoughness: 0.18,
+      reflectivity: 0.85,
       transparent: true,
       alphaTest: 0.08,
       side: THREE.FrontSide,
       depthWrite: true,
     });
 
-    // Back Face (Interior Frosted Silica Reflection)
+    // Back Face Material
     const backMat = new THREE.MeshPhysicalMaterial({
       map: logoTexture,
       normalMap: normalTexture,
-      normalScale: new THREE.Vector2(-2.2, 2.2),
-      roughness: 0.3,
-      metalness: 0.08,
-      transmission: 0.84,
-      ior: 1.48,
-      thickness: 0.7,
-      clearcoat: 0.5,
-      clearcoatRoughness: 0.15,
+      normalScale: new THREE.Vector2(-1.8, 1.8),
+      roughness: 0.38,
+      metalness: 0.18,
+      clearcoat: 0.35,
+      clearcoatRoughness: 0.22,
       transparent: true,
       alphaTest: 0.08,
       side: THREE.BackSide,
       depthWrite: true,
     });
 
-    // Internal Core Slices (Volumetric frosted glass body)
-    const coreMat = new THREE.MeshPhysicalMaterial({
+    // Internal Solid Slices (Creates dense, tangible physical thickness)
+    const coreMat = new THREE.MeshStandardMaterial({
       map: logoTexture,
-      color: 0xf8fbff,
-      roughness: 0.26,
-      transmission: 0.82,
-      metalness: 0.06,
-      ior: 1.48,
-      thickness: 0.6,
+      color: 0xdddddd,
+      roughness: 0.45,
+      metalness: 0.2,
       transparent: true,
       alphaTest: 0.08,
       side: THREE.DoubleSide,
@@ -283,7 +206,7 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
       mouseX = nx;
       mouseY = ny;
 
-      // Cursor light dynamically illuminates glass surface normals and caustics
+      // Cursor light dynamically illuminates logo surface normals
       cursorLight.position.x = nx * 3.8;
       cursorLight.position.y = ny * 3.8;
 
@@ -367,7 +290,7 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
       const floatRotZ = Math.sin(elapsedTime * 0.9) * 0.02;
 
       modelGroup.position.y = floatY;
-      shadowMesh.position.y = -0.22 + floatY * 0.35;
+      shadowMesh.position.y = -0.2 + floatY * 0.35;
       const shadowScale = 1.0 - floatY * 0.25;
       shadowMesh.scale.set(shadowScale, shadowScale, 1);
 
@@ -412,14 +335,10 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
       }
 
       planeGeo.dispose();
-      glassPlateGeo.dispose();
-      glassEdgesGeo.dispose();
       shadowGeo.dispose();
       frontMat.dispose();
       backMat.dispose();
       coreMat.dispose();
-      glassPlateMat.dispose();
-      glassEdgesMat.dispose();
       shadowMat.dispose();
       logoTexture.dispose();
       normalTexture.dispose();
@@ -446,18 +365,18 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
           isLoaded ? "opacity-100" : "opacity-0"
         }`}
         style={{ touchAction: "none" }}
-        title="Interactive 3D Glassmorphic Monolith — Drag to rotate in 3D, click to enter"
+        title="Interactive 3D Architectural Monolith — Drag to rotate in 3D, click to enter"
       />
 
-      {/* Glassmorphic Interactive Guidance Micro-badge */}
+      {/* Interactive Guidance Micro-badge */}
       <div
         className={`absolute -bottom-10 md:-bottom-12 left-1/2 -translate-x-1/2 pointer-events-none transition-all duration-500 whitespace-nowrap text-center ${
-          isLoaded ? "opacity-90 translate-y-0" : "opacity-0 translate-y-2"
+          isLoaded ? "opacity-85 translate-y-0" : "opacity-0 translate-y-2"
         }`}
       >
-        <div className="inline-flex items-center gap-2.5 font-mono text-[9px] md:text-[11px] uppercase tracking-[0.24em] text-white/90 bg-white/10 backdrop-blur-2xl px-5 py-2 rounded-full border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.35)]">
-          <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 shadow-[0_0_8px_rgba(103,232,249,0.8)] animate-pulse" />
-          <span>{isDragging ? "Rotating Glass Monolith" : "Drag to rotate 3D • Click to enter"}</span>
+        <div className="inline-flex items-center gap-2 font-mono text-[9px] md:text-[11px] uppercase tracking-[0.24em] text-white/80 bg-black/50 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/15 shadow-xl">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span>{isDragging ? "Rotating 3D Monolith" : "Drag to rotate 3D • Click to enter"}</span>
         </div>
       </div>
     </div>

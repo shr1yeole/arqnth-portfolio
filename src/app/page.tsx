@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import SplashScreen from "@/components/home/SplashScreen";
+import HomeExperience from "@/components/home/HomeExperience";
 
 export const metadata: Metadata = {
   title: "Architecture as a Dialogue Between Light, Mass, & Stillness",
@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <main className="w-full h-screen overflow-hidden bg-charcoal">
-      <SplashScreen />
+    <main className="w-full min-h-screen bg-background">
+      <HomeExperience />
     </main>
   );
 }

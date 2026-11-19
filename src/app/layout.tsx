@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
+import SmoothScroll from "@/components/providers/SmoothScroll";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -138,7 +139,7 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-background text-on-surface antialiased font-light selection:bg-charcoal selection:text-canvas">
-        {children}
+        <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
   );

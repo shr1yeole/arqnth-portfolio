@@ -2,10 +2,9 @@
 
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowUpRight, ArrowUp } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowRight } from "lucide-react";
 import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
 import { gsap } from "gsap";
 
 interface SlideData {
@@ -33,179 +32,93 @@ const SLIDES: SlideData[] = [
 ];
 
 export default function HomeExperience() {
+  const router = useRouter();
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isOpened, setIsOpened] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
 
   const splashRef = useRef<HTMLDivElement>(null);
   const splashInnerRef = useRef<HTMLDivElement>(null);
-  const homeContentRef = useRef<HTMLDivElement>(null);
-  const headerWrapperRef = useRef<HTMLDivElement>(null);
+  const studioPreviewRef = useRef<HTMLDivElement>(null);
 
-  // Auto slide interval for the 3 images (6000ms) while splash is visible
+  // Prefetch the /studio route so navigation is instantaneous
   useEffect(() => {
-    if (isOpened) return;
+    router.prefetch("/studio");
+  }, [router]);
+
+  // Auto slide interval (6000ms) for the 3 splash photos
+  useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % SLIDES.length);
     }, 6000);
     return () => clearInterval(timer);
-  }, [isOpened]);
+  }, []);
 
-  // Handle slide up animation
+  // When splash is clicked, slide up curtain smoothly and redirect to /studio
   const handleOpenStudio = () => {
-    if (isAnimating || isOpened) return;
+    if (isAnimating) return;
     setIsAnimating(true);
 
     const splash = splashRef.current;
     const splashInner = splashInnerRef.current;
-    const homeContent = homeContentRef.current;
-    const headerWrapper = headerWrapperRef.current;
+    const studioPreview = studioPreviewRef.current;
 
-    if (!splash || !homeContent) return;
+    if (!splash) {
+      router.push("/studio");
+      return;
+    }
 
-    // GSAP luxury curtain slide-up timeline
+    // GSAP high-end curtain slide-up
     const tl = gsap.timeline({
       onComplete: () => {
-        setIsOpened(true);
-        setIsAnimating(false);
-        if (splash) {
-          splash.style.visibility = "hidden";
-          splash.style.pointerEvents = "none";
-        }
+        router.push("/studio");
       },
     });
 
     // 1. Splash curtain slides UP smoothly
     tl.to(splash, {
       yPercent: -100,
-      duration: 1.45,
+      duration: 1.15,
       ease: "power4.inOut",
     });
 
-    // 2. Optical counter-parallax on the interior splash image
+    // 2. Optical counter-parallax on interior splash photography
     if (splashInner) {
       tl.to(
         splashInner,
         {
-          yPercent: 25,
+          yPercent: 20,
           scale: 1.0,
-          duration: 1.45,
+          duration: 1.15,
           ease: "power4.inOut",
         },
         0
       );
     }
 
-    // 3. Homepage content beneath scales & fades in with architectural poise
-    tl.fromTo(
-      homeContent,
-      {
-        opacity: 0.45,
-        scale: 0.95,
-        y: 50,
-      },
-      {
-        opacity: 1,
-        scale: 1,
-        y: 0,
-        duration: 1.35,
-        ease: "power3.out",
-      },
-      0.15
-    );
-
-    // 4. Fixed header slides softly down into position
-    if (headerWrapper) {
+    // 3. Studio page underneath scales & reveals smoothly
+    if (studioPreview) {
       tl.fromTo(
-        headerWrapper,
+        studioPreview,
         {
-          opacity: 0,
-          y: -30,
+          opacity: 0.5,
+          scale: 0.96,
+          y: 40,
         },
         {
           opacity: 1,
+          scale: 1,
           y: 0,
-          duration: 1.0,
-          ease: "power2.out",
+          duration: 1.1,
+          ease: "power3.out",
         },
-        0.35
+        0.1
       );
     }
-  };
-
-  // Handle reverse animation (Return to prologue)
-  const handleReturnToPrologue = (e: React.MouseEvent) => {
-    e.preventDefault();
-    if (isAnimating || !isOpened) return;
-    setIsAnimating(true);
-
-    const splash = splashRef.current;
-    const splashInner = splashInnerRef.current;
-    const homeContent = homeContentRef.current;
-    const headerWrapper = headerWrapperRef.current;
-
-    if (!splash || !homeContent) return;
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
-
-    splash.style.visibility = "visible";
-    splash.style.pointerEvents = "auto";
-
-    const tl = gsap.timeline({
-      onComplete: () => {
-        setIsOpened(false);
-        setIsAnimating(false);
-      },
-    });
-
-    tl.to(splash, {
-      yPercent: 0,
-      duration: 1.35,
-      ease: "power4.inOut",
-    });
-
-    if (splashInner) {
-      tl.to(
-        splashInner,
-        {
-          yPercent: 0,
-          scale: 1.05,
-          duration: 1.35,
-          ease: "power4.inOut",
-        },
-        0
-      );
-    }
-
-    if (headerWrapper) {
-      tl.to(
-        headerWrapper,
-        {
-          opacity: 0,
-          y: -25,
-          duration: 0.8,
-          ease: "power2.in",
-        },
-        0
-      );
-    }
-
-    tl.to(
-      homeContent,
-      {
-        opacity: 0.5,
-        scale: 0.96,
-        y: 40,
-        duration: 1.1,
-        ease: "power3.inOut",
-      },
-      0
-    );
   };
 
   return (
-    <div className="relative w-full min-h-screen bg-background overflow-x-hidden">
-      {/* 1. CINEMATIC SPLASH SCREEN CURTAIN OVERLAY */}
+    <div className="relative w-full min-h-screen bg-background overflow-hidden">
+      {/* 1. CINEMATIC FULL-SCREEN SPLASH CURTAIN */}
       <div
         ref={splashRef}
         id="intro-viewport"
@@ -244,155 +157,58 @@ export default function HomeExperience() {
         </div>
       </div>
 
-      {/* 2. FIXED HEADER (ANIMATES IN AS SPLASH SLIDES UP) */}
-      <div ref={headerWrapperRef} className="relative z-40">
+      {/* 2. STUDIO PAGE REVEALED UNDERNEATH AS SPLASH SLIDES UP */}
+      <div ref={studioPreviewRef} className="relative z-30 w-full min-h-screen">
         <Header transparentInitially={true} />
-      </div>
 
-      {/* 3. HOMEPAGE CONTENT (REVEALED BENEATH SLIDING SPLASH) */}
-      <div ref={homeContentRef} className="relative z-30 w-full">
-        {/* Curatorial Philosophy Section (Phase 5 & Stitch #studio-overview) */}
-        <section id="studio-overview" className="relative w-full bg-background pt-24 md:pt-32">
-          <div className="w-full border-t border-border-hairline" />
-          <div className="max-w-7xl mx-auto px-6 md:px-16 py-28 md:py-36">
-            {/* Section Metadata Header */}
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
-              <div>
-                <span className="font-label-caps text-label-caps tracking-[0.3em] uppercase text-muted block mb-3">
-                  01 / Curatorial Philosophy
+        {/* Studio Hero */}
+        <section className="relative w-full -mt-20 overflow-hidden bg-charcoal min-h-[942px] flex flex-col justify-end">
+          <div className="absolute inset-0 z-0">
+            <Image
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWoW3PGmhDNmc7vmb9DWlCvVkDl8YcdHM0oy-n19tcHo9tgw5ZtsRDnl52ST8wf73CBkJeUueulZP2iVgdjQRrTYNzw8_hOX_TGRpP6hz8602vX4VfIH9i5z3KyyzdC8d6cJLQkA8wVX4IEfy7vlIBAT9DhIGcEE1MkZUyRi8Gn4EaLpt06y_cTTgyThgWLQkVFrdaooHEkZZ85ySbm2X1BlCDiSmGRulDNcAsEFwS"
+              alt="Monolithic exposed fair-faced concrete pavilion cantilevered over an expansive calm reflecting water pool"
+              fill
+              priority
+              className="object-cover opacity-85 scale-[1.02]"
+              sizes="100vw"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/40 to-transparent" />
+          </div>
+
+          <div className="relative z-10 w-full px-6 md:px-16 pt-36 pb-16 flex flex-col justify-between">
+            <div className="flex items-center justify-between mb-24 opacity-80 text-canvas">
+              <span className="font-label-caps text-label-caps uppercase tracking-[0.25em]">
+                Tectonic Monograph Vol. VII
+              </span>
+              <div className="flex items-center gap-6">
+                <span className="font-label-caps text-label-caps uppercase tracking-[0.2em] hidden sm:inline">
+                  28°36&apos;50.0&quot;N 77°12&apos;32.4&quot;E
                 </span>
-                <h2 className="font-headline text-3xl md:text-5xl tracking-tight text-on-surface">
-                  Form, Light, &amp; Material Gravity
-                </h2>
+                <span className="font-label-caps text-label-caps uppercase tracking-[0.2em]">
+                  Fascicle 01 // 2025
+                </span>
               </div>
-              <p className="font-body-md text-body-md text-on-surface-variant max-w-md font-light">
-                A physical practice disciplined by site climate, honest casting, and thermal equilibrium inspired by Indian modernist masteries.
+            </div>
+
+            <div className="max-w-5xl">
+              <span className="font-label-caps text-label-caps uppercase tracking-[0.3em] text-canvas/70 block mb-6">
+                The Architecture of Stillness &amp; Thermal Mass
+              </span>
+              <h1 className="font-headline text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-normal text-canvas tracking-tight leading-[1.05] mb-8">
+                Architecture as a Dialogue Between Light, Mass, and Human Stillness.
+              </h1>
+              <p className="font-body text-canvas/80 text-lg md:text-xl max-w-2xl font-light leading-relaxed mb-10">
+                Rooted in the extreme climate conditions of the subcontinent, the studio designs spaces of tectonic permanence—where concrete, basalt, and rammed earth temper atmospheric turbulence into sanctuaries of contemplative calm.
               </p>
-            </div>
-
-            {/* Curatorial Gallery Triptych */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {/* Entry 01 */}
-              <Link href="/projects/the-monolith-house" className="flex flex-col group cursor-pointer">
-                <div className="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
-                  <Image
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfvnQUL7HBcHPnjQzFFQRGw-3m5O_ZmT1DH4z_NDOdL5kWB3v4dcCBVuxnHvar09yk56BFCrbZ2MapYzhSfeR3lIZ6WDQ644x4ufwGwlEOd1b3jwQj1YYJ-StPIMWRDNBItfwHqQE1K4HQtL2bTNeYc3unBKrN4oO6SnRS2pU1jNo0oT6aW9l4esPChF17QWsDn-P1B17YAtOj_3ILEje9CAj2yFan1I14WBArSd_h"
-                    alt="The Monolith House architectural portico with geometric steps"
-                    fill
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                  />
-                  <div className="absolute top-4 left-4 bg-charcoal text-canvas font-label-caps text-[0.625rem] px-2 py-1 tracking-widest uppercase">
-                    Project 01
-                  </div>
-                </div>
-                <div className="pt-6 flex justify-between items-start">
-                  <div>
-                    <h3 className="font-headline text-xl text-on-surface group-hover:text-muted transition-colors">
-                      The Monolith House
-                    </h3>
-                    <p className="font-label-caps text-label-caps tracking-[0.15em] text-muted uppercase mt-1">
-                      Residential • Delhi
-                    </p>
-                  </div>
-                  <span className="font-label-caps text-label-caps text-muted">2022</span>
-                </div>
-              </Link>
-
-              {/* Entry 02 */}
-              <Link href="/projects/vayu-pavilion" className="flex flex-col group cursor-pointer md:mt-12">
-                <div className="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
-                  <Image
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJcEDsDNrhWBhqXhk8XngwjCgL1r0rYu_4Zkk6e3WR7NaR3DHsEhR-nNYsu0PkxVhRW0sVBzr1Cs4xA5FJiM_SJxcgLxisbTPSOsgdCEsSBMFOHzEesHOb1x9zV98YpRfXkkUOuQ1K8TYywmZz92Fcxn0XUeGUeZB3nCvNG-blcfYjlwGZrBByFc2QQXOKBFCvPxYTWq0O82aODPgImNffS4Vh8exyVafISL7QEsTQ"
-                    alt="Ochre Earth Pavilion with overhead circular skylight"
-                    fill
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                  />
-                  <div className="absolute top-4 left-4 bg-charcoal text-canvas font-label-caps text-[0.625rem] px-2 py-1 tracking-widest uppercase">
-                    Project 02
-                  </div>
-                </div>
-                <div className="pt-6 flex justify-between items-start">
-                  <div>
-                    <h3 className="font-headline text-xl text-on-surface group-hover:text-muted transition-colors">
-                      Vayu Pavilion
-                    </h3>
-                    <p className="font-label-caps text-label-caps tracking-[0.15em] text-muted uppercase mt-1">
-                      Cultural • Jaipur
-                    </p>
-                  </div>
-                  <span className="font-label-caps text-label-caps text-muted">2023</span>
-                </div>
-              </Link>
-
-              {/* Entry 03 */}
-              <Link href="/projects/the-khadki-house" className="flex flex-col group cursor-pointer md:-mt-6">
-                <div className="relative w-full aspect-[4/5] overflow-hidden bg-surface-container">
-                  <Image
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEjOWJK37BYf4MpXOy9g49qLbmvff1bMr3GrAkg6FUMuzjsy4rTm_Nf_N3tkzJQWL7spHIVVLbBOC8f4yOxYdG4qIcylkHeAHnc2g6vWQqsFevKuyTCtU7-fKpDnn7gQHeKxfcxd4Hg3i3UgFqsLjfwXViallIiw2dhEND0KtUZH2u-ViqHpFPx8-BMUL1MX9GVFQy0xUOLF-E2Bc7Rw4QTuOErP7Go-0Z97STpsNN"
-                    alt="Sunken brick vaulted studio courtyard with stepped water tank"
-                    fill
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                  />
-                  <div className="absolute top-4 left-4 bg-charcoal text-canvas font-label-caps text-[0.625rem] px-2 py-1 tracking-widest uppercase">
-                    Project 03
-                  </div>
-                </div>
-                <div className="pt-6 flex justify-between items-start">
-                  <div>
-                    <h3 className="font-headline text-xl text-on-surface group-hover:text-muted transition-colors">
-                      The Khadki House
-                    </h3>
-                    <p className="font-label-caps text-label-caps tracking-[0.15em] text-muted uppercase mt-1">
-                      Residential • Pune
-                    </p>
-                  </div>
-                  <span className="font-label-caps text-label-caps text-muted">2023</span>
-                </div>
-              </Link>
-            </div>
-
-            {/* Quick Action to Enter Studio */}
-            <div className="mt-20 flex justify-center">
-              <Link
-                href="/studio"
-                className="inline-flex items-center gap-3 px-8 py-4 bg-charcoal text-canvas hover:bg-graphite transition-colors duration-200 font-label-caps text-label-caps uppercase tracking-[0.2em]"
-              >
-                <span>Explore Complete Studio Monograph</span>
-                <ArrowUpRight size={16} />
-              </Link>
-            </div>
-
-            {/* Footnote & Inquiries */}
-            <div className="mt-24 pt-12 border-t border-border-hairline flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-              <div className="flex flex-col">
-                <span className="font-label-caps text-label-caps tracking-[0.25em] text-muted uppercase">
-                  Inquiries &amp; Private Viewings
+              <div className="flex items-center gap-6">
+                <span className="inline-flex items-center gap-3 px-8 py-4 bg-canvas text-charcoal font-label-caps text-label-caps uppercase tracking-[0.2em]">
+                  <span>Entering Studio</span>
+                  <ArrowRight size={14} />
                 </span>
-                <a
-                  href="mailto:studio@arqnth-designs.com"
-                  className="font-headline text-lg text-on-surface hover:text-muted transition-colors mt-1"
-                >
-                  studio@arqnth-designs.com
-                </a>
-              </div>
-              <div className="flex items-center gap-8">
-                <button
-                  onClick={handleReturnToPrologue}
-                  className="inline-flex items-center gap-2 font-label-caps text-label-caps tracking-[0.25em] text-on-surface hover:text-muted uppercase transition-colors cursor-pointer"
-                >
-                  <ArrowUp size={14} />
-                  <span>Return To Prologue</span>
-                </button>
               </div>
             </div>
           </div>
         </section>
-
-        {/* Footer */}
-        <Footer />
       </div>
     </div>
   );

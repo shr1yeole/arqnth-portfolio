@@ -372,11 +372,7 @@ export default function StudioContent() {
           </div>
 
           {/* ---------------- CENTER PORTRAIT (Foreground z-20) ---------------- */}
-          <div
-            onClick={() => goToStep((stepRef.current % 4) + 1)}
-            className="relative z-20 flex flex-col items-center justify-center cursor-pointer group"
-            title="Click or scroll to unfold next chapter"
-          >
+          <div className="relative z-20 flex flex-col items-center justify-center">
             <div
               ref={portraitRef}
               className="relative w-36 sm:w-40 md:w-44 xl:w-48 aspect-[902/1024] flex items-center justify-center bg-white rounded-[36px]"
@@ -386,7 +382,7 @@ export default function StudioContent() {
                 alt="Nirupam Kadam — Founder & Principal Architect, ArqNTH Designs"
                 fill
                 priority
-                className="object-contain filter drop-shadow-[0_16px_40px_rgba(0,0,0,0.08)] transition-transform duration-700 group-hover:scale-[1.03]"
+                className="object-contain filter drop-shadow-[0_16px_40px_rgba(0,0,0,0.08)]"
                 sizes="192px"
               />
             </div>
@@ -443,16 +439,12 @@ export default function StudioContent() {
           </div>
         </div>
 
-        {/* Dynamic High-Visibility Scroll Prompt Pinned at Bottom */}
+        {/* Dynamic High-Visibility Scroll Prompt Pinned at Bottom (Scroll-Only Cue) */}
         <div
           ref={scrollPromptRef}
-          className="absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1.5 cursor-pointer group select-none"
-          onClick={() => goToStep((stepRef.current % 4) + 1)}
-          role="button"
-          tabIndex={0}
-          aria-label="Scroll to unfold next chapter"
+          className="absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1.5 select-none pointer-events-none"
         >
-          <div className="flex items-center gap-2.5 px-5 py-2 rounded-full bg-neutral-900 text-white shadow-lg hover:bg-black transition-all duration-300 group-hover:scale-105">
+          <div className="flex items-center gap-2.5 px-5 py-2 rounded-full bg-neutral-900 text-white shadow-lg">
             <span className="font-mono text-xs md:text-[13px] uppercase tracking-[0.22em] font-medium text-white">
               {step === 0
                 ? "Scroll to unfold 01"

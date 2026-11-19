@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, memo } from "react";
 import * as THREE from "three";
 import ArqnthLogo from "@/components/ui/ArqnthLogo";
 
@@ -9,10 +9,16 @@ interface Logo3DProps {
   onEnterStudio?: () => void;
 }
 
-export default function Logo3D({ className = "", onEnterStudio }: Logo3DProps) {
+const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
+
+  // Keep latest callback in ref so Three.js initialization never re-runs on prop changes
+  const onEnterStudioRef = useRef(onEnterStudio);
+  useEffect(() => {
+    onEnterStudioRef.current = onEnterStudio;
+  }, [onEnterStudio]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -242,8 +248,8 @@ export default function Logo3D({ className = "", onEnterStudio }: Logo3DProps) {
     const onClick = (e: MouseEvent) => {
       e.stopPropagation();
       // If user clicked or tapped with minimal dragging, trigger smooth transition
-      if (dragDistance < 7 && onEnterStudio) {
-        onEnterStudio();
+      if (dragDistance < 7 && onEnterStudioRef.current) {
+        onEnterStudioRef.current();
       }
     };
 
@@ -339,7 +345,7 @@ export default function Logo3D({ className = "", onEnterStudio }: Logo3DProps) {
       shadowTexture.dispose();
       renderer.dispose();
     };
-  }, [onEnterStudio]);
+  }, []); // Run Three.js setup once on mount; never re-run
 
   return (
     <div className={`relative flex items-center justify-center select-none ${className}`}>
@@ -375,4 +381,6 @@ export default function Logo3D({ className = "", onEnterStudio }: Logo3DProps) {
       </div>
     </div>
   );
-}
+});
+
+export default Logo3D;

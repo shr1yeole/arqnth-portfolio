@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback, memo } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { gsap } from "gsap";
@@ -38,21 +38,10 @@ const SLIDES: SlideData[] = [
   },
 ];
 
-interface HomeExperienceProps {
-  initialTeam?: TeamMember[];
-}
-
-export default function HomeExperience({ initialTeam }: HomeExperienceProps) {
-  const router = useRouter();
+// Self-contained background slideshow: ensures image cycling NEVER triggers re-renders on the 3D logo
+const SplashBackground = memo(function SplashBackground() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
-  const team = initialTeam && initialTeam.length > 0 ? initialTeam : INITIAL_TEAM;
 
-  const splashRef = useRef<HTMLDivElement>(null);
-  const splashInnerRef = useRef<HTMLDivElement>(null);
-  const studioContainerRef = useRef<HTMLDivElement>(null);
-
-  // Auto slide interval (6000ms) strictly cycling the 4 architectural project images
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % SLIDES.length);
@@ -60,8 +49,47 @@ export default function HomeExperience({ initialTeam }: HomeExperienceProps) {
     return () => clearInterval(timer);
   }, []);
 
+  return (
+    <div className="absolute inset-0 w-full h-full pointer-events-none">
+      {SLIDES.map((slide, idx) => (
+        <div
+          key={slide.image}
+          className={`absolute inset-0 w-full h-full transition-all duration-[1200ms] ease-out ${
+            idx === currentSlide
+              ? "opacity-100 scale-105 z-10"
+              : "opacity-0 scale-100 z-0 pointer-events-none"
+          }`}
+        >
+          <Image
+            src={slide.image}
+            alt={slide.alt}
+            fill
+            priority={idx === 0}
+            className="object-cover"
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-charcoal/40 via-transparent to-charcoal/20 pointer-events-none" />
+        </div>
+      ))}
+    </div>
+  );
+});
+
+interface HomeExperienceProps {
+  initialTeam?: TeamMember[];
+}
+
+export default function HomeExperience({ initialTeam }: HomeExperienceProps) {
+  const router = useRouter();
+  const [isAnimating, setIsAnimating] = useState(false);
+  const team = initialTeam && initialTeam.length > 0 ? initialTeam : INITIAL_TEAM;
+
+  const splashRef = useRef<HTMLDivElement>(null);
+  const splashInnerRef = useRef<HTMLDivElement>(null);
+  const studioContainerRef = useRef<HTMLDivElement>(null);
+
   // When splash is clicked, slide up curtain smoothly to reveal the Studio page
-  const handleOpenStudio = () => {
+  const handleOpenStudio = useCallback(() => {
     if (isAnimating) return;
     setIsAnimating(true);
 
@@ -123,7 +151,7 @@ export default function HomeExperience({ initialTeam }: HomeExperienceProps) {
         0.05
       );
     }
-  };
+  }, [isAnimating, router]);
 
   return (
     <div className="relative w-full min-h-screen bg-background overflow-hidden">
@@ -143,28 +171,10 @@ export default function HomeExperience({ initialTeam }: HomeExperienceProps) {
         }}
       >
         <div ref={splashInnerRef} className="absolute inset-0 w-full h-full will-change-transform">
-          {SLIDES.map((slide, idx) => (
-            <div
-              key={slide.image}
-              className={`absolute inset-0 w-full h-full transition-all duration-[1200ms] ease-out ${
-                idx === currentSlide
-                  ? "opacity-100 scale-105 z-10"
-                  : "opacity-0 scale-100 z-0 pointer-events-none"
-              }`}
-            >
-              <Image
-                src={slide.image}
-                alt={slide.alt}
-                fill
-                priority={idx === 0}
-                className="object-cover"
-                sizes="100vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-charcoal/40 via-transparent to-charcoal/20 pointer-events-none" />
-            </div>
-          ))}
+          {/* Isolated Background Slideshow (prevents re-rendering the 3D logo on slide transition) */}
+          <SplashBackground />
 
-          {/* Centered Interactive 3D Brand Logo Monolith */}
+          {/* Centered Interactive 3D Brand Logo Monolith (Persistent Three.js WebGL canvas) */}
           <div className="absolute inset-0 z-20 flex items-center justify-center p-4 select-none pointer-events-none">
             <div className="pointer-events-auto w-full max-w-[24rem] sm:max-w-[28rem] md:max-w-[32rem] lg:max-w-[36rem] h-[65vh] sm:h-[70vh] md:h-[75vh] flex items-center justify-center">
               <Logo3D

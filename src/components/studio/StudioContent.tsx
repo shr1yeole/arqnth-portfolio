@@ -387,3 +387,4 @@ export default function StudioContent({ team }: StudioContentProps) {
     </div>
   );
 }
+

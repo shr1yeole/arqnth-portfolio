@@ -7,13 +7,22 @@ import ArqnthLogo from "@/components/ui/ArqnthLogo";
 
 interface HeaderProps {
   transparentInitially?: boolean;
+  alwaysTransparent?: boolean;
 }
 
-export default function Header({ transparentInitially = false }: HeaderProps) {
-  const [scrolled, setScrolled] = useState(!transparentInitially);
+export default function Header({
+  transparentInitially = false,
+  alwaysTransparent = false,
+}: HeaderProps) {
+  const [scrolled, setScrolled] = useState(!transparentInitially && !alwaysTransparent);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
+    if (alwaysTransparent) {
+      setScrolled(false);
+      return;
+    }
+
     if (!transparentInitially) {
       setScrolled(true);
       return;
@@ -30,7 +39,7 @@ export default function Header({ transparentInitially = false }: HeaderProps) {
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [transparentInitially]);
+  }, [transparentInitially, alwaysTransparent]);
 
   const navLinks = [
     { name: "STUDIO", href: "/studio" },
@@ -42,10 +51,11 @@ export default function Header({ transparentInitially = false }: HeaderProps) {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 ${scrolled
-          ? "bg-background/95 backdrop-blur-sm border-b border-border-hairline shadow-none"
-          : "bg-transparent border-b border-transparent"
-          }`}
+        className={`fixed top-0 left-0 right-0 w-full z-40 transition-all duration-300 ${
+          scrolled && !alwaysTransparent
+            ? "bg-background/95 backdrop-blur-sm border-b border-border-hairline shadow-none"
+            : "bg-transparent border-b border-transparent"
+        }`}
       >
         <div className="min-h-[96px] md:min-h-[112px] py-3 w-full px-6 md:px-16 flex items-center justify-between">
           {/* Studio Logo Only */}

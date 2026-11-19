@@ -6,8 +6,6 @@ import { useRouter } from "next/navigation";
 import { gsap } from "gsap";
 import Logo3D from "@/components/home/Logo3D";
 import StudioContent from "@/components/studio/StudioContent";
-import { TeamMember } from "@/types";
-import { INITIAL_TEAM } from "@/lib/data/initialData";
 
 interface SlideData {
   title: string;
@@ -75,37 +73,29 @@ const SplashBackground = memo(function SplashBackground() {
   );
 });
 
-interface HomeExperienceProps {
-  initialTeam?: TeamMember[];
-}
-
-export default function HomeExperience({ initialTeam }: HomeExperienceProps) {
+export default function HomeExperience() {
   const router = useRouter();
   const [isAnimating, setIsAnimating] = useState(false);
-  const team = initialTeam && initialTeam.length > 0 ? initialTeam : INITIAL_TEAM;
 
   const splashRef = useRef<HTMLDivElement>(null);
   const splashInnerRef = useRef<HTMLDivElement>(null);
-  const studioContainerRef = useRef<HTMLDivElement>(null);
 
-  // When splash is clicked, slide up curtain smoothly to reveal the Studio page
+  // When splash is clicked, slide up curtain smoothly to reveal the pure white Studio page
   const handleOpenStudio = useCallback(() => {
     if (isAnimating) return;
     setIsAnimating(true);
 
     const splash = splashRef.current;
     const splashInner = splashInnerRef.current;
-    const studioContainer = studioContainerRef.current;
 
     if (!splash) {
       router.push("/studio");
       return;
     }
 
-    // GSAP high-end curtain slide-up
+    // GSAP curtain slide-up: Header remains perfectly stationary (NO upward jump)
     const tl = gsap.timeline({
       onComplete: () => {
-        // Completely take splash offscreen & update URL to /studio seamlessly
         splash.style.display = "none";
         window.history.replaceState(null, "", "/studio");
       },
@@ -131,30 +121,10 @@ export default function HomeExperience({ initialTeam }: HomeExperienceProps) {
         0
       );
     }
-
-    // 3. Studio page mounted directly underneath scales & reveals smoothly with ZERO black screen
-    if (studioContainer) {
-      tl.fromTo(
-        studioContainer,
-        {
-          opacity: 0.8,
-          scale: 0.985,
-          y: 30,
-        },
-        {
-          opacity: 1,
-          scale: 1,
-          y: 0,
-          duration: 1.15,
-          ease: "power3.out",
-        },
-        0.05
-      );
-    }
   }, [isAnimating, router]);
 
   return (
-    <div className="relative w-full min-h-screen bg-background overflow-hidden">
+    <div className="relative w-full min-h-screen bg-white overflow-hidden">
       {/* 1. CINEMATIC FULL-SCREEN SPLASH CURTAIN (WITH 4 PROJECT RENDERS & INTERACTIVE 3D LOGO) */}
       <div
         ref={splashRef}
@@ -186,9 +156,9 @@ export default function HomeExperience({ initialTeam }: HomeExperienceProps) {
         </div>
       </div>
 
-      {/* 2. STUDIO PAGE MOUNTED DIRECTLY UNDERNEATH (PREVENTS ANY BLACK SCREEN DURING TRANSITION) */}
-      <div ref={studioContainerRef} className="relative z-30 w-full min-h-screen">
-        <StudioContent team={team} />
+      {/* 2. PURE WHITE STUDIO CANVAS WITH STATIONARY TRANSPARENT HEADER */}
+      <div className="relative z-30 w-full min-h-screen bg-white">
+        <StudioContent />
       </div>
     </div>
   );

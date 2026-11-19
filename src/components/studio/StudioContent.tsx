@@ -1,71 +1,223 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import Image from "next/image";
 import Header from "@/components/layout/Header";
 import { gsap } from "gsap";
+import { ChevronDown } from "lucide-react";
 
 export default function StudioContent() {
+  const [step, setStep] = useState(0); // 0 = only portrait, 1 = +Top, 2 = +Right, 3 = +Down, 4 = +Left
+  const stepRef = useRef(0);
+  const isLockedRef = useRef(false);
+
   const containerRef = useRef<HTMLDivElement>(null);
   const portraitRef = useRef<HTMLDivElement>(null);
-  const topRef = useRef<HTMLDivElement>(null);
-  const rightRef = useRef<HTMLDivElement>(null);
-  const bottomRef = useRef<HTMLDivElement>(null);
-  const leftRef = useRef<HTMLDivElement>(null);
+  const captionRef = useRef<HTMLDivElement>(null);
+  const scrollPromptRef = useRef<HTMLDivElement>(null);
 
-  // Initial Clockwise Entrance Animation (Center -> Top -> Right -> Down -> Left)
+  // 4 Directional Cards Refs
+  const cardTopRef = useRef<HTMLDivElement>(null);
+  const cardRightRef = useRef<HTMLDivElement>(null);
+  const cardBottomRef = useRef<HTMLDivElement>(null);
+  const cardLeftRef = useRef<HTMLDivElement>(null);
+
+  // Helper: calculate responsive cardinal travel offsets
+  const getOffsets = useCallback(() => {
+    if (typeof window === "undefined") {
+      return { topY: -225, bottomY: 225, rightX: 330, leftX: -330 };
+    }
+    const isXl = window.innerWidth >= 1280;
+    const isLg = window.innerWidth >= 1024;
+    return {
+      topY: isXl ? -235 : isLg ? -215 : -140,
+      bottomY: isXl ? 235 : isLg ? 215 : 155,
+      rightX: isXl ? 350 : isLg ? 310 : 0,
+      leftX: isXl ? -350 : isLg ? -310 : 0,
+    };
+  }, []);
+
+  // Animate to a specific scroll step (0 -> 1 -> 2 -> 3 -> 4)
+  const goToStep = useCallback(
+    (targetStep: number) => {
+      const clamped = Math.max(0, Math.min(4, targetStep));
+      if (clamped === stepRef.current) return;
+
+      stepRef.current = clamped;
+      setStep(clamped);
+
+      const { topY, bottomY, rightX, leftX } = getOffsets();
+
+      // Card 01: TOP (About the Studio)
+      if (cardTopRef.current) {
+        if (clamped >= 1) {
+          gsap.to(cardTopRef.current, {
+            y: topY,
+            x: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.9,
+            ease: "power3.out",
+            overwrite: "auto",
+          });
+        } else {
+          gsap.to(cardTopRef.current, {
+            y: 0,
+            x: 0,
+            opacity: 0,
+            scale: 0.65,
+            duration: 0.65,
+            ease: "power3.in",
+            overwrite: "auto",
+          });
+        }
+      }
+
+      // Card 02: RIGHT (Design Philosophy)
+      if (cardRightRef.current) {
+        if (clamped >= 2) {
+          gsap.to(cardRightRef.current, {
+            x: rightX,
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.9,
+            ease: "power3.out",
+            overwrite: "auto",
+          });
+        } else {
+          gsap.to(cardRightRef.current, {
+            x: 0,
+            y: 0,
+            opacity: 0,
+            scale: 0.65,
+            duration: 0.65,
+            ease: "power3.in",
+            overwrite: "auto",
+          });
+        }
+      }
+
+      // Card 03: BOTTOM (Research & Exploration)
+      if (cardBottomRef.current) {
+        if (clamped >= 3) {
+          gsap.to(cardBottomRef.current, {
+            y: bottomY,
+            x: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.9,
+            ease: "power3.out",
+            overwrite: "auto",
+          });
+        } else {
+          gsap.to(cardBottomRef.current, {
+            y: 0,
+            x: 0,
+            opacity: 0,
+            scale: 0.65,
+            duration: 0.65,
+            ease: "power3.in",
+            overwrite: "auto",
+          });
+        }
+      }
+
+      // Card 04: LEFT (Our Vision)
+      if (cardLeftRef.current) {
+        if (clamped >= 4) {
+          gsap.to(cardLeftRef.current, {
+            x: leftX,
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.9,
+            ease: "power3.out",
+            overwrite: "auto",
+          });
+        } else {
+          gsap.to(cardLeftRef.current, {
+            x: 0,
+            y: 0,
+            opacity: 0,
+            scale: 0.65,
+            duration: 0.65,
+            ease: "power3.in",
+            overwrite: "auto",
+          });
+        }
+      }
+    },
+    [getOffsets]
+  );
+
+  // 1. Initial Load: Center image slowly blurs in, caption smoothly reveals
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        defaults: { ease: "power3.out" },
-        delay: 0.2,
-      });
+      // Hide all 4 cards behind the center portrait initially
+      gsap.set(
+        [
+          cardTopRef.current,
+          cardRightRef.current,
+          cardBottomRef.current,
+          cardLeftRef.current,
+        ],
+        { x: 0, y: 0, opacity: 0, scale: 0.65 }
+      );
 
-      // Center Portrait reveals first
+      const introTl = gsap.timeline({ delay: 0.2 });
+
+      // Slow, luxurious blur-in of center portrait
       if (portraitRef.current) {
-        tl.fromTo(
+        introTl.fromTo(
           portraitRef.current,
-          { scale: 0.88, opacity: 0, filter: "blur(6px)" },
-          { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.85 }
+          {
+            filter: "blur(26px)",
+            opacity: 0,
+            scale: 0.88,
+          },
+          {
+            filter: "blur(0px)",
+            opacity: 1,
+            scale: 1,
+            duration: 1.8,
+            ease: "power2.out",
+          }
         );
       }
 
-      // 01. TOP glides in from top
-      if (topRef.current) {
-        tl.fromTo(
-          topRef.current,
-          { y: -25, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.75 },
-          "-=0.3"
+      // Founder text slides up smoothly
+      if (captionRef.current) {
+        introTl.fromTo(
+          captionRef.current,
+          {
+            y: 16,
+            opacity: 0,
+          },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.9,
+            ease: "power3.out",
+          },
+          "-=0.7"
         );
       }
 
-      // 02. RIGHT glides in from right
-      if (rightRef.current) {
-        tl.fromTo(
-          rightRef.current,
-          { x: 25, opacity: 0 },
-          { x: 0, opacity: 1, duration: 0.75 },
-          "-=0.3"
-        );
-      }
-
-      // 03. BOTTOM glides in from bottom
-      if (bottomRef.current) {
-        tl.fromTo(
-          bottomRef.current,
-          { y: 25, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.75 },
-          "-=0.3"
-        );
-      }
-
-      // 04. LEFT glides in from left
-      if (leftRef.current) {
-        tl.fromTo(
-          leftRef.current,
-          { x: -25, opacity: 0 },
-          { x: 0, opacity: 1, duration: 0.75 },
+      // Scroll hint gently fades in
+      if (scrollPromptRef.current) {
+        introTl.fromTo(
+          scrollPromptRef.current,
+          {
+            y: 10,
+            opacity: 0,
+          },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            ease: "power2.out",
+          },
           "-=0.3"
         );
       }
@@ -73,6 +225,91 @@ export default function StudioContent() {
 
     return () => ctx.revert();
   }, []);
+
+  // 2. Scroll Wheel & Trackpad Stepping Controller
+  useEffect(() => {
+    let accumulatedDelta = 0;
+
+    const handleWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      accumulatedDelta += e.deltaY;
+
+      // Filter micro jitter
+      if (Math.abs(accumulatedDelta) < 35) return;
+
+      if (isLockedRef.current) return;
+
+      if (accumulatedDelta > 0) {
+        // Scroll DOWN -> Advance clockwise
+        if (stepRef.current < 4) {
+          isLockedRef.current = true;
+          goToStep(stepRef.current + 1);
+          setTimeout(() => {
+            isLockedRef.current = false;
+            accumulatedDelta = 0;
+          }, 650);
+        }
+      } else {
+        // Scroll UP -> Rewind
+        if (stepRef.current > 0) {
+          isLockedRef.current = true;
+          goToStep(stepRef.current - 1);
+          setTimeout(() => {
+            isLockedRef.current = false;
+            accumulatedDelta = 0;
+          }, 650);
+        }
+      }
+      accumulatedDelta = 0;
+    };
+
+    // Touch Support
+    let touchStartY = 0;
+    const handleTouchStart = (e: TouchEvent) => {
+      touchStartY = e.touches[0].clientY;
+    };
+    const handleTouchEnd = (e: TouchEvent) => {
+      const deltaY = touchStartY - e.changedTouches[0].clientY;
+      if (Math.abs(deltaY) < 30) return;
+      if (deltaY > 0 && stepRef.current < 4) {
+        goToStep(stepRef.current + 1);
+      } else if (deltaY < 0 && stepRef.current > 0) {
+        goToStep(stepRef.current - 1);
+      }
+    };
+
+    // Keyboard Arrow navigation
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (
+        e.key === "ArrowDown" ||
+        e.key === "PageDown" ||
+        e.key === " " ||
+        e.key === "ArrowRight"
+      ) {
+        e.preventDefault();
+        if (stepRef.current < 4) goToStep(stepRef.current + 1);
+      } else if (
+        e.key === "ArrowUp" ||
+        e.key === "PageUp" ||
+        e.key === "ArrowLeft"
+      ) {
+        e.preventDefault();
+        if (stepRef.current > 0) goToStep(stepRef.current - 1);
+      }
+    };
+
+    window.addEventListener("wheel", handleWheel, { passive: false });
+    window.addEventListener("touchstart", handleTouchStart, { passive: true });
+    window.addEventListener("touchend", handleTouchEnd, { passive: true });
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("wheel", handleWheel);
+      window.removeEventListener("touchstart", handleTouchStart);
+      window.removeEventListener("touchend", handleTouchEnd);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [goToStep]);
 
   return (
     <div
@@ -82,28 +319,27 @@ export default function StudioContent() {
       {/* 1. Transparent Header Fixed at Top */}
       <Header alwaysTransparent={true} />
 
-      {/* 2. Main Arena Sized Strictly to 100vh with Zero Scroll */}
-      <main className="relative w-full flex-1 flex flex-col justify-center items-center px-4 sm:px-8 md:px-12 pt-20 md:pt-24 pb-4 md:pb-6 overflow-hidden">
+      {/* 2. Main 100vh Arena */}
+      <main className="relative w-full flex-1 flex flex-col justify-center items-center px-4 sm:px-8 md:px-12 pt-20 md:pt-24 pb-6 overflow-hidden">
         {/* Subtle Decorative Geometry in Background */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-30">
-          <div className="w-[360px] md:w-[480px] lg:w-[600px] aspect-square rounded-full border border-black/[0.03]" />
-          <div className="absolute w-[240px] md:w-[340px] lg:w-[420px] aspect-square rounded-full border border-dashed border-black/[0.03]" />
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-25">
+          <div className="w-[380px] md:w-[500px] lg:w-[620px] aspect-square rounded-full border border-black/[0.04]" />
+          <div className="absolute w-[260px] md:w-[360px] lg:w-[440px] aspect-square rounded-full border border-dashed border-black/[0.04]" />
         </div>
 
         {/* ============================================================== */}
-        {/* DESKTOP LAYOUT (Cruciform 4 Directions: Top, Right, Down, Left) */}
+        {/* CENTRAL CRUCIFORM STAGE: Portrait + 4 Sliding Cards from Back */}
         {/* ============================================================== */}
-        <div className="relative w-full max-w-6xl mx-auto hidden lg:grid grid-cols-12 items-center gap-y-3 xl:gap-y-6">
-          {/* ---------------- 01. TOP ---------------- */}
+        <div className="relative w-full max-w-6xl mx-auto flex items-center justify-center min-h-[520px] xl:min-h-[580px]">
+          {/* ---------------- CARD 01: TOP (About the Studio) ---------------- */}
           <div
-            ref={topRef}
-            className="col-span-12 max-w-xl mx-auto text-center px-4 py-1"
+            ref={cardTopRef}
+            className="absolute z-10 w-full max-w-md xl:max-w-xl text-center px-4 py-2 pointer-events-auto will-change-transform"
+            style={{ transform: "translate3d(0, 0, 0)" }}
           >
-            <div className="inline-flex items-center gap-2 mb-1">
-              <span className="font-mono text-[10px] uppercase tracking-[0.22em] font-medium text-neutral-800">
-                01. About the Studio
-              </span>
-            </div>
+            <span className="font-mono text-[10px] uppercase tracking-[0.22em] font-medium text-neutral-800 block mb-1">
+              01. About the Studio
+            </span>
             <h2 className="font-headline text-lg xl:text-xl font-normal text-charcoal tracking-tight mb-1.5">
               Architecture Beyond Boundaries
             </h2>
@@ -115,17 +351,15 @@ export default function StudioContent() {
             </p>
           </div>
 
-          {/* ---------------- MIDDLE ROW: LEFT (04), CENTER (PORTRAIT), RIGHT (02) ---------------- */}
-          {/* 04. LEFT */}
+          {/* ---------------- CARD 04: LEFT (Our Vision) ---------------- */}
           <div
-            ref={leftRef}
-            className="col-span-4 text-right pr-6 xl:pr-10 py-1"
+            ref={cardLeftRef}
+            className="absolute z-10 w-full max-w-[280px] sm:max-w-[320px] xl:max-w-[360px] text-right pr-4 py-2 pointer-events-auto will-change-transform hidden lg:block"
+            style={{ transform: "translate3d(0, 0, 0)" }}
           >
-            <div className="inline-flex items-center justify-end gap-2 mb-1">
-              <span className="font-mono text-[10px] uppercase tracking-[0.22em] font-medium text-neutral-800">
-                04. Our Vision
-              </span>
-            </div>
+            <span className="font-mono text-[10px] uppercase tracking-[0.22em] font-medium text-neutral-800 block mb-1">
+              04. Our Vision
+            </span>
             <h2 className="font-headline text-base xl:text-lg font-normal text-charcoal tracking-tight mb-1.5">
               Creating Meaningful Connections
             </h2>
@@ -137,24 +371,28 @@ export default function StudioContent() {
             </p>
           </div>
 
-          {/* CENTER: Feathered Portrait */}
-          <div className="col-span-4 flex flex-col items-center justify-center relative">
+          {/* ---------------- CENTER PORTRAIT (Foreground z-20) ---------------- */}
+          <div
+            onClick={() => goToStep((stepRef.current % 4) + 1)}
+            className="relative z-20 flex flex-col items-center justify-center cursor-pointer group"
+            title="Click or scroll to unfold next chapter"
+          >
             <div
               ref={portraitRef}
-              className="relative w-full max-w-[150px] xl:max-w-[175px] aspect-[902/1024] flex items-center justify-center z-10"
+              className="relative w-36 sm:w-40 md:w-44 xl:w-48 aspect-[902/1024] flex items-center justify-center bg-white rounded-[36px]"
             >
               <Image
                 src="/images/founder-feathered.png"
                 alt="Nirupam Kadam — Founder & Principal Architect, ArqNTH Designs"
                 fill
                 priority
-                className="object-contain filter drop-shadow-[0_15px_35px_rgba(0,0,0,0.08)] transition-transform duration-700 hover:scale-[1.03]"
-                sizes="175px"
+                className="object-contain filter drop-shadow-[0_16px_40px_rgba(0,0,0,0.08)] transition-transform duration-700 group-hover:scale-[1.03]"
+                sizes="192px"
               />
             </div>
 
             {/* Founder Caption */}
-            <div className="mt-2 text-center">
+            <div ref={captionRef} className="mt-2 text-center">
               <span className="font-headline text-xs tracking-wide text-neutral-900 block font-medium">
                 Nirupam Kadam
               </span>
@@ -164,16 +402,15 @@ export default function StudioContent() {
             </div>
           </div>
 
-          {/* 02. RIGHT */}
+          {/* ---------------- CARD 02: RIGHT (Design Philosophy) ---------------- */}
           <div
-            ref={rightRef}
-            className="col-span-4 text-left pl-6 xl:pl-10 py-1"
+            ref={cardRightRef}
+            className="absolute z-10 w-full max-w-[280px] sm:max-w-[320px] xl:max-w-[360px] text-left pl-4 py-2 pointer-events-auto will-change-transform hidden lg:block"
+            style={{ transform: "translate3d(0, 0, 0)" }}
           >
-            <div className="inline-flex items-center gap-2 mb-1">
-              <span className="font-mono text-[10px] uppercase tracking-[0.22em] font-medium text-neutral-800">
-                02. Design Philosophy
-              </span>
-            </div>
+            <span className="font-mono text-[10px] uppercase tracking-[0.22em] font-medium text-neutral-800 block mb-1">
+              02. Design Philosophy
+            </span>
             <h2 className="font-headline text-base xl:text-lg font-normal text-charcoal tracking-tight mb-1.5">
               People at the Centre of Design
             </h2>
@@ -185,16 +422,15 @@ export default function StudioContent() {
             </p>
           </div>
 
-          {/* ---------------- 03. BOTTOM ---------------- */}
+          {/* ---------------- CARD 03: BOTTOM (Research & Exploration) ---------------- */}
           <div
-            ref={bottomRef}
-            className="col-span-12 max-w-xl mx-auto text-center px-4 py-1"
+            ref={cardBottomRef}
+            className="absolute z-10 w-full max-w-md xl:max-w-xl text-center px-4 py-2 pointer-events-auto will-change-transform"
+            style={{ transform: "translate3d(0, 0, 0)" }}
           >
-            <div className="inline-flex items-center gap-2 mb-1">
-              <span className="font-mono text-[10px] uppercase tracking-[0.22em] font-medium text-neutral-800">
-                03. Research &amp; Exploration
-              </span>
-            </div>
+            <span className="font-mono text-[10px] uppercase tracking-[0.22em] font-medium text-neutral-800 block mb-1">
+              03. Research &amp; Exploration
+            </span>
             <h2 className="font-headline text-lg xl:text-xl font-normal text-charcoal tracking-tight mb-1.5">
               Driven by Curiosity and Context
             </h2>
@@ -207,89 +443,29 @@ export default function StudioContent() {
           </div>
         </div>
 
-        {/* ============================================================== */}
-        {/* MOBILE & TABLET RESPONSIVE VIEW (< lg) */}
-        {/* ============================================================== */}
-        <div className="w-full max-w-md mx-auto flex flex-col items-center lg:hidden space-y-4 overflow-y-auto max-h-[calc(100vh-8rem)] py-2">
-          {/* Center Portrait */}
-          <div className="flex flex-col items-center">
-            <div className="relative w-28 sm:w-36 aspect-[902/1024]">
-              <Image
-                src="/images/founder-feathered.png"
-                alt="Nirupam Kadam — Founder & Principal Architect, ArqNTH Designs"
-                fill
-                priority
-                className="object-contain filter drop-shadow-[0_12px_25px_rgba(0,0,0,0.08)]"
-                sizes="144px"
-              />
-            </div>
-            <div className="mt-1 text-center">
-              <span className="font-headline text-xs font-medium text-neutral-900 block">
-                Nirupam Kadam
-              </span>
-              <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-neutral-400 block">
-                Founder &bull; Principal Architect
-              </span>
-            </div>
-          </div>
-
-          {/* Clean 4 Sections on Mobile */}
-          <div className="space-y-4 w-full">
-            <div className="text-center p-3 rounded-xl bg-neutral-50/70 border border-neutral-100">
-              <span className="font-mono text-[9px] uppercase tracking-[0.2em] font-medium text-neutral-700 block mb-0.5">
-                01. About the Studio
-              </span>
-              <h3 className="font-headline text-sm font-normal text-neutral-900 mb-1">
-                Architecture Beyond Boundaries
-              </h3>
-              <p className="font-body text-[11px] text-neutral-600 font-light leading-relaxed">
-                ArqNTH Designs is an architecture and urban design practice founded by Nirupam Kadam.
-                The studio explores the relationship between the built environment, architecture,
-                landscape, infrastructure, and the city.
-              </p>
-            </div>
-
-            <div className="text-center p-3 rounded-xl bg-neutral-50/70 border border-neutral-100">
-              <span className="font-mono text-[9px] uppercase tracking-[0.2em] font-medium text-neutral-700 block mb-0.5">
-                02. Design Philosophy
-              </span>
-              <h3 className="font-headline text-sm font-normal text-neutral-900 mb-1">
-                People at the Centre of Design
-              </h3>
-              <p className="font-body text-[11px] text-neutral-600 font-light leading-relaxed">
-                We believe meaningful architecture goes beyond creating buildings. It is about shaping
-                experiences, strengthening communities, and creating environments that are inclusive,
-                accessible, and connected to their context.
-              </p>
-            </div>
-
-            <div className="text-center p-3 rounded-xl bg-neutral-50/70 border border-neutral-100">
-              <span className="font-mono text-[9px] uppercase tracking-[0.2em] font-medium text-neutral-700 block mb-0.5">
-                03. Research &amp; Exploration
-              </span>
-              <h3 className="font-headline text-sm font-normal text-neutral-900 mb-1">
-                Driven by Curiosity and Context
-              </h3>
-              <p className="font-body text-[11px] text-neutral-600 font-light leading-relaxed">
-                Our design process is rooted in research, critical thinking, and exploration. Drawing
-                from architectural practice, urban planning, and academic exposure at Columbia
-                University GSAPP.
-              </p>
-            </div>
-
-            <div className="text-center p-3 rounded-xl bg-neutral-50/70 border border-neutral-100">
-              <span className="font-mono text-[9px] uppercase tracking-[0.2em] font-medium text-neutral-700 block mb-0.5">
-                04. Our Vision
-              </span>
-              <h3 className="font-headline text-sm font-normal text-neutral-900 mb-1">
-                Creating Meaningful Connections
-              </h3>
-              <p className="font-body text-[11px] text-neutral-600 font-light leading-relaxed">
-                We aspire to create a practice that brings together architecture, urbanism, and
-                environmental thinking to shape sustainable, people-oriented spaces.
-              </p>
-            </div>
-          </div>
+        {/* Dynamic Minimalist Scroll Prompt at Bottom */}
+        <div
+          ref={scrollPromptRef}
+          className="mt-6 flex flex-col items-center gap-1.5 text-neutral-400 cursor-pointer"
+          onClick={() => goToStep((stepRef.current % 4) + 1)}
+        >
+          <span className="font-mono text-[9px] uppercase tracking-[0.24em]">
+            {step === 0
+              ? "Scroll to unfold 01"
+              : step === 1
+              ? "Scroll to unfold 02"
+              : step === 2
+              ? "Scroll to unfold 03"
+              : step === 3
+              ? "Scroll to unfold 04"
+              : "All chapters unfolded • Scroll up to rewind"}
+          </span>
+          {step < 4 && (
+            <ChevronDown
+              size={13}
+              className="animate-bounce opacity-60 text-neutral-500"
+            />
+          )}
         </div>
       </main>
     </div>

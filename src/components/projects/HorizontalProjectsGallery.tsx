@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, ArrowUpRight, X, Bookmark, Share2 } from "lucide-react";
+import { ArrowUpRight, X, Share2, Images } from "lucide-react";
 import gsap from "gsap";
 
 export interface ProjectItem {
@@ -132,7 +132,6 @@ export default function HorizontalProjectsGallery() {
   const [prevBgImage, setPrevBgImage] = useState(PROJECTS_DATA[0].image);
   const [isAnimating, setIsAnimating] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
-  const [bookmarked, setBookmarked] = useState<Record<string, boolean>>({});
 
   const containerRef = useRef<HTMLDivElement>(null);
   const textContentRef = useRef<HTMLDivElement>(null);
@@ -424,34 +423,13 @@ export default function HorizontalProjectsGallery() {
 
           {/* Action CTAs */}
           <div className="flex items-center gap-4 pt-1">
-            {/* Bookmark button with reference yellow/amber accent */}
-            <button
-              onClick={() =>
-                setBookmarked((prev) => ({
-                  ...prev,
-                  [activeProject.id]: !prev[activeProject.id],
-                }))
-              }
-              aria-label="Bookmark Project"
-              className={`w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
-                bookmarked[activeProject.id]
-                  ? "bg-amber-500 text-white shadow-lg shadow-amber-500/30 scale-105"
-                  : "bg-amber-500/90 hover:bg-amber-400 text-white backdrop-blur-md"
-              }`}
-            >
-              <Bookmark
-                className={`w-5 h-5 ${
-                  bookmarked[activeProject.id] ? "fill-white" : ""
-                }`}
-              />
-            </button>
-
-            {/* Discover Location / Project Details */}
+            {/* Discover Photos / Project Details */}
             <button
               onClick={() => setModalOpen(true)}
-              className="group px-7 py-3 rounded-full border border-white/50 bg-white/10 hover:bg-white hover:text-black transition-all duration-300 backdrop-blur-md flex items-center gap-3 text-xs md:text-sm font-semibold tracking-[0.16em] uppercase"
+              className="group px-8 py-3.5 rounded-full border border-white/50 bg-white/10 hover:bg-white hover:text-black transition-all duration-300 backdrop-blur-md flex items-center gap-3 text-xs md:text-sm font-semibold tracking-[0.16em] uppercase"
             >
-              <span>DISCOVER LOCATION</span>
+              <Images className="w-4 h-4 text-white/80 group-hover:text-black transition-colors" />
+              <span>DISCOVER PHOTOS</span>
               <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
           </div>
@@ -511,24 +489,12 @@ export default function HorizontalProjectsGallery() {
 
       {/* 6. Bottom Controls Bar (Prev/Next, Progress Bar, Large Slide Number) */}
       <div className="absolute bottom-8 md:bottom-12 left-6 md:left-16 right-6 md:right-16 z-30 flex items-center justify-between pointer-events-auto">
-        {/* Left: Circular Arrow Controls */}
-        <div className="flex items-center gap-3">
-          <button
-            onClick={handlePrev}
-            disabled={isAnimating}
-            aria-label="Previous project"
-            className="w-12 h-12 rounded-full border border-white/30 bg-black/30 hover:bg-white hover:text-black transition-all duration-300 backdrop-blur-md flex items-center justify-center group disabled:opacity-40"
-          >
-            <ChevronLeft className="w-5 h-5 transition-transform duration-200 group-hover:-translate-x-0.5" />
-          </button>
-          <button
-            onClick={handleNext}
-            disabled={isAnimating}
-            aria-label="Next project"
-            className="w-12 h-12 rounded-full border border-white/30 bg-black/30 hover:bg-white hover:text-black transition-all duration-300 backdrop-blur-md flex items-center justify-center group disabled:opacity-40"
-          >
-            <ChevronRight className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5" />
-          </button>
+        {/* Left: Scroll to explore projects prompt (replaces arrow buttons) */}
+        <div className="flex items-center gap-3 py-1">
+          <span className="w-6 h-[1.5px] bg-white/60" />
+          <span className="text-xs md:text-sm uppercase tracking-[0.22em] text-white/90 font-mono font-medium">
+            scroll to explore projects
+          </span>
         </div>
 
         {/* Center: Sleek Progress Line with Reference Yellow/Amber Accent */}

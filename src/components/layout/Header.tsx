@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { User, Menu, X, ArrowUpRight } from "lucide-react";
 import ArqnthLogo from "@/components/ui/ArqnthLogo";
 
@@ -14,6 +15,7 @@ export default function Header({
   transparentInitially = false,
   alwaysTransparent = false,
 }: HeaderProps) {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(!transparentInitially && !alwaysTransparent);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -68,15 +70,31 @@ export default function Header({
           {/* Desktop Navigation */}
           <div className="flex items-center gap-8 lg:gap-12">
             <nav className="hidden md:flex items-center gap-8 lg:gap-12">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className="font-body text-lg md:text-xl uppercase tracking-[0.14em] font-medium text-on-surface-variant opacity-85 hover:opacity-100 hover:text-on-surface transition-all duration-200"
-                >
-                  {link.name}
-                </Link>
-              ))}
+              {navLinks.map((link) => {
+                const isActive =
+                  pathname === link.href ||
+                  (link.href !== "/" && pathname?.startsWith(link.href));
+
+                return (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    className={`relative py-1 font-body text-lg md:text-xl uppercase tracking-[0.14em] font-medium transition-colors duration-300 ${
+                      isActive
+                        ? "text-black font-semibold"
+                        : "text-neutral-500 hover:text-black"
+                    }`}
+                  >
+                    <span>{link.name}</span>
+                    {/* Smooth animated underline */}
+                    <span
+                      className={`absolute left-0 -bottom-0.5 h-[2px] bg-black transition-all duration-300 ease-out ${
+                        isActive ? "w-full opacity-100" : "w-0 opacity-0"
+                      }`}
+                    />
+                  </Link>
+                );
+              })}
             </nav>
 
             {/* Admin Access Button */}
@@ -109,21 +127,33 @@ export default function Header({
               Monograph Navigation Index
             </span>
             <nav className="flex flex-col space-y-6">
-              {navLinks.map((link, idx) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="group flex items-baseline justify-between py-2 border-b border-border-hairline"
-                >
-                  <span className="font-headline text-3xl font-normal text-on-surface group-hover:text-graphite transition-colors">
-                    {link.name}
-                  </span>
-                  <span className="font-label-caps text-label-caps text-muted">
-                    0{idx + 1}
-                  </span>
-                </Link>
-              ))}
+              {navLinks.map((link, idx) => {
+                const isActive =
+                  pathname === link.href ||
+                  (link.href !== "/" && pathname?.startsWith(link.href));
+
+                return (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="group flex items-baseline justify-between py-2 border-b border-border-hairline"
+                  >
+                    <span
+                      className={`font-headline text-3xl font-normal transition-colors relative inline-block ${
+                        isActive
+                          ? "text-black font-medium underline underline-offset-8 decoration-2 decoration-black"
+                          : "text-on-surface group-hover:text-graphite"
+                      }`}
+                    >
+                      {link.name}
+                    </span>
+                    <span className="font-label-caps text-label-caps text-muted">
+                      0{idx + 1}
+                    </span>
+                  </Link>
+                );
+              })}
             </nav>
           </div>
 

@@ -48,6 +48,27 @@ export default function StudioContent() {
 
       const { topY, bottomY, rightX, leftX } = getOffsets();
 
+      // Center Portrait: Double size (scale: 1.85) at initial step 0, shrinks into compact (scale: 1.0) on step >= 1
+      if (portraitRef.current) {
+        gsap.to(portraitRef.current, {
+          scale: clamped === 0 ? 1.85 : 1.0,
+          duration: 1.05,
+          ease: "power3.inOut",
+          overwrite: "auto",
+        });
+      }
+
+      // Caption offset to accommodate double size
+      if (captionRef.current) {
+        gsap.to(captionRef.current, {
+          y: clamped === 0 ? 38 : 0,
+          scale: clamped === 0 ? 1.12 : 1.0,
+          duration: 1.05,
+          ease: "power3.inOut",
+          overwrite: "auto",
+        });
+      }
+
       // Card 01: TOP (About the Studio)
       if (cardTopRef.current) {
         if (clamped >= 1) {
@@ -56,6 +77,7 @@ export default function StudioContent() {
             x: 0,
             opacity: 1,
             scale: 1,
+            delay: clamped === 1 ? 0.15 : 0,
             duration: 0.9,
             ease: "power3.out",
             overwrite: "auto",
@@ -151,7 +173,7 @@ export default function StudioContent() {
     [getOffsets]
   );
 
-  // 1. Initial Load: Center image slowly blurs in, caption smoothly reveals
+  // 1. Initial Load: Center image appears double-sized, slowly blurs in, caption smoothly reveals
   useEffect(() => {
     const ctx = gsap.context(() => {
       // Hide all 4 cards behind the center portrait initially
@@ -165,21 +187,25 @@ export default function StudioContent() {
         { x: 0, y: 0, opacity: 0, scale: 0.65 }
       );
 
+      // Start portrait at double size (1.85) and offset caption
+      gsap.set(portraitRef.current, { scale: 1.85 });
+      gsap.set(captionRef.current, { y: 38, scale: 1.12 });
+
       const introTl = gsap.timeline({ delay: 0.2 });
 
-      // Slow, luxurious blur-in of center portrait
+      // Slow, luxurious blur-in of center portrait at double size
       if (portraitRef.current) {
         introTl.fromTo(
           portraitRef.current,
           {
-            filter: "blur(26px)",
+            filter: "blur(28px)",
             opacity: 0,
-            scale: 0.88,
+            scale: 1.65,
           },
           {
             filter: "blur(0px)",
             opacity: 1,
-            scale: 1,
+            scale: 1.85,
             duration: 1.8,
             ease: "power2.out",
           }
@@ -447,7 +473,7 @@ export default function StudioContent() {
           <div className="flex items-center gap-2.5 px-5 py-2 rounded-full bg-neutral-900 text-white shadow-lg">
             <span className="font-mono text-xs md:text-[13px] uppercase tracking-[0.22em] font-medium text-white">
               {step === 0
-                ? "Scroll to unfold 01"
+                ? "Scroll to explore & unfold 01"
                 : step === 1
                 ? "Scroll to unfold 02"
                 : step === 2

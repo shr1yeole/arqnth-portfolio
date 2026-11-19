@@ -52,10 +52,10 @@ export const metadata: Metadata = {
     siteName: "ArqNTH Designs LLP",
     images: [
       {
-        url: "https://lh3.googleusercontent.com/aida-public/AB6AXuD1jBr-y3v5ADJnd0DOvuA1Di2Mq7szUobm6h-YBhxa4UmFA6YQF38NBlRb56JL9Yar5fEc_enkdQOciYE4d9JV2UiFEXj7_V903se6uSNSyF6BquzDDjoDlS3LjGLyvFUi2MfutPT7KwOTShK2K_r_TxqizYjHgUoxY2BVHR_14Wu2Rw2KLLY1b5LdyRb-3UbTTLq9oOzSAbDARBnwOqRQ31epjmbPPaUXa0BnNPco",
+        url: "/images/splash/arqnth-render-1.jpg",
         width: 1200,
         height: 630,
-        alt: "The Monolith House — ArqNTH Designs LLP",
+        alt: "ArqNTH Designs — Architectural Practice",
       },
     ],
     locale: "en_US",
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "ArqNTH Designs LLP — Architectural Practice",
     description: "Architectural monograph practice cultivating radical spatial discipline and monolithic thermal mass.",
-    images: ["https://lh3.googleusercontent.com/aida-public/AB6AXuD1jBr-y3v5ADJnd0DOvuA1Di2Mq7szUobm6h-YBhxa4UmFA6YQF38NBlRb56JL9Yar5fEc_enkdQOciYE4d9JV2UiFEXj7_V903se6uSNSyF6BquzDDjoDlS3LjGLyvFUi2MfutPT7KwOTShK2K_r_TxqizYjHgUoxY2BVHR_14Wu2Rw2KLLY1b5LdyRb-3UbTTLq9oOzSAbDARBnwOqRQ31epjmbPPaUXa0BnNPco"],
+    images: ["/images/splash/arqnth-render-1.jpg"],
   },
   robots: {
     index: true,

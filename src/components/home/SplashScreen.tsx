@@ -13,22 +13,22 @@ interface SlideData {
 const SLIDES: SlideData[] = [
   {
     title: "Gateway Waterfront Promenade & Amphitheater",
-    image: "/images/splash/splash-1.jpg",
+    image: "/images/splash/arqnth-render-1.jpg",
     alt: "Civic waterfront stepped amphitheater and monumental promenade framed by the Gateway of India harbor and sailboats",
   },
   {
     title: "Brick Masonry Arch Garden Courtyard",
-    image: "/images/splash/splash-2.jpg",
+    image: "/images/splash/arqnth-render-2.jpg",
     alt: "Linear urban park courtyard articulated with exposed brick vaulted arch gateways, geometric paved plazas, and timber pergolas",
   },
   {
     title: "Solar-Equipped High-Rise Monograph Tower",
-    image: "/images/splash/splash-3.jpg",
+    image: "/images/splash/arqnth-render-3.jpg",
     alt: "Aerial perspective of modern multi-story residential and commercial towers featuring terracotta and precast cladding with solar array roofscape",
   },
   {
     title: "Travertine Marble Grand Atrium",
-    image: "/images/splash/splash-4.jpg",
+    image: "/images/splash/arqnth-render-4.jpg",
     alt: "Monumental luxury lobby interior with soaring travertine stone columns, cantilevered glass meeting mezzanine, and floating halo luminaires",
   },
 ];
@@ -68,11 +68,10 @@ export default function SplashScreen() {
         {SLIDES.map((slide, idx) => (
           <div
             key={slide.image}
-            className={`absolute inset-0 w-full h-full transition-all duration-[1200ms] ease-out ${
-              idx === currentSlide
+            className={`absolute inset-0 w-full h-full transition-all duration-[1200ms] ease-out ${idx === currentSlide
                 ? "opacity-100 scale-105 z-10"
                 : "opacity-0 scale-100 z-0 pointer-events-none"
-            }`}
+              }`}
           >
             <Image
               src={slide.image}

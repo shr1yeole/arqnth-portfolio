@@ -3,8 +3,6 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { ArrowRight } from "lucide-react";
-import Header from "@/components/layout/Header";
 import { gsap } from "gsap";
 
 interface SlideData {
@@ -16,22 +14,22 @@ interface SlideData {
 const SLIDES: SlideData[] = [
   {
     title: "Gateway Waterfront Promenade & Amphitheater",
-    image: "/images/splash/splash-1.jpg",
+    image: "/images/splash/arqnth-render-1.jpg",
     alt: "Civic waterfront stepped amphitheater and monumental promenade framed by the Gateway of India harbor and sailboats",
   },
   {
     title: "Brick Masonry Arch Garden Courtyard",
-    image: "/images/splash/splash-2.jpg",
+    image: "/images/splash/arqnth-render-2.jpg",
     alt: "Linear urban park courtyard articulated with exposed brick vaulted arch gateways, geometric paved plazas, and timber pergolas",
   },
   {
     title: "Solar-Equipped High-Rise Monograph Tower",
-    image: "/images/splash/splash-3.jpg",
+    image: "/images/splash/arqnth-render-3.jpg",
     alt: "Aerial perspective of modern multi-story residential and commercial towers featuring terracotta and precast cladding with solar array roofscape",
   },
   {
     title: "Travertine Marble Grand Atrium",
-    image: "/images/splash/splash-4.jpg",
+    image: "/images/splash/arqnth-render-4.jpg",
     alt: "Monumental luxury lobby interior with soaring travertine stone columns, cantilevered glass meeting mezzanine, and floating halo luminaires",
   },
 ];
@@ -43,14 +41,13 @@ export default function HomeExperience() {
 
   const splashRef = useRef<HTMLDivElement>(null);
   const splashInnerRef = useRef<HTMLDivElement>(null);
-  const studioPreviewRef = useRef<HTMLDivElement>(null);
 
   // Prefetch the /studio route so navigation is instantaneous
   useEffect(() => {
     router.prefetch("/studio");
   }, [router]);
 
-  // Auto slide interval (6000ms) for the 3 splash photos
+  // Auto slide interval (6000ms) strictly across only these 4 images
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % SLIDES.length);
@@ -65,7 +62,6 @@ export default function HomeExperience() {
 
     const splash = splashRef.current;
     const splashInner = splashInnerRef.current;
-    const studioPreview = studioPreviewRef.current;
 
     if (!splash) {
       router.push("/studio");
@@ -99,31 +95,11 @@ export default function HomeExperience() {
         0
       );
     }
-
-    // 3. Studio page underneath scales & reveals smoothly
-    if (studioPreview) {
-      tl.fromTo(
-        studioPreview,
-        {
-          opacity: 0.5,
-          scale: 0.96,
-          y: 40,
-        },
-        {
-          opacity: 1,
-          scale: 1,
-          y: 0,
-          duration: 1.1,
-          ease: "power3.out",
-        },
-        0.1
-      );
-    }
   };
 
   return (
-    <div className="relative w-full min-h-screen bg-background overflow-hidden">
-      {/* 1. CINEMATIC FULL-SCREEN SPLASH CURTAIN */}
+    <div className="relative w-full h-screen bg-charcoal overflow-hidden select-none">
+      {/* 1. CINEMATIC FULL-SCREEN SPLASH CURTAIN (ONLY THE 4 SPECIFIED IMAGES) */}
       <div
         ref={splashRef}
         id="intro-viewport"
@@ -160,60 +136,6 @@ export default function HomeExperience() {
             </div>
           ))}
         </div>
-      </div>
-
-      {/* 2. STUDIO PAGE REVEALED UNDERNEATH AS SPLASH SLIDES UP */}
-      <div ref={studioPreviewRef} className="relative z-30 w-full min-h-screen">
-        <Header transparentInitially={true} />
-
-        {/* Studio Hero */}
-        <section className="relative w-full -mt-20 overflow-hidden bg-charcoal min-h-[942px] flex flex-col justify-end">
-          <div className="absolute inset-0 z-0">
-            <Image
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWoW3PGmhDNmc7vmb9DWlCvVkDl8YcdHM0oy-n19tcHo9tgw5ZtsRDnl52ST8wf73CBkJeUueulZP2iVgdjQRrTYNzw8_hOX_TGRpP6hz8602vX4VfIH9i5z3KyyzdC8d6cJLQkA8wVX4IEfy7vlIBAT9DhIGcEE1MkZUyRi8Gn4EaLpt06y_cTTgyThgWLQkVFrdaooHEkZZ85ySbm2X1BlCDiSmGRulDNcAsEFwS"
-              alt="Monolithic exposed fair-faced concrete pavilion cantilevered over an expansive calm reflecting water pool"
-              fill
-              priority
-              className="object-cover opacity-85 scale-[1.02]"
-              sizes="100vw"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/40 to-transparent" />
-          </div>
-
-          <div className="relative z-10 w-full px-6 md:px-16 pt-36 pb-16 flex flex-col justify-between">
-            <div className="flex items-center justify-between mb-24 opacity-80 text-canvas">
-              <span className="font-label-caps text-label-caps uppercase tracking-[0.25em]">
-                Tectonic Monograph Vol. VII
-              </span>
-              <div className="flex items-center gap-6">
-                <span className="font-label-caps text-label-caps uppercase tracking-[0.2em] hidden sm:inline">
-                  28°36&apos;50.0&quot;N 77°12&apos;32.4&quot;E
-                </span>
-                <span className="font-label-caps text-label-caps uppercase tracking-[0.2em]">
-                  Fascicle 01 // 2025
-                </span>
-              </div>
-            </div>
-
-            <div className="max-w-5xl">
-              <span className="font-label-caps text-label-caps uppercase tracking-[0.3em] text-canvas/70 block mb-6">
-                The Architecture of Stillness &amp; Thermal Mass
-              </span>
-              <h1 className="font-headline text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-normal text-canvas tracking-tight leading-[1.05] mb-8">
-                Architecture as a Dialogue Between Light, Mass, and Human Stillness.
-              </h1>
-              <p className="font-body text-canvas/80 text-lg md:text-xl max-w-2xl font-light leading-relaxed mb-10">
-                Rooted in the extreme climate conditions of the subcontinent, the studio designs spaces of tectonic permanence—where concrete, basalt, and rammed earth temper atmospheric turbulence into sanctuaries of contemplative calm.
-              </p>
-              <div className="flex items-center gap-6">
-                <span className="inline-flex items-center gap-3 px-8 py-4 bg-canvas text-charcoal font-label-caps text-label-caps uppercase tracking-[0.2em]">
-                  <span>Entering Studio</span>
-                  <ArrowRight size={14} />
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
       </div>
     </div>
   );

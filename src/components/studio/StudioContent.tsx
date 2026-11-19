@@ -443,29 +443,34 @@ export default function StudioContent() {
           </div>
         </div>
 
-        {/* Dynamic Minimalist Scroll Prompt at Bottom */}
+        {/* Dynamic High-Visibility Scroll Prompt Pinned at Bottom */}
         <div
           ref={scrollPromptRef}
-          className="mt-6 flex flex-col items-center gap-1.5 text-neutral-400 cursor-pointer"
+          className="absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1.5 cursor-pointer group select-none"
           onClick={() => goToStep((stepRef.current % 4) + 1)}
+          role="button"
+          tabIndex={0}
+          aria-label="Scroll to unfold next chapter"
         >
-          <span className="font-mono text-[9px] uppercase tracking-[0.24em]">
-            {step === 0
-              ? "Scroll to unfold 01"
-              : step === 1
-              ? "Scroll to unfold 02"
-              : step === 2
-              ? "Scroll to unfold 03"
-              : step === 3
-              ? "Scroll to unfold 04"
-              : "All chapters unfolded • Scroll up to rewind"}
-          </span>
-          {step < 4 && (
-            <ChevronDown
-              size={13}
-              className="animate-bounce opacity-60 text-neutral-500"
-            />
-          )}
+          <div className="flex items-center gap-2.5 px-5 py-2 rounded-full bg-neutral-900 text-white shadow-lg hover:bg-black transition-all duration-300 group-hover:scale-105">
+            <span className="font-mono text-xs md:text-[13px] uppercase tracking-[0.22em] font-medium text-white">
+              {step === 0
+                ? "Scroll to unfold 01"
+                : step === 1
+                ? "Scroll to unfold 02"
+                : step === 2
+                ? "Scroll to unfold 03"
+                : step === 3
+                ? "Scroll to unfold 04"
+                : "All chapters unfolded • Scroll up to rewind"}
+            </span>
+            {step < 4 && (
+              <ChevronDown
+                size={16}
+                className="animate-bounce text-white/90"
+              />
+            )}
+          </div>
         </div>
       </main>
     </div>

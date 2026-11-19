@@ -4,9 +4,9 @@ async function createFeatheredImage() {
   const meta = await sharp('public/images/founder.jpg').metadata();
   const w = meta.width;
   const h = meta.height;
-  const r = 90; // corner radius
-  const feather = 30; // blur radius
-  const inset = 60; // margin from outer edge
+  const r = 90; // smooth corner radius
+  const feather = 15; // feather reduced to half (from 30 down to 15)
+  const inset = 30; // tighter inset matching the half-feather
 
   const maskSvg = Buffer.from(`
     <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
@@ -39,7 +39,7 @@ async function createFeatheredImage() {
     .png()
     .toFile('public/images/founder-feathered.png');
 
-  console.log('Feathered image successfully created at public/images/founder-feathered.png');
+  console.log('Half-feathered image successfully created at public/images/founder-feathered.png');
 }
 
 createFeatheredImage().catch(console.error);

@@ -10,14 +10,14 @@ export default function Footer() {
           <div className="md:col-span-4 flex flex-col justify-between space-y-4">
             <div className="space-y-4">
               <Link href="/" className="inline-block" aria-label="Home">
-                <ArqnthLogo className="h-36 md:h-44 w-auto" />
+                <ArqnthLogo className="h-20 sm:h-28 md:h-36 w-auto" />
               </Link>
               <p className="font-body-md text-body-md text-on-surface-variant max-w-sm">
                 Architectural monograph, tectonic research, and spatial practice rooted in permanence and environmental discipline.
               </p>
             </div>
             <div className="font-label-caps text-label-caps text-muted uppercase tracking-[0.15em]">
-              28.6139° N, 77.2090° E — New Delhi
+              18.5724° N, 73.7749° E — Pune, Maharashtra
             </div>
           </div>
 

@@ -57,7 +57,7 @@ export default async function NewsArticlePage({ params }: PageProps) {
       {/* Top Header & Breadcrumb */}
       <article className="w-full pt-32 pb-24">
         <div className="max-w-4xl mx-auto px-6 md:px-12">
-          <div className="flex items-center justify-between pb-8 mb-8 border-b border-border-hairline">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 sm:pb-8 mb-8 border-b border-border-hairline">
             <Link
               href="/news"
               className="inline-flex items-center gap-2 font-label-caps text-label-caps uppercase tracking-[0.2em] text-muted hover:text-charcoal transition-colors"

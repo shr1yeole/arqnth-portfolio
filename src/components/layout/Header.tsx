@@ -53,7 +53,7 @@ export default function Header({
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 w-full z-40 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 ${
           scrolled && !alwaysTransparent
             ? "bg-background/95 backdrop-blur-sm border-b border-border-hairline shadow-none"
             : "bg-transparent border-b border-transparent"
@@ -69,11 +69,11 @@ export default function Header({
             }}
           />
         )}
-        <div className="min-h-[96px] md:min-h-[112px] py-3 w-full px-6 md:px-16 flex items-center justify-between">
+        <div className="min-h-[80px] sm:min-h-[96px] md:min-h-[112px] py-2 sm:py-3 w-full px-4 sm:px-6 md:px-16 flex items-center justify-between">
           {/* Studio Logo Only */}
           <div className="flex items-center">
             <Link href="/" className="flex items-center group py-1" aria-label="Home">
-              <ArqnthLogo className="h-24 md:h-28 w-auto" />
+              <ArqnthLogo className="h-16 sm:h-20 md:h-28 w-auto" />
             </Link>
           </div>
 
@@ -110,10 +110,10 @@ export default function Header({
             {/* Mobile Menu Toggle Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 text-on-surface focus:outline-none"
+              className="md:hidden p-2 text-on-surface focus:outline-none z-50"
               aria-label="Toggle navigation menu"
             >
-              {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
         </div>
@@ -121,12 +121,12 @@ export default function Header({
 
       {/* Fullscreen Mobile Navigation Overlay */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-background flex flex-col justify-between px-6 pt-28 pb-12 md:hidden animate-in fade-in duration-200">
-          <div className="space-y-8">
+        <div className="fixed inset-0 z-40 bg-background/98 backdrop-blur-md flex flex-col justify-between px-6 pt-24 pb-10 md:hidden animate-in fade-in duration-200 overflow-y-auto">
+          <div className="space-y-6 pt-4">
             <span className="font-label-caps text-label-caps uppercase tracking-[0.2em] text-muted block">
               Monograph Navigation Index
             </span>
-            <nav className="flex flex-col space-y-6">
+            <nav className="flex flex-col space-y-5">
               {navLinks.map((link, idx) => {
                 const isActive =
                   pathname === link.href ||
@@ -140,7 +140,7 @@ export default function Header({
                     className="group flex items-baseline justify-between py-2 border-b border-border-hairline"
                   >
                     <span
-                      className={`font-headline text-3xl font-normal transition-colors relative inline-block ${
+                      className={`font-headline text-2xl sm:text-3xl font-normal transition-colors relative inline-block ${
                         isActive
                           ? "text-black font-medium underline underline-offset-8 decoration-2 decoration-black"
                           : "text-on-surface group-hover:text-graphite"
@@ -157,10 +157,10 @@ export default function Header({
             </nav>
           </div>
 
-          <div className="pt-8 border-t border-border-hairline space-y-4">
+          <div className="pt-6 border-t border-border-hairline space-y-3">
             <div className="flex justify-between items-center text-muted font-label-caps text-label-caps tracking-[0.15em] uppercase">
-              <span>New Delhi Atelier</span>
-              <span>28.6139° N, 77.2090° E</span>
+              <span>Pune Atelier</span>
+              <span>18.5724° N, 73.7749° E</span>
             </div>
           </div>
         </div>

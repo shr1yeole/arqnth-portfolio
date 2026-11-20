@@ -368,7 +368,7 @@ export default function HorizontalNewsReel() {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        className="relative w-full h-[calc(100dvh-170px)] min-h-[420px] max-h-[740px] overflow-visible cursor-grab active:cursor-grabbing flex items-center justify-center"
+        className="relative w-full h-[calc(100dvh-160px)] sm:h-[calc(100dvh-170px)] min-h-[370px] sm:min-h-[420px] max-h-[740px] overflow-visible cursor-grab active:cursor-grabbing flex items-center justify-center"
         style={{
           perspective: "1400px",
           perspectiveOrigin: "50% 50%",
@@ -392,14 +392,14 @@ export default function HorizontalNewsReel() {
                 transformStyle: "preserve-3d",
                 willChange: "transform",
               }}
-              className={`group absolute flex flex-col justify-between h-[calc(100dvh-180px)] min-h-[410px] max-h-[720px] rounded-2xl md:rounded-3xl bg-white border border-neutral-200/90 shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden pointer-events-auto cursor-pointer ${
+              className={`group absolute flex flex-col justify-between h-[calc(100dvh-170px)] sm:h-[calc(100dvh-180px)] min-h-[360px] sm:min-h-[410px] max-h-[720px] rounded-2xl md:rounded-3xl bg-white border border-neutral-200/90 shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden pointer-events-auto cursor-pointer ${
                 i === activeIndex
                   ? "border-black/40 shadow-2xl ring-1 ring-black/10"
                   : "opacity-90 hover:opacity-100"
               }`}
             >
               {/* Card Top: One Large Architectural Photo */}
-              <div className="relative w-full h-[50%] md:h-[52%] overflow-hidden bg-neutral-100 flex-shrink-0">
+              <div className="relative w-full h-[48%] sm:h-[50%] md:h-[52%] overflow-hidden bg-neutral-100 flex-shrink-0">
                 <Image
                   src={item.image}
                   alt={item.title}
@@ -430,7 +430,7 @@ export default function HorizontalNewsReel() {
               </div>
 
               {/* Card Bottom: News Information Included Inside the Card Below the Image */}
-              <div className="flex-1 p-4 sm:p-5 md:p-6 flex flex-col justify-between bg-white min-h-0">
+              <div className="flex-1 p-3.5 sm:p-5 md:p-6 flex flex-col justify-between bg-white min-h-0">
                 <div>
                   {/* Date & Domain Citation */}
                   <div className="flex items-center justify-between font-mono text-[10px] sm:text-[11px] text-neutral-400 uppercase tracking-widest mb-1.5">

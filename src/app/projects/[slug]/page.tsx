@@ -86,7 +86,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </h1>
           </div>
           {project.area && (
-            <div className="text-right">
+            <div className="text-left md:text-right">
               <span className="font-label-caps text-label-caps text-muted uppercase tracking-widest block">
                 Total Enclosed Area
               </span>

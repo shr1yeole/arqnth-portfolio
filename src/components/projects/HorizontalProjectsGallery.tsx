@@ -420,23 +420,23 @@ export default function HorizontalProjectsGallery() {
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent z-10 pointer-events-none" />
 
       {/* 3. Left Hero Architectural Content */}
-      <div className="absolute left-6 md:left-16 lg:left-24 bottom-28 md:bottom-32 lg:bottom-36 z-20 max-w-xl md:max-w-2xl pr-4">
+      <div className="absolute left-4 sm:left-6 md:left-12 lg:left-20 bottom-16 sm:bottom-20 md:bottom-28 lg:bottom-32 z-20 w-auto max-w-[calc(100vw-2rem)] sm:max-w-md md:max-w-[42vw] lg:max-w-[40vw] xl:max-w-xl pr-2 sm:pr-4">
         <div ref={textContentRef} className="flex flex-col">
           {/* Subtitle / Typology & Location with leading dash */}
-          <div className="flex items-center gap-3 mb-2">
-            <span className="w-6 h-[2px] bg-white/70" />
-            <span className="text-xs md:text-sm uppercase tracking-[0.22em] text-white/90 font-mono font-medium">
+          <div className="flex items-center gap-2 sm:gap-3 mb-1 sm:mb-2">
+            <span className="w-4 sm:w-6 h-[2px] bg-white/70" />
+            <span className="text-[10px] sm:text-xs md:text-sm uppercase tracking-[0.2em] sm:tracking-[0.22em] text-white/90 font-mono font-medium truncate">
               {displayedProject.location} — {displayedProject.typology}
             </span>
           </div>
 
           {/* Imposing Bold Uppercase Title */}
-          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight text-white leading-[0.92] drop-shadow-xl my-2 font-display">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-7xl font-black uppercase tracking-tight text-white leading-[0.94] drop-shadow-xl my-1 sm:my-2 font-display">
             {displayedProject.title}
           </h1>
 
           {/* Architectural Description */}
-          <p className="text-sm md:text-base text-neutral-300 font-body leading-relaxed max-w-lg mt-3 mb-6 line-clamp-3 drop-shadow">
+          <p className="text-xs sm:text-sm md:text-base text-neutral-300 font-body leading-relaxed max-w-lg mt-1 sm:mt-2 mb-3 sm:mb-6 line-clamp-2 sm:line-clamp-3 drop-shadow">
             {displayedProject.description}
           </p>
 
@@ -445,27 +445,27 @@ export default function HorizontalProjectsGallery() {
             {/* Discover Photos / Project Details */}
             <button
               onClick={() => setModalOpen(true)}
-              className="group px-8 py-3.5 rounded-full border border-white/50 bg-white/10 hover:bg-white hover:text-black transition-all duration-300 backdrop-blur-md flex items-center gap-3 text-xs md:text-sm font-semibold tracking-[0.16em] uppercase"
+              className="group px-5 py-2.5 sm:px-8 sm:py-3.5 rounded-full border border-white/50 bg-white/10 hover:bg-white hover:text-black transition-all duration-300 backdrop-blur-md flex items-center gap-2 sm:gap-3 text-[11px] sm:text-xs md:text-sm font-semibold tracking-[0.14em] sm:tracking-[0.16em] uppercase"
             >
-              <Images className="w-4 h-4 text-white/80 group-hover:text-black transition-colors" />
+              <Images className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white/80 group-hover:text-black transition-colors" />
               <span>DISCOVER PHOTOS</span>
-              <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
           </div>
         </div>
       </div>
 
-      {/* 4. Infinite Horizontal Scrolling Cards Track (Right side) */}
-      <div className="absolute right-0 top-1/2 -translate-y-1/2 z-20 pl-4 pr-6 md:pr-16 w-full md:w-[62%] lg:w-[55%] overflow-visible pointer-events-auto">
+      {/* 4. Infinite Horizontal Scrolling Cards Track (Right side on desktop, top-center on mobile) */}
+      <div className="absolute right-0 top-[34%] sm:top-[36%] md:top-1/2 -translate-y-1/2 z-20 pl-4 pr-4 sm:pr-6 md:pr-12 lg:pr-16 w-full md:w-[54%] lg:w-[55%] overflow-visible pointer-events-auto">
         <div
           ref={cardsTrackRef}
-          className="flex items-center gap-5 md:gap-7 overflow-x-visible py-6 pl-2"
+          className="flex items-center gap-4 sm:gap-5 md:gap-7 overflow-x-visible py-4 sm:py-6 pl-2"
         >
           {cardQueue.map(({ uid, project }, queueIdx) => (
             <div
               key={uid}
               onClick={() => handleCardClick(queueIdx)}
-              className="group relative flex-shrink-0 w-52 sm:w-60 md:w-64 lg:w-72 h-80 sm:h-96 md:h-[400px] rounded-3xl overflow-hidden cursor-pointer shadow-2xl border border-white/15 hover:border-white/40"
+              className="group relative flex-shrink-0 w-44 sm:w-52 md:w-60 lg:w-72 h-64 sm:h-76 md:h-96 lg:h-[400px] rounded-2xl sm:rounded-3xl overflow-hidden cursor-pointer shadow-2xl border border-white/15 hover:border-white/40"
               style={{
                 boxShadow: "0 20px 40px rgba(0,0,0,0.6)",
                 willChange: "transform",
@@ -486,21 +486,21 @@ export default function HorizontalProjectsGallery() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
 
                 {/* Card Details Overlay */}
-                <div className="absolute bottom-6 left-6 right-6 text-white pointer-events-none">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="w-4 h-[1.5px] bg-white/70" />
-                    <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-white/80 line-clamp-1">
+                <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 text-white pointer-events-none">
+                  <div className="flex items-center gap-2 mb-1.5 sm:mb-2">
+                    <span className="w-3.5 sm:w-4 h-[1.5px] bg-white/70" />
+                    <p className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.16em] text-white/80 line-clamp-1">
                       {project.location}
                     </p>
                   </div>
-                  <h3 className="text-lg md:text-xl font-bold uppercase tracking-tight leading-snug line-clamp-2 font-display">
+                  <h3 className="text-base sm:text-lg md:text-xl font-bold uppercase tracking-tight leading-snug line-clamp-2 font-display">
                     {project.title}
                   </h3>
                 </div>
 
                 {/* Hover Badge */}
-                <div className="absolute top-5 right-5 w-8 h-8 rounded-full bg-black/40 backdrop-blur-md border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <ArrowUpRight className="w-4 h-4 text-white" />
+                <div className="absolute top-4 sm:top-5 right-4 sm:right-5 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-black/40 backdrop-blur-md border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
                 </div>
               </div>
             </div>
@@ -509,17 +509,17 @@ export default function HorizontalProjectsGallery() {
       </div>
 
       {/* 5. Bottom Controls Bar (Scroll prompt, Progress Bar, Large Slide Number) */}
-      <div className="absolute bottom-8 md:bottom-12 left-6 md:left-16 right-6 md:right-16 z-30 flex items-center justify-between pointer-events-auto">
+      <div className="absolute bottom-4 sm:bottom-6 md:bottom-10 left-4 sm:left-6 md:left-12 lg:left-16 right-4 sm:right-6 md:right-12 lg:right-16 z-30 flex items-center justify-between pointer-events-auto">
         {/* Left: Scroll to explore projects prompt */}
-        <div className="flex items-center gap-3 py-1">
-          <span className="w-6 h-[1.5px] bg-white/60" />
-          <span className="text-xs md:text-sm uppercase tracking-[0.22em] text-white/90 font-mono font-medium">
+        <div className="hidden sm:flex items-center gap-2 sm:gap-3 py-1">
+          <span className="w-4 sm:w-6 h-[1.5px] bg-white/60" />
+          <span className="text-[11px] sm:text-xs md:text-sm uppercase tracking-[0.2em] sm:tracking-[0.22em] text-white/90 font-mono font-medium">
             scroll to explore projects
           </span>
         </div>
 
         {/* Center: Sleek Progress Line with Reference Yellow/Amber Accent */}
-        <div className="hidden sm:flex items-center gap-4 flex-1 max-w-xs md:max-w-md mx-8">
+        <div className="flex items-center gap-4 flex-1 max-w-[140px] sm:max-w-xs md:max-w-md mx-4 sm:mx-8">
           <div className="relative w-full h-[2.5px] bg-white/25 rounded-full overflow-hidden">
             <div
               className="absolute left-0 top-0 h-full bg-amber-400 transition-all duration-500 ease-out rounded-full shadow-[0_0_8px_rgba(251,191,36,0.6)]"
@@ -532,7 +532,7 @@ export default function HorizontalProjectsGallery() {
         <div className="flex items-baseline font-display">
           <span
             ref={numberRef}
-            className="text-4xl md:text-5xl font-black tracking-tight text-white leading-none inline-block min-w-[2ch] text-right"
+            className="text-2xl sm:text-3xl md:text-5xl font-black tracking-tight text-white leading-none inline-block min-w-[2ch] text-right"
           >
             {displayedNumber}
           </span>
@@ -547,7 +547,7 @@ export default function HorizontalProjectsGallery() {
             onClick={() => setModalOpen(false)}
           />
 
-          <div className="relative w-full max-w-2xl h-full bg-neutral-900 border-l border-white/10 text-white overflow-y-auto p-8 md:p-14 z-10 flex flex-col justify-between animate-in slide-in-from-right duration-400">
+          <div className="relative w-full max-w-2xl h-full bg-neutral-900 border-l border-white/10 text-white overflow-y-auto p-5 sm:p-8 md:p-14 z-10 flex flex-col justify-between animate-in slide-in-from-right duration-400">
             <div>
               <div className="flex items-center justify-between pb-6 border-b border-white/10">
                 <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-neutral-400">
@@ -583,7 +583,7 @@ export default function HorizontalProjectsGallery() {
                 {displayedProject.description}
               </p>
 
-              <div className="grid grid-cols-2 gap-6 p-6 rounded-2xl bg-white/5 border border-white/10 mb-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 p-4 sm:p-6 rounded-2xl bg-white/5 border border-white/10 mb-8">
                 <div>
                   <p className="text-[11px] font-mono uppercase tracking-widest text-neutral-400">
                     Gross Built Area

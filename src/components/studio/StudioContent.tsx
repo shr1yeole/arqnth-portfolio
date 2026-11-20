@@ -46,128 +46,185 @@ export default function StudioContent() {
       stepRef.current = clamped;
       setStep(clamped);
 
+      const isDesktop = typeof window !== "undefined" && window.innerWidth >= 1024;
       const { topY, bottomY, rightX, leftX } = getOffsets();
 
-      // Center Portrait: Double size (scale: 1.85) at initial step 0, shrinks into compact (scale: 1.0) on step >= 1
-      if (portraitRef.current) {
-        gsap.to(portraitRef.current, {
-          scale: clamped === 0 ? 1.85 : 1.0,
-          duration: 1.05,
-          ease: "power3.inOut",
-          overwrite: "auto",
+      if (isDesktop) {
+        // DESKTOP (>= 1024px): Four-card cardinal cruciform layout around center portrait
+        if (portraitRef.current) {
+          gsap.to(portraitRef.current, {
+            scale: clamped === 0 ? 1.85 : 1.0,
+            y: 0,
+            duration: 1.05,
+            ease: "power3.inOut",
+            overwrite: "auto",
+          });
+        }
+
+        if (captionRef.current) {
+          gsap.to(captionRef.current, {
+            y: clamped === 0 ? 98 : 0,
+            scale: clamped === 0 ? 1.08 : 1.0,
+            duration: 1.05,
+            ease: "power3.inOut",
+            overwrite: "auto",
+          });
+        }
+
+        // Card 01: TOP (About the Studio)
+        if (cardTopRef.current) {
+          if (clamped >= 1) {
+            gsap.to(cardTopRef.current, {
+              y: topY,
+              x: 0,
+              opacity: 1,
+              scale: 1,
+              delay: clamped === 1 ? 0.15 : 0,
+              duration: 0.9,
+              ease: "power3.out",
+              overwrite: "auto",
+            });
+          } else {
+            gsap.to(cardTopRef.current, {
+              y: 0,
+              x: 0,
+              opacity: 0,
+              scale: 0.65,
+              duration: 0.65,
+              ease: "power3.in",
+              overwrite: "auto",
+            });
+          }
+        }
+
+        // Card 02: RIGHT (Design Philosophy)
+        if (cardRightRef.current) {
+          if (clamped >= 2) {
+            gsap.to(cardRightRef.current, {
+              x: rightX,
+              y: 0,
+              opacity: 1,
+              scale: 1,
+              duration: 0.9,
+              ease: "power3.out",
+              overwrite: "auto",
+            });
+          } else {
+            gsap.to(cardRightRef.current, {
+              x: 0,
+              y: 0,
+              opacity: 0,
+              scale: 0.65,
+              duration: 0.65,
+              ease: "power3.in",
+              overwrite: "auto",
+            });
+          }
+        }
+
+        // Card 03: BOTTOM (Research & Exploration)
+        if (cardBottomRef.current) {
+          if (clamped >= 3) {
+            gsap.to(cardBottomRef.current, {
+              y: bottomY,
+              x: 0,
+              opacity: 1,
+              scale: 1,
+              duration: 0.9,
+              ease: "power3.out",
+              overwrite: "auto",
+            });
+          } else {
+            gsap.to(cardBottomRef.current, {
+              y: 0,
+              x: 0,
+              opacity: 0,
+              scale: 0.65,
+              duration: 0.65,
+              ease: "power3.in",
+              overwrite: "auto",
+            });
+          }
+        }
+
+        // Card 04: LEFT (Our Vision)
+        if (cardLeftRef.current) {
+          if (clamped >= 4) {
+            gsap.to(cardLeftRef.current, {
+              x: leftX,
+              y: 0,
+              opacity: 1,
+              scale: 1,
+              duration: 0.9,
+              ease: "power3.out",
+              overwrite: "auto",
+            });
+          } else {
+            gsap.to(cardLeftRef.current, {
+              x: 0,
+              y: 0,
+              opacity: 0,
+              scale: 0.65,
+              duration: 0.65,
+              ease: "power3.in",
+              overwrite: "auto",
+            });
+          }
+        }
+      } else {
+        // MOBILE & TABLET (< 1024px): Zero-overlap spotlight layout
+        // Portrait scales down and ascends cleanly, card presents in spacious lower arena
+        if (portraitRef.current) {
+          gsap.to(portraitRef.current, {
+            scale: clamped === 0 ? 1.55 : 0.76,
+            y: clamped === 0 ? 0 : -105,
+            duration: 0.85,
+            ease: "power3.inOut",
+            overwrite: "auto",
+          });
+        }
+
+        if (captionRef.current) {
+          gsap.to(captionRef.current, {
+            y: clamped === 0 ? 82 : -52,
+            scale: clamped === 0 ? 1.05 : 0.9,
+            duration: 0.85,
+            ease: "power3.inOut",
+            overwrite: "auto",
+          });
+        }
+
+        const cards = [
+          { ref: cardTopRef, index: 1 },
+          { ref: cardRightRef, index: 2 },
+          { ref: cardBottomRef, index: 3 },
+          { ref: cardLeftRef, index: 4 },
+        ];
+
+        cards.forEach(({ ref, index }) => {
+          if (!ref.current) return;
+          if (clamped === index) {
+            gsap.to(ref.current, {
+              y: 72,
+              x: 0,
+              opacity: 1,
+              scale: 1,
+              duration: 0.75,
+              ease: "power3.out",
+              overwrite: "auto",
+            });
+          } else {
+            gsap.to(ref.current, {
+              y: 95,
+              x: 0,
+              opacity: 0,
+              scale: 0.9,
+              duration: 0.45,
+              ease: "power3.in",
+              overwrite: "auto",
+            });
+          }
         });
-      }
-
-      // Caption offset to accommodate double size without overlapping
-      if (captionRef.current) {
-        gsap.to(captionRef.current, {
-          y: clamped === 0 ? 98 : 0,
-          scale: clamped === 0 ? 1.08 : 1.0,
-          duration: 1.05,
-          ease: "power3.inOut",
-          overwrite: "auto",
-        });
-      }
-
-      // Card 01: TOP (About the Studio)
-      if (cardTopRef.current) {
-        if (clamped >= 1) {
-          gsap.to(cardTopRef.current, {
-            y: topY,
-            x: 0,
-            opacity: 1,
-            scale: 1,
-            delay: clamped === 1 ? 0.15 : 0,
-            duration: 0.9,
-            ease: "power3.out",
-            overwrite: "auto",
-          });
-        } else {
-          gsap.to(cardTopRef.current, {
-            y: 0,
-            x: 0,
-            opacity: 0,
-            scale: 0.65,
-            duration: 0.65,
-            ease: "power3.in",
-            overwrite: "auto",
-          });
-        }
-      }
-
-      // Card 02: RIGHT (Design Philosophy)
-      if (cardRightRef.current) {
-        if (clamped >= 2) {
-          gsap.to(cardRightRef.current, {
-            x: rightX,
-            y: 0,
-            opacity: 1,
-            scale: 1,
-            duration: 0.9,
-            ease: "power3.out",
-            overwrite: "auto",
-          });
-        } else {
-          gsap.to(cardRightRef.current, {
-            x: 0,
-            y: 0,
-            opacity: 0,
-            scale: 0.65,
-            duration: 0.65,
-            ease: "power3.in",
-            overwrite: "auto",
-          });
-        }
-      }
-
-      // Card 03: BOTTOM (Research & Exploration)
-      if (cardBottomRef.current) {
-        if (clamped >= 3) {
-          gsap.to(cardBottomRef.current, {
-            y: bottomY,
-            x: 0,
-            opacity: 1,
-            scale: 1,
-            duration: 0.9,
-            ease: "power3.out",
-            overwrite: "auto",
-          });
-        } else {
-          gsap.to(cardBottomRef.current, {
-            y: 0,
-            x: 0,
-            opacity: 0,
-            scale: 0.65,
-            duration: 0.65,
-            ease: "power3.in",
-            overwrite: "auto",
-          });
-        }
-      }
-
-      // Card 04: LEFT (Our Vision)
-      if (cardLeftRef.current) {
-        if (clamped >= 4) {
-          gsap.to(cardLeftRef.current, {
-            x: leftX,
-            y: 0,
-            opacity: 1,
-            scale: 1,
-            duration: 0.9,
-            ease: "power3.out",
-            overwrite: "auto",
-          });
-        } else {
-          gsap.to(cardLeftRef.current, {
-            x: 0,
-            y: 0,
-            opacity: 0,
-            scale: 0.65,
-            duration: 0.65,
-            ease: "power3.in",
-            overwrite: "auto",
-          });
-        }
       }
     },
     [getOffsets]
@@ -360,13 +417,13 @@ export default function StudioContent() {
           {/* ---------------- CARD 01: TOP (About the Studio) ---------------- */}
           <div
             ref={cardTopRef}
-            className="absolute z-10 w-full max-w-md xl:max-w-xl text-center px-4 py-2 pointer-events-auto will-change-transform"
+            className="absolute z-10 w-full max-w-sm sm:max-w-md xl:max-w-xl text-center px-4 py-2 pointer-events-auto will-change-transform"
             style={{ transform: "translate3d(0, 0, 0)" }}
           >
             <span className="font-mono text-[10px] uppercase tracking-[0.22em] font-medium text-neutral-800 block mb-1">
               01. About the Studio
             </span>
-            <h2 className="font-headline text-lg xl:text-xl font-normal text-charcoal tracking-tight mb-1.5">
+            <h2 className="font-headline text-base sm:text-lg xl:text-xl font-normal text-charcoal tracking-tight mb-1">
               Architecture Beyond Boundaries
             </h2>
             <p className="font-body text-xs xl:text-[13px] text-on-surface-variant font-light leading-relaxed max-w-lg mx-auto">
@@ -380,13 +437,13 @@ export default function StudioContent() {
           {/* ---------------- CARD 04: LEFT (Our Vision) ---------------- */}
           <div
             ref={cardLeftRef}
-            className="absolute z-10 w-full max-w-[280px] sm:max-w-[320px] xl:max-w-[360px] text-right pr-4 py-2 pointer-events-auto will-change-transform hidden lg:block"
+            className="absolute z-10 w-full max-w-sm sm:max-w-md lg:max-w-[280px] xl:max-w-[360px] text-center lg:text-right px-4 lg:pr-4 py-2 pointer-events-auto will-change-transform"
             style={{ transform: "translate3d(0, 0, 0)" }}
           >
             <span className="font-mono text-[10px] uppercase tracking-[0.22em] font-medium text-neutral-800 block mb-1">
               04. Our Vision
             </span>
-            <h2 className="font-headline text-base xl:text-lg font-normal text-charcoal tracking-tight mb-1.5">
+            <h2 className="font-headline text-base xl:text-lg font-normal text-charcoal tracking-tight mb-1">
               Creating Meaningful Connections
             </h2>
             <p className="font-body text-xs xl:text-[13px] text-on-surface-variant font-light leading-relaxed">
@@ -401,7 +458,7 @@ export default function StudioContent() {
           <div className="relative z-20 flex flex-col items-center justify-center">
             <div
               ref={portraitRef}
-              className="relative w-36 sm:w-40 md:w-44 xl:w-48 aspect-[902/1024] flex items-center justify-center bg-white rounded-[36px]"
+              className="relative w-32 sm:w-40 md:w-44 xl:w-48 aspect-[902/1024] flex items-center justify-center bg-white rounded-[32px] sm:rounded-[36px]"
             >
               <Image
                 src="/images/founder-feathered.png"
@@ -427,13 +484,13 @@ export default function StudioContent() {
           {/* ---------------- CARD 02: RIGHT (Design Philosophy) ---------------- */}
           <div
             ref={cardRightRef}
-            className="absolute z-10 w-full max-w-[280px] sm:max-w-[320px] xl:max-w-[360px] text-left pl-4 py-2 pointer-events-auto will-change-transform hidden lg:block"
+            className="absolute z-10 w-full max-w-sm sm:max-w-md lg:max-w-[280px] xl:max-w-[360px] text-center lg:text-left px-4 lg:pl-4 py-2 pointer-events-auto will-change-transform"
             style={{ transform: "translate3d(0, 0, 0)" }}
           >
             <span className="font-mono text-[10px] uppercase tracking-[0.22em] font-medium text-neutral-800 block mb-1">
               02. Design Philosophy
             </span>
-            <h2 className="font-headline text-base xl:text-lg font-normal text-charcoal tracking-tight mb-1.5">
+            <h2 className="font-headline text-base xl:text-lg font-normal text-charcoal tracking-tight mb-1">
               People at the Centre of Design
             </h2>
             <p className="font-body text-xs xl:text-[13px] text-on-surface-variant font-light leading-relaxed">
@@ -447,13 +504,13 @@ export default function StudioContent() {
           {/* ---------------- CARD 03: BOTTOM (Research & Exploration) ---------------- */}
           <div
             ref={cardBottomRef}
-            className="absolute z-10 w-full max-w-md xl:max-w-xl text-center px-4 py-2 pointer-events-auto will-change-transform"
+            className="absolute z-10 w-full max-w-sm sm:max-w-md xl:max-w-xl text-center px-4 py-2 pointer-events-auto will-change-transform"
             style={{ transform: "translate3d(0, 0, 0)" }}
           >
             <span className="font-mono text-[10px] uppercase tracking-[0.22em] font-medium text-neutral-800 block mb-1">
               03. Research &amp; Exploration
             </span>
-            <h2 className="font-headline text-lg xl:text-xl font-normal text-charcoal tracking-tight mb-1.5">
+            <h2 className="font-headline text-base sm:text-lg xl:text-xl font-normal text-charcoal tracking-tight mb-1">
               Driven by Curiosity and Context
             </h2>
             <p className="font-body text-xs xl:text-[13px] text-on-surface-variant font-light leading-relaxed max-w-lg mx-auto">
@@ -465,13 +522,33 @@ export default function StudioContent() {
           </div>
         </div>
 
+        {/* Mobile Chapter Selector Pills (Visible on small screens when stepped) */}
+        {step >= 1 && (
+          <div className="absolute bottom-16 sm:bottom-18 left-1/2 -translate-x-1/2 z-30 flex lg:hidden items-center gap-1.5 animate-in fade-in duration-300">
+            {[1, 2, 3, 4].map((s) => (
+              <button
+                key={s}
+                type="button"
+                onClick={() => goToStep(s)}
+                className={`px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider transition-all cursor-pointer ${
+                  step === s
+                    ? "bg-black text-white font-semibold shadow-xs"
+                    : "bg-neutral-100 text-neutral-600 hover:text-black hover:bg-neutral-200"
+                }`}
+              >
+                0{s}
+              </button>
+            ))}
+          </div>
+        )}
+
         {/* Sleek Minimalist Scroll Prompt Pinned at Bottom (Reduced Size) */}
         <div
           ref={scrollPromptRef}
-          className="absolute bottom-5 md:bottom-7 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1 select-none pointer-events-none"
+          className="absolute bottom-4 sm:bottom-5 md:bottom-7 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1 select-none pointer-events-none"
         >
-          <div className="flex items-center gap-2 px-3.5 py-1 md:px-4 md:py-1.5 rounded-full bg-neutral-900 text-white shadow-md">
-            <span className="font-mono text-[10px] md:text-[11px] uppercase tracking-[0.2em] font-medium text-white">
+          <div className="flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-neutral-900 text-white shadow-md">
+            <span className="font-mono text-[9px] sm:text-[10px] md:text-[11px] uppercase tracking-[0.2em] font-medium text-white">
               {step === 0
                 ? "Scroll to explore"
                 : step === 1

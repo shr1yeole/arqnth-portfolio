@@ -173,11 +173,14 @@ export default function StudioContent() {
         }
       } else {
         // MOBILE & TABLET (< 1024px): Zero-overlap spotlight layout
-        // Image keeps the SAME size (DOES NOT shrink) and moves further up on the screen (y: -175),
-        // with suitable, comfortable space between the image and the text card below it.
+        // Image keeps the SAME size (DOES NOT shrink) and moves further up on the screen (y: -175).
+        // Name & designation remain positioned EXACTLY below the image in every step.
         const mobileScale = 1.35;
         const targetPortraitY = clamped === 0 ? 0 : -175;
-        const targetCaptionY = clamped === 0 ? 82 : -45;
+        const elH = portraitRef.current?.clientHeight || 145;
+        // Keep name and designation positioned exactly below the bottom edge of the image (~10px visual gap)
+        const captionOffsetFromPortrait = (elH * (mobileScale - 1)) / 2 + 10 - 8;
+        const targetCaptionY = targetPortraitY + captionOffsetFromPortrait;
 
         if (portraitRef.current) {
           gsap.to(portraitRef.current, {
@@ -251,7 +254,10 @@ export default function StudioContent() {
 
       const isMobile = typeof window !== "undefined" && window.innerWidth < 1024;
       const initialScale = isMobile ? 1.35 : 1.85;
-      const initialCaptionY = isMobile ? 82 : 98;
+      const elH = portraitRef.current?.clientHeight || (isMobile ? 145 : 180);
+      const initialCaptionY = isMobile
+        ? (elH * (initialScale - 1)) / 2 + 10 - 8
+        : 98;
 
       // Start portrait and place caption safely below the expanded image
       gsap.set(portraitRef.current, { scale: initialScale, y: 0 });

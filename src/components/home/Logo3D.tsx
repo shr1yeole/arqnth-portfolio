@@ -35,8 +35,8 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
 
     const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
 
-    // Responsive Camera Fitting: dynamically calculates distance to guarantee the rotating
-    // 3D monolith corners NEVER get clipped on narrow or mobile screens
+    // Responsive Camera Fitting: centers the logo dead in the middle of the viewport
+    // and calculates generous breathing space so rotating in 3D never clips or feels cramped
     const updateCameraDistance = (w: number, h: number) => {
       const aspect = w / h;
       camera.aspect = aspect;
@@ -44,13 +44,17 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
       const halfFovRad = THREE.MathUtils.degToRad(camera.fov / 2);
       const tanHalfFov = Math.tan(halfFovRad);
 
-      // Model bounding radius during complete 3D pitch/yaw rotation with levitation safety margin
-      const safeRadius = 2.45;
+      // Model bounding radius during complete 3D pitch/yaw rotation (half diagonal ~1.71)
+      const safeRadius = 1.75;
+
+      // Generous breathing room multiplier: logo occupies ~35-40% of screen, leaving open space to rotate
+      const paddingMultiplier = aspect < 1 ? 1.42 : 1.25;
 
       const reqZ_h = safeRadius / tanHalfFov;
       const reqZ_w = safeRadius / (tanHalfFov * aspect);
 
-      camera.position.z = Math.max(reqZ_h, reqZ_w) + 0.6;
+      camera.position.set(0, 0, Math.max(reqZ_h, reqZ_w) * paddingMultiplier);
+      camera.lookAt(0, 0, 0);
       camera.updateProjectionMatrix();
     };
 
@@ -103,8 +107,8 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
     // Texture Loader
     const textureLoader = new THREE.TextureLoader();
     const logoAspect = 488 / 743;
-    const modelHeight = 3.9;
-    const modelWidth = modelHeight * logoAspect; // ~2.56
+    const modelHeight = 2.85;
+    const modelWidth = modelHeight * logoAspect; // ~1.87
     const planeGeo = new THREE.PlaneGeometry(modelWidth, modelHeight, 1, 1);
 
     // Textures
@@ -125,15 +129,15 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
     const shadowTexture = textureLoader.load("/logo-shadow.png");
 
     // Contact Shadow Plane (Suspended dynamic shadow)
-    const shadowGeo = new THREE.PlaneGeometry(modelWidth * 1.6, modelHeight * 1.4);
+    const shadowGeo = new THREE.PlaneGeometry(modelWidth * 1.5, modelHeight * 1.3);
     const shadowMat = new THREE.MeshBasicMaterial({
       map: shadowTexture,
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.45,
       depthWrite: false,
     });
     const shadowMesh = new THREE.Mesh(shadowGeo, shadowMat);
-    shadowMesh.position.set(0, -0.2, -0.45);
+    shadowMesh.position.set(0, -0.15, -0.4);
     rootGroup.add(shadowMesh);
 
     // Front Face Material (Monolithic dark slate / anodized architectural finish)
@@ -377,7 +381,7 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
               alt="ARQ Nth DESIGNS"
               width={488}
               height={743}
-              className="h-64 sm:h-80 md:h-[28rem] lg:h-[32rem] w-auto max-h-[75vh] object-contain"
+              className="h-44 sm:h-56 md:h-72 w-auto object-contain"
               priority
             />
           </div>
@@ -396,11 +400,11 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
 
       {/* Interactive Guidance Micro-badge */}
       <div
-        className={`absolute -bottom-10 md:-bottom-12 left-1/2 -translate-x-1/2 pointer-events-none transition-all duration-500 whitespace-nowrap text-center ${
+        className={`absolute bottom-8 sm:bottom-12 left-1/2 -translate-x-1/2 pointer-events-none transition-all duration-500 whitespace-nowrap text-center z-30 ${
           isLoaded ? "opacity-85 translate-y-0" : "opacity-0 translate-y-2"
         }`}
       >
-        <div className="inline-flex items-center gap-2 font-mono text-[9px] md:text-[11px] uppercase tracking-[0.24em] text-white/90 bg-black/50 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/15 shadow-xl">
+        <div className="inline-flex items-center gap-2 font-mono text-[9px] md:text-[11px] uppercase tracking-[0.24em] text-white/90 bg-black/60 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/15 shadow-xl">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
           <span>Click to enter</span>
         </div>

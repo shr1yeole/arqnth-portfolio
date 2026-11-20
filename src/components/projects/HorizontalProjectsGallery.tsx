@@ -225,42 +225,42 @@ export default function HorizontalProjectsGallery() {
       },
     });
 
-    // 1. Left card slides to the left, slightly scales, and fades out cleanly (GPU accelerated)
+    // 1. Left card slides swiftly to the left, slightly scales, and fades out cleanly (GPU accelerated)
     tl.to(
       card0,
       {
         x: -160,
-        scale: 1.05,
+        scale: 1.04,
         opacity: 0,
-        duration: 0.65,
+        duration: 0.44,
         ease: "power2.out",
       },
       0
     );
 
-    // 2. All remaining cards slide smoothly to the left
+    // 2. All remaining cards slide smoothly and responsively to the left
     tl.to(
       otherCards,
       {
         x: shiftDistance,
-        duration: 0.65,
+        duration: 0.44,
         ease: "power2.out",
       },
       0
     );
 
-    // 3. Incoming background layer smoothly takes over the screen (pure opacity + scale, ZERO expensive GPU blur recalculations)
+    // 3. Incoming background layer smoothly takes over the screen
     if (incomingBg) {
       tl.fromTo(
         incomingBg,
         {
           opacity: 0,
-          scale: 1.05,
+          scale: 1.04,
         },
         {
           opacity: 1,
           scale: 1.02,
-          duration: 0.7,
+          duration: 0.46,
           ease: "power2.out",
         },
         0
@@ -274,22 +274,22 @@ export default function HorizontalProjectsGallery() {
         {
           opacity: 0,
           scale: 1.0,
-          duration: 0.6,
+          duration: 0.42,
           ease: "power2.inOut",
         },
-        0.08
+        0.04
       );
     }
 
-    // 4. Text content transition
+    // 4. Text content transition (instant reflex with zero delayed blank gap)
     if (textContentRef.current) {
       tl.to(
         textContentRef.current.children,
         {
-          y: -25,
+          y: -18,
           opacity: 0,
-          duration: 0.28,
-          stagger: 0.03,
+          duration: 0.16,
+          stagger: 0.02,
           ease: "power2.in",
         },
         0
@@ -301,26 +301,26 @@ export default function HorizontalProjectsGallery() {
       if (textContentRef.current) {
         gsap.fromTo(
           textContentRef.current.children,
-          { y: 35, opacity: 0 },
+          { y: 22, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.55,
-            stagger: 0.06,
+            duration: 0.38,
+            stagger: 0.03,
             ease: "power3.out",
           }
         );
       }
-    }, 0.32);
+    }, 0.16);
 
     // 5. Slide counter number updates
     if (numberRef.current) {
       tl.to(
         numberRef.current,
         {
-          y: -20,
+          y: -14,
           opacity: 0,
-          duration: 0.22,
+          duration: 0.14,
           ease: "power2.in",
         },
         0
@@ -332,16 +332,16 @@ export default function HorizontalProjectsGallery() {
       if (numberRef.current) {
         gsap.fromTo(
           numberRef.current,
-          { y: 20, opacity: 0 },
+          { y: 14, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.45,
+            duration: 0.32,
             ease: "power3.out",
           }
         );
       }
-    }, 0.28);
+    }, 0.14);
   }, [activeIndex, isAnimating, modalOpen]);
 
   // Click handler for cards
@@ -354,22 +354,42 @@ export default function HorizontalProjectsGallery() {
     }
   };
 
-  // Wheel listener: triggers the left-slide and background takeover
+  // Wheel listener: triggers swift, effortless scroll reflex with zero perceived delay
   useEffect(() => {
     let lastWheelTime = 0;
+    let accumulatedDelta = 0;
+    let resetTimer: ReturnType<typeof setTimeout> | null = null;
+
     const handleWheel = (e: WheelEvent) => {
+      if (modalOpen) return;
+      e.preventDefault();
+
       const now = Date.now();
-      if (now - lastWheelTime < 700 || isAnimatingRef.current || modalOpen) return;
+      if (isAnimatingRef.current || now - lastWheelTime < 420) return;
 
       const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      if (Math.abs(delta) > 20) {
+      if (Math.abs(delta) < 2) return;
+
+      accumulatedDelta += delta;
+
+      // Quick reflex: low threshold so gentle natural scrolls immediately trigger
+      if (Math.abs(accumulatedDelta) >= 10) {
         lastWheelTime = now;
+        accumulatedDelta = 0;
         advanceToNext();
       }
+
+      if (resetTimer) clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        accumulatedDelta = 0;
+      }, 140);
     };
 
     window.addEventListener("wheel", handleWheel, { passive: false });
-    return () => window.removeEventListener("wheel", handleWheel);
+    return () => {
+      window.removeEventListener("wheel", handleWheel);
+      if (resetTimer) clearTimeout(resetTimer);
+    };
   }, [advanceToNext, modalOpen]);
 
   // Keyboard navigation

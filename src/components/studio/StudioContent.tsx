@@ -318,7 +318,7 @@ export default function StudioContent() {
       accumulatedDelta += e.deltaY;
 
       // Filter micro jitter
-      if (Math.abs(accumulatedDelta) < 35) return;
+      if (Math.abs(accumulatedDelta) < 18) return;
 
       if (isLockedRef.current) return;
 
@@ -330,7 +330,7 @@ export default function StudioContent() {
           setTimeout(() => {
             isLockedRef.current = false;
             accumulatedDelta = 0;
-          }, 650);
+          }, 420);
         }
       } else {
         // Scroll UP -> Rewind
@@ -340,7 +340,7 @@ export default function StudioContent() {
           setTimeout(() => {
             isLockedRef.current = false;
             accumulatedDelta = 0;
-          }, 650);
+          }, 420);
         }
       }
       accumulatedDelta = 0;

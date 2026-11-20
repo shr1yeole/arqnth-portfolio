@@ -129,7 +129,9 @@ export const PROJECTS_DATA: ProjectItem[] = [
 
 export default function HorizontalProjectsGallery() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [prevBgImage, setPrevBgImage] = useState(PROJECTS_DATA[0].image);
+  const [displayedProject, setDisplayedProject] = useState(PROJECTS_DATA[0]);
+  const [displayedNumber, setDisplayedNumber] = useState(PROJECTS_DATA[0].indexStr);
+  const [incomingImage, setIncomingImage] = useState<string | null>(null);
   const [isAnimating, setIsAnimating] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
 
@@ -137,187 +139,331 @@ export default function HorizontalProjectsGallery() {
   const textContentRef = useRef<HTMLDivElement>(null);
   const cardsTrackRef = useRef<HTMLDivElement>(null);
   const numberRef = useRef<HTMLDivElement>(null);
-  const currentHeroRef = useRef<HTMLDivElement>(null);
-  const expandingCloneRef = useRef<HTMLDivElement>(null);
+  const baseBgRef = useRef<HTMLDivElement>(null);
+  const incomingBgRef = useRef<HTMLDivElement>(null);
 
-  const activeProject = PROJECTS_DATA[activeIndex];
-
-  // Transition to another project with expanding card animation
-  const transitionToProject = useCallback(
-    (targetIndex: number, cardElement?: HTMLElement | null) => {
-      if (isAnimating || targetIndex === activeIndex) return;
-      if (targetIndex < 0 || targetIndex >= PROJECTS_DATA.length) return;
-
-      setIsAnimating(true);
-      const targetProject = PROJECTS_DATA[targetIndex];
-
-      // Keep current active project as previous background until transition completes
-      setPrevBgImage(PROJECTS_DATA[activeIndex].image);
-
-      if (cardElement && containerRef.current && expandingCloneRef.current) {
-        const cardRect = cardElement.getBoundingClientRect();
-        const containerRect = containerRef.current.getBoundingClientRect();
-
-        const clone = expandingCloneRef.current;
-        clone.style.backgroundImage = `url(${targetProject.image})`;
-        clone.style.display = "block";
-        clone.style.top = `${cardRect.top - containerRect.top}px`;
-        clone.style.left = `${cardRect.left - containerRect.left}px`;
-        clone.style.width = `${cardRect.width}px`;
-        clone.style.height = `${cardRect.height}px`;
-        clone.style.borderRadius = "24px";
-        clone.style.opacity = "1";
-        clone.style.zIndex = "15"; // Sits behind the cards track (z-20) and in front of old background (z-0)
-
-        // Animate text on left out
-        if (textContentRef.current) {
-          gsap.to(textContentRef.current.children, {
-            y: -25,
-            opacity: 0,
-            duration: 0.35,
-            stagger: 0.04,
-            ease: "power2.in",
-          });
-        }
-
-        // Animate counter out
-        if (numberRef.current) {
-          gsap.to(numberRef.current, {
-            y: -25,
-            opacity: 0,
-            duration: 0.3,
-            ease: "power2.in",
-          });
-        }
-
-        // Expand clone to full screen viewport
-        gsap.to(clone, {
-          top: 0,
-          left: 0,
-          width: "100%",
-          height: "100%",
-          borderRadius: "0px",
-          duration: 0.9,
-          ease: "power3.inOut",
-          onComplete: () => {
-            setActiveIndex(targetIndex);
-
-            // Fade clone out once base background matches
-            gsap.to(clone, {
-              opacity: 0,
-              duration: 0.25,
-              onComplete: () => {
-                clone.style.display = "none";
-                setIsAnimating(false);
-              },
-            });
-
-            // Animate new text into view
-            if (textContentRef.current) {
-              gsap.fromTo(
-                textContentRef.current.children,
-                { y: 40, opacity: 0 },
-                {
-                  y: 0,
-                  opacity: 1,
-                  duration: 0.65,
-                  stagger: 0.08,
-                  ease: "power3.out",
-                }
-              );
-            }
-
-            // Animate new counter into view
-            if (numberRef.current) {
-              gsap.fromTo(
-                numberRef.current,
-                { y: 25, opacity: 0 },
-                {
-                  y: 0,
-                  opacity: 1,
-                  duration: 0.55,
-                  ease: "power3.out",
-                }
-              );
-            }
-          },
-        });
-      } else {
-        // Fallback smooth transition (when triggered by arrow or scroll without direct card click)
-        if (textContentRef.current) {
-          gsap.to(textContentRef.current.children, {
-            y: -25,
-            opacity: 0,
-            duration: 0.3,
-            stagger: 0.04,
-            ease: "power2.in",
-          });
-        }
-
-        if (numberRef.current) {
-          gsap.to(numberRef.current, {
-            y: -20,
-            opacity: 0,
-            duration: 0.25,
-            ease: "power2.in",
-          });
-        }
-
-        setTimeout(() => {
-          setActiveIndex(targetIndex);
-
-          if (textContentRef.current) {
-            gsap.fromTo(
-              textContentRef.current.children,
-              { y: 35, opacity: 0 },
-              {
-                y: 0,
-                opacity: 1,
-                duration: 0.6,
-                stagger: 0.07,
-                ease: "power3.out",
-                onComplete: () => setIsAnimating(false),
-              }
-            );
-          }
-
-          if (numberRef.current) {
-            gsap.fromTo(
-              numberRef.current,
-              { y: 20, opacity: 0 },
-              {
-                y: 0,
-                opacity: 1,
-                duration: 0.5,
-                ease: "power3.out",
-              }
-            );
-          }
-        }, 320);
-      }
-    },
-    [activeIndex, isAnimating]
-  );
-
-  const handleNext = useCallback(() => {
-    if (isAnimating) return;
+  // Advance smoothly to next project (User scroll choreography)
+  const advanceToNext = useCallback(() => {
+    if (isAnimating || modalOpen) return;
     const nextIdx = (activeIndex + 1) % PROJECTS_DATA.length;
-    const nextCard = cardsTrackRef.current?.querySelector<HTMLElement>(
-      `[data-project-index="${nextIdx}"]`
-    );
-    transitionToProject(nextIdx, nextCard);
-  }, [activeIndex, isAnimating, transitionToProject]);
+    const incomingProject = PROJECTS_DATA[nextIdx];
 
-  const handlePrev = useCallback(() => {
-    if (isAnimating) return;
+    setIsAnimating(true);
+    setIncomingImage(incomingProject.image);
+
+    const track = cardsTrackRef.current;
+    if (!track || track.children.length === 0) {
+      setActiveIndex(nextIdx);
+      setDisplayedProject(incomingProject);
+      setDisplayedNumber(incomingProject.indexStr);
+      setIsAnimating(false);
+      return;
+    }
+
+    const card0 = track.children[0] as HTMLElement;
+    const otherCards = Array.from(track.children).slice(1) as HTMLElement[];
+    const cardWidth = card0.offsetWidth || 260;
+    const gap = 24;
+    const shiftDistance = -(cardWidth + gap);
+
+    const tl = gsap.timeline({
+      onComplete: () => {
+        // Update active index and displayed data
+        setActiveIndex(nextIdx);
+        setDisplayedProject(incomingProject);
+        setDisplayedNumber(incomingProject.indexStr);
+
+        // Reset incomingBg and card transforms instantly for the next cycle
+        if (incomingBgRef.current) {
+          gsap.set(incomingBgRef.current, { opacity: 0 });
+        }
+        setIncomingImage(null);
+        gsap.set(card0, { x: 0, scale: 1, opacity: 1, filter: "blur(0px)" });
+        gsap.set(otherCards, { x: 0 });
+
+        setIsAnimating(false);
+      },
+    });
+
+    // 1. Left card slides to the left, slightly scales, and blurs/fades out
+    tl.to(
+      card0,
+      {
+        x: -180,
+        scale: 1.12,
+        opacity: 0,
+        filter: "blur(22px)",
+        duration: 0.85,
+        ease: "power3.out",
+      },
+      0
+    );
+
+    // 2. All remaining cards slide smoothly to the left in the line
+    tl.to(
+      otherCards,
+      {
+        x: shiftDistance,
+        duration: 0.85,
+        ease: "power3.out",
+      },
+      0
+    );
+
+    // 3. Incoming background image smoothly takes over the background
+    if (incomingBgRef.current) {
+      tl.fromTo(
+        incomingBgRef.current,
+        {
+          opacity: 0,
+          scale: 1.08,
+          filter: "blur(16px) brightness(0.85)",
+        },
+        {
+          opacity: 1,
+          scale: 1.0,
+          filter: "blur(0px) brightness(0.85)",
+          duration: 0.9,
+          ease: "power2.out",
+        },
+        0
+      );
+    }
+
+    // 4. Current text smoothly slides up and fades out
+    if (textContentRef.current) {
+      tl.to(
+        textContentRef.current.children,
+        {
+          y: -25,
+          opacity: 0,
+          duration: 0.3,
+          stagger: 0.04,
+          ease: "power2.in",
+        },
+        0
+      );
+    }
+
+    // Swap text content and slide new text into view from below
+    tl.add(() => {
+      setDisplayedProject(incomingProject);
+      if (textContentRef.current) {
+        gsap.fromTo(
+          textContentRef.current.children,
+          { y: 35, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.55,
+            stagger: 0.06,
+            ease: "power3.out",
+          }
+        );
+      }
+    }, 0.35);
+
+    // 5. Slide counter number updates
+    if (numberRef.current) {
+      tl.to(
+        numberRef.current,
+        {
+          y: -20,
+          opacity: 0,
+          duration: 0.25,
+          ease: "power2.in",
+        },
+        0
+      );
+    }
+
+    tl.add(() => {
+      setDisplayedNumber(incomingProject.indexStr);
+      if (numberRef.current) {
+        gsap.fromTo(
+          numberRef.current,
+          { y: 20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.45,
+            ease: "power3.out",
+          }
+        );
+      }
+    }, 0.3);
+  }, [activeIndex, isAnimating, modalOpen]);
+
+  // Retreat to previous project (on scroll up)
+  const retreatToPrev = useCallback(() => {
+    if (isAnimating || modalOpen) return;
     const prevIdx = (activeIndex - 1 + PROJECTS_DATA.length) % PROJECTS_DATA.length;
-    const prevCard = cardsTrackRef.current?.querySelector<HTMLElement>(
-      `[data-project-index="${prevIdx}"]`
-    );
-    transitionToProject(prevIdx, prevCard);
-  }, [activeIndex, isAnimating, transitionToProject]);
+    const prevProject = PROJECTS_DATA[prevIdx];
 
-  // Wheel listener for horizontal step progression
+    setIsAnimating(true);
+    setIncomingImage(prevProject.image);
+
+    const tl = gsap.timeline({
+      onComplete: () => {
+        setActiveIndex(prevIdx);
+        setDisplayedProject(prevProject);
+        setDisplayedNumber(prevProject.indexStr);
+        if (incomingBgRef.current) {
+          gsap.set(incomingBgRef.current, { opacity: 0 });
+        }
+        setIncomingImage(null);
+        setIsAnimating(false);
+      },
+    });
+
+    if (incomingBgRef.current) {
+      tl.fromTo(
+        incomingBgRef.current,
+        {
+          opacity: 0,
+          scale: 0.96,
+          filter: "blur(14px) brightness(0.85)",
+        },
+        {
+          opacity: 1,
+          scale: 1.0,
+          filter: "blur(0px) brightness(0.85)",
+          duration: 0.85,
+          ease: "power2.out",
+        },
+        0
+      );
+    }
+
+    if (textContentRef.current) {
+      tl.to(
+        textContentRef.current.children,
+        {
+          y: 25,
+          opacity: 0,
+          duration: 0.3,
+          stagger: 0.04,
+          ease: "power2.in",
+        },
+        0
+      );
+    }
+
+    tl.add(() => {
+      setDisplayedProject(prevProject);
+      if (textContentRef.current) {
+        gsap.fromTo(
+          textContentRef.current.children,
+          { y: -30, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.55,
+            stagger: 0.06,
+            ease: "power3.out",
+          }
+        );
+      }
+    }, 0.35);
+
+    if (numberRef.current) {
+      tl.to(
+        numberRef.current,
+        {
+          y: 20,
+          opacity: 0,
+          duration: 0.25,
+          ease: "power2.in",
+        },
+        0
+      );
+    }
+
+    tl.add(() => {
+      setDisplayedNumber(prevProject.indexStr);
+      if (numberRef.current) {
+        gsap.fromTo(
+          numberRef.current,
+          { y: -20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.45,
+            ease: "power3.out",
+          }
+        );
+      }
+    }, 0.3);
+  }, [activeIndex, isAnimating, modalOpen]);
+
+  // Click handler for any card in the line
+  const handleCardClick = (cardQueueIndex: number) => {
+    if (isAnimating) return;
+    if (cardQueueIndex === 0) {
+      // First card clicked: execute the left-slide takeover
+      advanceToNext();
+    } else {
+      // Any other card clicked: advance directly to that project
+      const targetIdx = (activeIndex + cardQueueIndex + 1) % PROJECTS_DATA.length;
+      const targetProject = PROJECTS_DATA[targetIdx];
+      setIsAnimating(true);
+      setIncomingImage(targetProject.image);
+
+      const tl = gsap.timeline({
+        onComplete: () => {
+          setActiveIndex(targetIdx);
+          setDisplayedProject(targetProject);
+          setDisplayedNumber(targetProject.indexStr);
+          if (incomingBgRef.current) {
+            gsap.set(incomingBgRef.current, { opacity: 0 });
+          }
+          setIncomingImage(null);
+          setIsAnimating(false);
+        },
+      });
+
+      if (incomingBgRef.current) {
+        tl.fromTo(
+          incomingBgRef.current,
+          { opacity: 0, scale: 1.06, filter: "blur(14px)" },
+          { opacity: 1, scale: 1.0, filter: "blur(0px)", duration: 0.8, ease: "power2.out" },
+          0
+        );
+      }
+
+      if (textContentRef.current) {
+        tl.to(
+          textContentRef.current.children,
+          { y: -25, opacity: 0, duration: 0.3, stagger: 0.03 },
+          0
+        );
+      }
+
+      tl.add(() => {
+        setDisplayedProject(targetProject);
+        if (textContentRef.current) {
+          gsap.fromTo(
+            textContentRef.current.children,
+            { y: 35, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.55, stagger: 0.06, ease: "power3.out" }
+          );
+        }
+      }, 0.3);
+
+      if (numberRef.current) {
+        tl.to(numberRef.current, { y: -20, opacity: 0, duration: 0.25 }, 0);
+      }
+
+      tl.add(() => {
+        setDisplayedNumber(targetProject.indexStr);
+        if (numberRef.current) {
+          gsap.fromTo(numberRef.current, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45 });
+        }
+      }, 0.3);
+    }
+  };
+
+  // Wheel listener: triggers the left-slide and background takeover
   useEffect(() => {
     let lastWheelTime = 0;
     const handleWheel = (e: WheelEvent) => {
@@ -325,19 +471,19 @@ export default function HorizontalProjectsGallery() {
       if (now - lastWheelTime < 650 || isAnimating || modalOpen) return;
 
       const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      if (Math.abs(delta) > 30) {
+      if (Math.abs(delta) > 25) {
         lastWheelTime = now;
         if (delta > 0) {
-          handleNext();
+          advanceToNext();
         } else {
-          handlePrev();
+          retreatToPrev();
         }
       }
     };
 
     window.addEventListener("wheel", handleWheel, { passive: true });
     return () => window.removeEventListener("wheel", handleWheel);
-  }, [handleNext, handlePrev, isAnimating, modalOpen]);
+  }, [advanceToNext, retreatToPrev, isAnimating, modalOpen]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -346,21 +492,27 @@ export default function HorizontalProjectsGallery() {
         if (e.key === "Escape") setModalOpen(false);
         return;
       }
-      if (e.key === "ArrowRight") handleNext();
-      if (e.key === "ArrowLeft") handlePrev();
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") advanceToNext();
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") retreatToPrev();
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [handleNext, handlePrev, modalOpen]);
+  }, [advanceToNext, retreatToPrev, modalOpen]);
 
-  // Queue of remaining cards
-  const remainingCards: { item: ProjectItem; index: number }[] = [];
-  for (let i = 1; i < PROJECTS_DATA.length; i++) {
+  // Infinite circular queue of cards: Buffer of 8 cards ensuring endless sliding & seamless wrap-around
+  const BUFFER_SIZE = 8;
+  const remainingCards: { item: ProjectItem; index: number; queuePos: number; key: string }[] = [];
+  for (let i = 1; i <= BUFFER_SIZE; i++) {
     const idx = (activeIndex + i) % PROJECTS_DATA.length;
-    remainingCards.push({ item: PROJECTS_DATA[idx], index: idx });
+    remainingCards.push({
+      item: PROJECTS_DATA[idx],
+      index: idx,
+      queuePos: i - 1,
+      key: `card-${activeIndex}-${i}-${PROJECTS_DATA[idx].id}`,
+    });
   }
 
-  // Progress percentage
+  // Active progress percentage
   const progressPercent = ((activeIndex + 1) / PROJECTS_DATA.length) * 100;
 
   return (
@@ -368,37 +520,28 @@ export default function HorizontalProjectsGallery() {
       ref={containerRef}
       className="relative w-full h-screen overflow-hidden bg-black select-none text-white font-sans"
     >
-      {/* 1. Underlying Base Background Hero */}
+      {/* 1. Underlying Base Background Hero (Current Active Image) */}
       <div
-        className="absolute inset-0 w-full h-full bg-cover bg-center z-0 scale-[1.01]"
+        ref={baseBgRef}
+        className="absolute inset-0 w-full h-full bg-cover bg-center z-0 scale-[1.02]"
         style={{
-          backgroundImage: `url(${prevBgImage})`,
+          backgroundImage: `url(${PROJECTS_DATA[activeIndex].image})`,
           filter: "brightness(0.85) contrast(1.05)",
         }}
       />
 
-      {/* Current Active Background Hero */}
+      {/* 2. Incoming Background Takeover Layer */}
       <div
-        ref={currentHeroRef}
-        className="absolute inset-0 w-full h-full bg-cover bg-center transition-opacity duration-700 ease-out z-0 scale-[1.02]"
+        ref={incomingBgRef}
+        className="absolute inset-0 w-full h-full bg-cover bg-center z-[5] opacity-0 pointer-events-none"
         style={{
-          backgroundImage: `url(${activeProject.image})`,
-          filter: "brightness(0.85) contrast(1.05)",
+          backgroundImage: incomingImage ? `url(${incomingImage})` : "none",
         }}
       />
 
-      {/* 2. Cinematic Scrim / Dark Vignette */}
+      {/* 3. Cinematic Scrim / Dark Vignette */}
       <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/40 to-black/20 z-10 pointer-events-none" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/30 z-10 pointer-events-none" />
-
-      {/* 3. Expanding Clone Layer for Hero Transition */}
-      <div
-        ref={expandingCloneRef}
-        className="absolute hidden bg-cover bg-center pointer-events-none shadow-2xl"
-        style={{
-          boxShadow: "0 25px 60px -15px rgba(0, 0, 0, 0.8)",
-        }}
-      />
 
       {/* 4. Left Hero Architectural Content */}
       <div className="absolute left-6 md:left-16 lg:left-24 bottom-28 md:bottom-32 lg:bottom-36 z-20 max-w-xl md:max-w-2xl pr-4">
@@ -407,18 +550,18 @@ export default function HorizontalProjectsGallery() {
           <div className="flex items-center gap-3 mb-2">
             <span className="w-6 h-[2px] bg-white/70" />
             <span className="text-xs md:text-sm uppercase tracking-[0.22em] text-white/90 font-mono font-medium">
-              {activeProject.location} — {activeProject.typology}
+              {displayedProject.location} — {displayedProject.typology}
             </span>
           </div>
 
           {/* Imposing Bold Uppercase Title */}
           <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight text-white leading-[0.92] drop-shadow-xl my-2 font-display">
-            {activeProject.title}
+            {displayedProject.title}
           </h1>
 
           {/* Architectural Description */}
           <p className="text-sm md:text-base text-neutral-300 font-body leading-relaxed max-w-lg mt-3 mb-6 line-clamp-3 drop-shadow">
-            {activeProject.description}
+            {displayedProject.description}
           </p>
 
           {/* Action CTAs */}
@@ -436,19 +579,17 @@ export default function HorizontalProjectsGallery() {
         </div>
       </div>
 
-      {/* 5. Horizontal Scrolling Cards Track (Right side) */}
-      <div className="absolute right-0 top-1/2 -translate-y-1/2 z-20 pl-4 pr-6 md:pr-16 w-full md:w-[60%] lg:w-[52%] overflow-visible pointer-events-auto">
+      {/* 5. Infinite Horizontal Scrolling Cards Track (Right side) */}
+      <div className="absolute right-0 top-1/2 -translate-y-1/2 z-20 pl-4 pr-6 md:pr-16 w-full md:w-[62%] lg:w-[55%] overflow-visible pointer-events-auto">
         <div
           ref={cardsTrackRef}
-          className="flex items-center gap-5 md:gap-7 overflow-x-auto no-scrollbar py-6 pl-2"
-          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+          className="flex items-center gap-5 md:gap-7 overflow-x-visible py-6 pl-2"
         >
-          {remainingCards.map(({ item, index }) => (
+          {remainingCards.map(({ item, queuePos, key }) => (
             <div
-              key={item.id}
-              data-project-index={index}
-              onClick={(e) => transitionToProject(index, e.currentTarget)}
-              className="group relative flex-shrink-0 w-52 sm:w-60 md:w-64 lg:w-72 h-80 sm:h-96 md:h-[400px] rounded-3xl overflow-hidden cursor-pointer shadow-2xl transition-all duration-500 ease-out hover:scale-[1.04] hover:-translate-y-2 border border-white/15 hover:border-white/40"
+              key={key}
+              onClick={() => handleCardClick(queuePos)}
+              className="group relative flex-shrink-0 w-52 sm:w-60 md:w-64 lg:w-72 h-80 sm:h-96 md:h-[400px] rounded-3xl overflow-hidden cursor-pointer shadow-2xl transition-transform duration-300 ease-out hover:scale-[1.04] hover:-translate-y-2 border border-white/15 hover:border-white/40"
               style={{
                 boxShadow: "0 20px 40px rgba(0,0,0,0.6)",
               }}
@@ -487,9 +628,9 @@ export default function HorizontalProjectsGallery() {
         </div>
       </div>
 
-      {/* 6. Bottom Controls Bar (Prev/Next, Progress Bar, Large Slide Number) */}
+      {/* 6. Bottom Controls Bar (Scroll prompt, Progress Bar, Large Slide Number) */}
       <div className="absolute bottom-8 md:bottom-12 left-6 md:left-16 right-6 md:right-16 z-30 flex items-center justify-between pointer-events-auto">
-        {/* Left: Scroll to explore projects prompt (replaces arrow buttons) */}
+        {/* Left: Scroll to explore projects prompt */}
         <div className="flex items-center gap-3 py-1">
           <span className="w-6 h-[1.5px] bg-white/60" />
           <span className="text-xs md:text-sm uppercase tracking-[0.22em] text-white/90 font-mono font-medium">
@@ -513,7 +654,7 @@ export default function HorizontalProjectsGallery() {
             ref={numberRef}
             className="text-4xl md:text-5xl font-black tracking-tight text-white leading-none inline-block min-w-[2ch] text-right"
           >
-            {activeProject.indexStr}
+            {displayedNumber}
           </span>
         </div>
       </div>
@@ -535,7 +676,7 @@ export default function HorizontalProjectsGallery() {
                 <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-neutral-400">
                   <span>ArqNTH Project Register</span>
                   <span>•</span>
-                  <span>{activeProject.indexStr}</span>
+                  <span>{displayedProject.indexStr}</span>
                 </div>
                 <button
                   onClick={() => setModalOpen(false)}
@@ -548,8 +689,8 @@ export default function HorizontalProjectsGallery() {
               {/* Modal Project Image */}
               <div className="relative w-full h-72 md:h-80 rounded-2xl overflow-hidden my-8 border border-white/10">
                 <Image
-                  src={activeProject.image}
-                  alt={activeProject.title}
+                  src={displayedProject.image}
+                  alt={displayedProject.title}
                   fill
                   className="object-cover"
                 />
@@ -557,15 +698,15 @@ export default function HorizontalProjectsGallery() {
 
               {/* Title & Location */}
               <p className="text-xs font-mono uppercase tracking-[0.2em] text-neutral-400 mb-2">
-                {activeProject.location} — {activeProject.year}
+                {displayedProject.location} — {displayedProject.year}
               </p>
               <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight text-white mb-6 font-display">
-                {activeProject.title}
+                {displayedProject.title}
               </h2>
 
               {/* Narrative */}
               <p className="text-neutral-300 font-body leading-relaxed text-sm md:text-base mb-8">
-                {activeProject.description}
+                {displayedProject.description}
               </p>
 
               {/* Architectural Technical Specifications */}
@@ -575,7 +716,7 @@ export default function HorizontalProjectsGallery() {
                     Gross Built Area
                   </p>
                   <p className="text-sm font-semibold text-white mt-1">
-                    {activeProject.specs.area}
+                    {displayedProject.specs.area}
                   </p>
                 </div>
                 <div>
@@ -583,7 +724,7 @@ export default function HorizontalProjectsGallery() {
                     Project Typology
                   </p>
                   <p className="text-sm font-semibold text-white mt-1">
-                    {activeProject.specs.typology}
+                    {displayedProject.specs.typology}
                   </p>
                 </div>
                 <div>
@@ -591,7 +732,7 @@ export default function HorizontalProjectsGallery() {
                     Execution Status
                   </p>
                   <p className="text-sm font-semibold text-white mt-1">
-                    {activeProject.specs.status}
+                    {displayedProject.specs.status}
                   </p>
                 </div>
                 <div>
@@ -599,7 +740,7 @@ export default function HorizontalProjectsGallery() {
                     Key Materials
                   </p>
                   <p className="text-sm font-semibold text-white mt-1">
-                    {activeProject.specs.materials}
+                    {displayedProject.specs.materials}
                   </p>
                 </div>
               </div>

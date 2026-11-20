@@ -199,9 +199,9 @@ export default function HorizontalNewsReel() {
                 alt={item.title}
                 fill
                 sizes="(max-width: 640px) 80vw, (max-width: 1024px) 35vw, 20vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700 ease-out group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent opacity-75" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent opacity-75 group-hover:opacity-40 transition-opacity duration-700" />
 
               {/* Top Floating Badge: Publication Source */}
               <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-black/10 flex items-center gap-1.5 shadow-sm">

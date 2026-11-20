@@ -228,15 +228,15 @@ export default function HorizontalNewsReel() {
 
         // 3D Bending towards the screen:
         // Left cards tilt inward right, right cards tilt inward left
-        const rotateY = -normDist * 16;
-        const translateZ = -Math.pow(Math.abs(normDist), 1.6) * 90;
-        const scale = Math.max(0.85, 1.02 - Math.abs(normDist) * 0.12);
+        const rotateY = -normDist * 14;
+        const translateZ = -Math.pow(Math.abs(normDist), 1.6) * 80;
+        const scale = Math.max(0.88, 1.02 - Math.abs(normDist) * 0.1);
 
-        // Smooth Appearance & Disappearance (Cubic ease opacity falloff at the edges)
+        // Fully visible across the screen; disappears smoothly ONLY when reaching the end of the screen
         const absDist = Math.abs(normDist);
         let opacity = 1;
-        if (absDist > 0.72) {
-          const fade = Math.min(1, Math.max(0, (absDist - 0.72) / 0.52));
+        if (absDist > 1.0) {
+          const fade = Math.min(1, Math.max(0, (absDist - 1.0) / 0.35));
           // Smooth cubic ease: 1 - (3*fade^2 - 2*fade^3)
           opacity = Math.max(0, 1 - (fade * fade * (3 - 2 * fade)));
         }

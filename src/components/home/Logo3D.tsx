@@ -88,7 +88,7 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
     const planeGeo = new THREE.PlaneGeometry(modelWidth, modelHeight, 1, 1);
 
     // Textures
-    const logoTexture = textureLoader.load("/logo-white.png", (tex) => {
+    const logoTexture = textureLoader.load("/logo-dark.png", (tex) => {
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
       tex.generateMipmaps = true;
@@ -116,16 +116,16 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
     shadowMesh.position.set(0, -0.2, -0.45);
     rootGroup.add(shadowMesh);
 
-    // Front Face Material (Monolithic brushed titanium / fine limestone)
+    // Front Face Material (Monolithic dark graphite / obsidian architectural finish)
     const frontMat = new THREE.MeshPhysicalMaterial({
       map: logoTexture,
       normalMap: normalTexture,
       normalScale: new THREE.Vector2(1.8, 1.8),
-      roughness: 0.3,
-      metalness: 0.22,
-      clearcoat: 0.5,
-      clearcoatRoughness: 0.18,
-      reflectivity: 0.85,
+      roughness: 0.28,
+      metalness: 0.35,
+      clearcoat: 0.65,
+      clearcoatRoughness: 0.15,
+      reflectivity: 0.9,
       transparent: true,
       alphaTest: 0.08,
       side: THREE.FrontSide,
@@ -137,10 +137,10 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
       map: logoTexture,
       normalMap: normalTexture,
       normalScale: new THREE.Vector2(-1.8, 1.8),
-      roughness: 0.38,
-      metalness: 0.18,
-      clearcoat: 0.35,
-      clearcoatRoughness: 0.22,
+      roughness: 0.35,
+      metalness: 0.3,
+      clearcoat: 0.45,
+      clearcoatRoughness: 0.2,
       transparent: true,
       alphaTest: 0.08,
       side: THREE.BackSide,
@@ -150,9 +150,8 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
     // Internal Solid Slices (Creates dense, tangible physical thickness)
     const coreMat = new THREE.MeshStandardMaterial({
       map: logoTexture,
-      color: 0xdddddd,
-      roughness: 0.45,
-      metalness: 0.2,
+      roughness: 0.4,
+      metalness: 0.25,
       transparent: true,
       alphaTest: 0.08,
       side: THREE.DoubleSide,
@@ -353,7 +352,7 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
       {!isLoaded && (
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none transition-opacity duration-500">
           <div className="drop-shadow-[0_12px_40px_rgba(0,0,0,0.65)]">
-            <ArqnthLogo className="h-64 sm:h-80 md:h-[28rem] lg:h-[32rem] w-auto max-h-[75vh]" invert={true} />
+            <ArqnthLogo className="h-64 sm:h-80 md:h-[28rem] lg:h-[32rem] w-auto max-h-[75vh]" invert={false} />
           </div>
         </div>
       )}
@@ -365,7 +364,7 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
           isLoaded ? "opacity-100" : "opacity-0"
         }`}
         style={{ touchAction: "none" }}
-        title="Interactive 3D Architectural Monolith — Drag to rotate in 3D, click to enter"
+        title="Interactive 3D Architectural Monolith — Click to enter"
       />
 
       {/* Interactive Guidance Micro-badge */}
@@ -374,9 +373,9 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
           isLoaded ? "opacity-85 translate-y-0" : "opacity-0 translate-y-2"
         }`}
       >
-        <div className="inline-flex items-center gap-2 font-mono text-[9px] md:text-[11px] uppercase tracking-[0.24em] text-white/80 bg-black/50 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/15 shadow-xl">
+        <div className="inline-flex items-center gap-2 font-mono text-[9px] md:text-[11px] uppercase tracking-[0.24em] text-white/90 bg-black/60 backdrop-blur-md px-5 py-2 rounded-full border border-white/20 shadow-xl">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span>{isDragging ? "Rotating 3D Monolith" : "Drag to rotate 3D • Click to enter"}</span>
+          <span>Click to enter</span>
         </div>
       </div>
     </div>

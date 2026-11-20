@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import Image from "next/image";
 import Header from "@/components/layout/Header";
 import { gsap } from "gsap";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 
 export default function StudioContent() {
   const [step, setStep] = useState(0); // 0 = only portrait, 1 = +Top, 2 = +Right, 3 = +Down, 4 = +Left
@@ -537,32 +537,38 @@ export default function StudioContent() {
           </div>
         </div>
 
-        {/* Mobile Chapter Selector Pills (Visible on small screens when stepped) */}
-        {step >= 1 && (
-          <div className="absolute bottom-16 sm:bottom-18 left-1/2 -translate-x-1/2 z-30 flex lg:hidden items-center gap-1.5 animate-in fade-in duration-300">
-            {[1, 2, 3, 4].map((s) => (
-              <button
-                key={s}
-                type="button"
-                onClick={() => goToStep(s)}
-                className={`px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider transition-all cursor-pointer ${
-                  step === s
-                    ? "bg-black text-white font-semibold shadow-xs"
-                    : "bg-neutral-100 text-neutral-600 hover:text-black hover:bg-neutral-200"
-                }`}
-              >
-                0{s}
-              </button>
-            ))}
-          </div>
-        )}
-
-        {/* Sleek Minimalist Scroll Prompt Pinned at Bottom (Reduced Size) */}
+        {/* Unified Bottom Controller: Chapter Pills + Sleek Scroll Prompt */}
         <div
           ref={scrollPromptRef}
-          className="absolute bottom-4 sm:bottom-5 md:bottom-7 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-1 select-none pointer-events-none"
+          className="absolute bottom-4 sm:bottom-6 md:bottom-7 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-2 select-none pointer-events-auto"
         >
-          <div className="flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-neutral-900 text-white shadow-md">
+          {/* Mobile Chapter Selector Pills (Visible on small screens when stepped) */}
+          {step >= 1 && (
+            <div className="flex lg:hidden items-center gap-1.5 animate-in fade-in duration-300">
+              {[1, 2, 3, 4].map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => goToStep(s)}
+                  className={`px-3 py-1 rounded-full font-mono text-[10px] uppercase tracking-wider transition-all cursor-pointer ${
+                    step === s
+                      ? "bg-black text-white font-semibold shadow-xs"
+                      : "bg-neutral-100 text-neutral-600 hover:text-black hover:bg-neutral-200"
+                  }`}
+                  aria-label={`Jump to chapter 0${s}`}
+                >
+                  0{s}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {/* Sleek Minimalist Scroll Prompt Badge */}
+          <button
+            type="button"
+            onClick={() => goToStep(step === 4 ? 0 : step + 1)}
+            className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-900 text-white shadow-md whitespace-nowrap cursor-pointer hover:bg-black transition-colors"
+          >
             <span className="font-mono text-[9px] sm:text-[10px] md:text-[11px] uppercase tracking-[0.2em] font-medium text-white">
               {step === 0
                 ? "Scroll to explore"
@@ -572,15 +578,25 @@ export default function StudioContent() {
                 ? "Scroll to unfold 03"
                 : step === 3
                 ? "Scroll to unfold 04"
-                : "All chapters unfolded • Scroll up to rewind"}
+                : (
+                  <>
+                    <span className="hidden sm:inline">All chapters unfolded &bull; </span>
+                    Scroll up to rewind
+                  </>
+                )}
             </span>
-            {step < 4 && (
+            {step < 4 ? (
               <ChevronDown
                 size={12}
                 className="animate-bounce text-white/90"
               />
+            ) : (
+              <ChevronUp
+                size={12}
+                className="animate-bounce text-white/90"
+              />
             )}
-          </div>
+          </button>
         </div>
       </main>
     </div>

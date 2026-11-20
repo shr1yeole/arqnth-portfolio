@@ -165,14 +165,14 @@ ${careerForm.shortIntro}
   };
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-6 sm:px-10 md:px-16 lg:px-20 pt-28 md:pt-36 pb-24 text-neutral-900 select-text">
+    <div className="w-full px-6 sm:px-10 md:px-16 lg:px-20 pt-28 md:pt-36 pb-24 text-neutral-900 select-text">
       {/* Page Header Dossier */}
       <div 
         className={`transition-all duration-1000 ease-out transform ${
           mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-        } mb-12 md:mb-16 pb-8 border-b border-neutral-200/90`}
+        } mb-12 md:mb-16 pb-8 border-b border-neutral-200/90 w-full`}
       >
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 w-full">
           <div className="space-y-2">
             <div className="flex items-center gap-2.5">
               <span className="w-2 h-2 rounded-full bg-black inline-block" />
@@ -180,7 +180,7 @@ ${careerForm.shortIntro}
                 Atelier Communications &amp; Studio Openings
               </span>
             </div>
-            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight text-black leading-none">
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tight text-black leading-none">
               Contact + Career
             </h1>
           </div>
@@ -193,47 +193,49 @@ ${careerForm.shortIntro}
       </div>
 
       {/* TOP GRID: Section 01 (Contact the Studio) & Section 02 (Principal Contact) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mb-16 md:mb-20">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 mb-14 md:mb-18 w-full">
         
         {/* 01. Contact the Studio */}
         <section 
-          className={`lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 border border-neutral-200/90 shadow-sm transition-all duration-1000 delay-150 ease-out transform ${
+          className={`lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 md:p-12 border border-neutral-200/90 shadow-sm transition-all duration-1000 delay-150 ease-out transform flex flex-col justify-between ${
             mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <div className="flex items-center justify-between mb-4">
-            <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-neutral-400">
-              01 // Contact the Studio
-            </span>
-            <Building2 className="w-4 h-4 text-neutral-400" />
+          <div>
+            <div className="flex items-center justify-between mb-4">
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-neutral-400">
+                01 // Contact the Studio
+              </span>
+              <Building2 className="w-4 h-4 text-neutral-400" />
+            </div>
+
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight text-black mb-3">
+              Let&apos;s Start a Conversation
+            </h2>
+            
+            <p className="font-body text-sm sm:text-base text-neutral-600 leading-relaxed font-light mb-8">
+              Whether you have a project in mind, an idea to explore, or simply want to connect with our practice, we&apos;d be glad to hear from you.
+            </p>
           </div>
 
-          <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-black mb-3">
-            Let&apos;s Start a Conversation
-          </h2>
-          
-          <p className="font-body text-sm sm:text-base text-neutral-600 leading-relaxed font-light mb-8 max-w-xl">
-            Whether you have a project in mind, an idea to explore, or simply want to connect with our practice, we&apos;d be glad to hear from you.
-          </p>
-
           {/* Studio Details Table / Dossier */}
-          <div className="border border-neutral-200/80 rounded-2xl overflow-hidden divide-y divide-neutral-200/80">
+          <div className="border border-neutral-200/80 rounded-2xl overflow-hidden divide-y divide-neutral-200/80 w-full">
             {/* Studio Name */}
             <div className="grid grid-cols-1 sm:grid-cols-12 p-4 sm:p-5 bg-neutral-50/70 items-baseline gap-2">
-              <span className="sm:col-span-4 font-mono text-xs font-semibold uppercase tracking-wider text-neutral-500">
+              <span className="sm:col-span-3 font-mono text-xs font-semibold uppercase tracking-wider text-neutral-500">
                 Studio
               </span>
-              <span className="sm:col-span-8 font-display text-sm sm:text-base font-bold text-black uppercase tracking-tight">
+              <span className="sm:col-span-9 font-display text-sm sm:text-base font-bold text-black uppercase tracking-tight">
                 ArqNTH Designs LLP
               </span>
             </div>
 
             {/* Address */}
             <div className="grid grid-cols-1 sm:grid-cols-12 p-4 sm:p-5 bg-white items-baseline gap-2">
-              <span className="sm:col-span-4 font-mono text-xs font-semibold uppercase tracking-wider text-neutral-500">
+              <span className="sm:col-span-3 font-mono text-xs font-semibold uppercase tracking-wider text-neutral-500">
                 Address
               </span>
-              <div className="sm:col-span-8 space-y-1">
+              <div className="sm:col-span-9 space-y-1">
                 <p className="font-body text-sm text-neutral-800 leading-snug">
                   312A, Solitaire Business Hub, Balewadi High Street, Baner, Pune – 411045
                 </p>
@@ -252,12 +254,12 @@ ${careerForm.shortIntro}
 
             {/* Studio Email */}
             <div className="grid grid-cols-1 sm:grid-cols-12 p-4 sm:p-5 bg-neutral-50/70 items-baseline gap-2">
-              <span className="sm:col-span-4 font-mono text-xs font-semibold uppercase tracking-wider text-neutral-500">
+              <span className="sm:col-span-3 font-mono text-xs font-semibold uppercase tracking-wider text-neutral-500">
                 Studio Email
               </span>
               <a 
                 href="mailto:arqnthdesigns@gmail.com"
-                className="sm:col-span-8 font-mono text-sm font-semibold text-black hover:text-neutral-600 transition-colors inline-flex items-center gap-1.5"
+                className="sm:col-span-9 font-mono text-sm font-semibold text-black hover:text-neutral-600 transition-colors inline-flex items-center gap-1.5"
               >
                 <Mail className="w-3.5 h-3.5 text-neutral-400" />
                 <span>arqnthdesigns@gmail.com</span>
@@ -267,14 +269,14 @@ ${careerForm.shortIntro}
 
             {/* Website */}
             <div className="grid grid-cols-1 sm:grid-cols-12 p-4 sm:p-5 bg-white items-baseline gap-2">
-              <span className="sm:col-span-4 font-mono text-xs font-semibold uppercase tracking-wider text-neutral-500">
+              <span className="sm:col-span-3 font-mono text-xs font-semibold uppercase tracking-wider text-neutral-500">
                 Website
               </span>
               <a 
                 href="https://arqnthdesigns.in" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="sm:col-span-8 font-mono text-sm font-semibold text-black hover:text-neutral-600 transition-colors inline-flex items-center gap-1.5"
+                className="sm:col-span-9 font-mono text-sm font-semibold text-black hover:text-neutral-600 transition-colors inline-flex items-center gap-1.5"
               >
                 <Globe className="w-3.5 h-3.5 text-neutral-400" />
                 <span>arqnthdesigns.in</span>
@@ -286,7 +288,7 @@ ${careerForm.shortIntro}
 
         {/* 02. Principal Contact */}
         <section 
-          className={`lg:col-span-5 bg-white rounded-3xl p-8 sm:p-10 border border-neutral-200/90 shadow-sm flex flex-col justify-between transition-all duration-1000 delay-300 ease-out transform ${
+          className={`lg:col-span-5 bg-white rounded-3xl p-8 sm:p-10 md:p-12 border border-neutral-200/90 shadow-sm flex flex-col justify-between transition-all duration-1000 delay-300 ease-out transform ${
             mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
@@ -298,7 +300,7 @@ ${careerForm.shortIntro}
               <User className="w-4 h-4 text-neutral-400" />
             </div>
 
-            <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-black mb-3">
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight text-black mb-3">
               Connect with the Founder
             </h2>
             
@@ -307,19 +309,19 @@ ${careerForm.shortIntro}
             </p>
 
             {/* Founder Card */}
-            <div className="bg-neutral-50 rounded-2xl p-6 border border-neutral-200/80 space-y-4">
+            <div className="bg-neutral-50 rounded-2xl p-6 sm:p-7 border border-neutral-200/80 space-y-4">
               <div>
                 <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-400 font-semibold block mb-1">
                   Principal Architect &amp; Founder
                 </span>
-                <h3 className="font-display text-xl font-bold text-black uppercase tracking-tight">
+                <h3 className="font-display text-xl sm:text-2xl font-bold text-black uppercase tracking-tight">
                   Nirupam Kadam
                 </h3>
               </div>
 
-              <div className="space-y-3 pt-2 border-t border-neutral-200/60 font-mono text-xs">
+              <div className="space-y-3 pt-3 border-t border-neutral-200/60 font-mono text-xs">
                 {/* Email */}
-                <div className="flex items-center justify-between py-1">
+                <div className="flex items-center justify-between py-1.5">
                   <span className="text-neutral-400 uppercase tracking-wider">Email</span>
                   <a 
                     href="mailto:nirupamkadam17@gmail.com"
@@ -331,7 +333,7 @@ ${careerForm.shortIntro}
                 </div>
 
                 {/* Phone */}
-                <div className="flex items-center justify-between py-1">
+                <div className="flex items-center justify-between py-1.5">
                   <span className="text-neutral-400 uppercase tracking-wider">Direct</span>
                   <a 
                     href="tel:+917350260200"
@@ -342,7 +344,7 @@ ${careerForm.shortIntro}
                 </div>
 
                 {/* LinkedIn */}
-                <div className="flex items-center justify-between py-1">
+                <div className="flex items-center justify-between py-1.5">
                   <span className="text-neutral-400 uppercase tracking-wider">Network</span>
                   <a 
                     href="https://www.linkedin.com/search/results/all/?keywords=Nirupam%20Kadam"
@@ -412,15 +414,17 @@ ${careerForm.shortIntro}
 
         {/* 03. General Enquiries Content Block */}
         {activeFormTab === "enquiry" && (
-          <div className="bg-white rounded-3xl p-8 sm:p-12 md:p-14 border border-neutral-200/90 shadow-sm animate-in fade-in duration-300">
-            <div className="max-w-3xl mb-10">
-              <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-neutral-400 block mb-2">
-                03 // General Enquiries
-              </span>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-black mb-3">
-                Tell Us About Your Project
-              </h2>
-              <p className="font-body text-sm sm:text-base text-neutral-600 leading-relaxed font-light">
+          <div className="bg-white rounded-3xl p-8 sm:p-12 md:p-14 border border-neutral-200/90 shadow-sm animate-in fade-in duration-300 w-full">
+            <div className="w-full mb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-neutral-100">
+              <div>
+                <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-neutral-400 block mb-2">
+                  03 // General Enquiries
+                </span>
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-black">
+                  Tell Us About Your Project
+                </h2>
+              </div>
+              <p className="font-body text-sm sm:text-base text-neutral-600 leading-relaxed font-light max-w-xl">
                 For project enquiries, collaborations, consultations, or general questions, reach out to our studio. Share a little about your vision, and let&apos;s explore the possibilities together.
               </p>
             </div>
@@ -443,7 +447,7 @@ ${careerForm.shortIntro}
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleEnquirySubmit} className="space-y-8">
+              <form onSubmit={handleEnquirySubmit} className="space-y-8 w-full">
                 {enquiryError && (
                   <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 flex items-center gap-2.5 text-xs font-mono">
                     <AlertCircle className="w-4 h-4 flex-shrink-0" />
@@ -451,7 +455,8 @@ ${careerForm.shortIntro}
                   </div>
                 )}
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {/* 4-column wide grid for input fields across screen */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 w-full">
                   {/* Full Name */}
                   <div className="space-y-2">
                     <label className="block font-mono text-xs uppercase tracking-wider font-semibold text-neutral-600">
@@ -481,9 +486,7 @@ ${careerForm.shortIntro}
                       className="w-full px-4 py-3.5 rounded-xl border border-neutral-200 bg-neutral-50/50 text-black text-sm focus:bg-white focus:border-black focus:outline-none transition-colors"
                     />
                   </div>
-                </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                   {/* Phone Number */}
                   <div className="space-y-2">
                     <label className="block font-mono text-xs uppercase tracking-wider font-semibold text-neutral-600">
@@ -496,25 +499,6 @@ ${careerForm.shortIntro}
                       onChange={(e) => setEnquiryForm({ ...enquiryForm, phone: e.target.value })}
                       className="w-full px-4 py-3.5 rounded-xl border border-neutral-200 bg-neutral-50/50 text-black text-sm focus:bg-white focus:border-black focus:outline-none transition-colors"
                     />
-                  </div>
-
-                  {/* Enquiry Type */}
-                  <div className="space-y-2">
-                    <label className="block font-mono text-xs uppercase tracking-wider font-semibold text-neutral-600">
-                      Enquiry Type
-                    </label>
-                    <select
-                      value={enquiryForm.enquiryType}
-                      onChange={(e) => setEnquiryForm({ ...enquiryForm, enquiryType: e.target.value })}
-                      className="w-full px-4 py-3.5 rounded-xl border border-neutral-200 bg-neutral-50/50 text-black text-sm focus:bg-white focus:border-black focus:outline-none transition-colors"
-                    >
-                      <option value="Private Residential Commission">Private Residential Commission</option>
-                      <option value="Heritage Adaptation & Restoration">Heritage Adaptation &amp; Restoration</option>
-                      <option value="Civic, Cultural & Institutional">Civic, Cultural &amp; Institutional</option>
-                      <option value="Commercial & Masterplanning">Commercial &amp; Masterplanning</option>
-                      <option value="Design Consultation & Dialogue">Design Consultation &amp; Dialogue</option>
-                      <option value="General Studio Question">General Studio Question</option>
-                    </select>
                   </div>
 
                   {/* Project Location */}
@@ -532,8 +516,27 @@ ${careerForm.shortIntro}
                   </div>
                 </div>
 
-                {/* Message */}
-                <div className="space-y-2">
+                {/* Enquiry Type dropdown spanning full width */}
+                <div className="space-y-2 w-full">
+                  <label className="block font-mono text-xs uppercase tracking-wider font-semibold text-neutral-600">
+                    Enquiry Type
+                  </label>
+                  <select
+                    value={enquiryForm.enquiryType}
+                    onChange={(e) => setEnquiryForm({ ...enquiryForm, enquiryType: e.target.value })}
+                    className="w-full px-4 py-3.5 rounded-xl border border-neutral-200 bg-neutral-50/50 text-black text-sm focus:bg-white focus:border-black focus:outline-none transition-colors"
+                  >
+                    <option value="Private Residential Commission">Private Residential Commission</option>
+                    <option value="Heritage Adaptation & Restoration">Heritage Adaptation &amp; Restoration</option>
+                    <option value="Civic, Cultural & Institutional">Civic, Cultural &amp; Institutional</option>
+                    <option value="Commercial & Masterplanning">Commercial &amp; Masterplanning</option>
+                    <option value="Design Consultation & Dialogue">Design Consultation &amp; Dialogue</option>
+                    <option value="General Studio Question">General Studio Question</option>
+                  </select>
+                </div>
+
+                {/* Message spanning full width */}
+                <div className="space-y-2 w-full">
                   <label className="block font-mono text-xs uppercase tracking-wider font-semibold text-neutral-600">
                     Message / Vision Brief <span className="text-red-500">*</span>
                   </label>
@@ -568,15 +571,17 @@ ${careerForm.shortIntro}
 
         {/* 04. Careers & Collaborations Content Block */}
         {activeFormTab === "career" && (
-          <div className="bg-white rounded-3xl p-8 sm:p-12 md:p-14 border border-neutral-200/90 shadow-sm animate-in fade-in duration-300">
-            <div className="max-w-3xl mb-10">
-              <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-neutral-400 block mb-2">
-                04 // Careers &amp; Collaborations
-              </span>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-black mb-3">
-                Grow With Us
-              </h2>
-              <div className="space-y-3 font-body text-sm sm:text-base text-neutral-600 leading-relaxed font-light">
+          <div className="bg-white rounded-3xl p-8 sm:p-12 md:p-14 border border-neutral-200/90 shadow-sm animate-in fade-in duration-300 w-full">
+            <div className="w-full mb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-neutral-100">
+              <div>
+                <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-neutral-400 block mb-2">
+                  04 // Careers &amp; Collaborations
+                </span>
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-black">
+                  Grow With Us
+                </h2>
+              </div>
+              <div className="space-y-2 font-body text-sm sm:text-base text-neutral-600 leading-relaxed font-light max-w-xl">
                 <p>
                   We are always interested in connecting with curious minds, creative thinkers, and individuals passionate about architecture, urban design, and the built environment.
                 </p>
@@ -604,7 +609,7 @@ ${careerForm.shortIntro}
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleCareerSubmit} className="space-y-8">
+              <form onSubmit={handleCareerSubmit} className="space-y-8 w-full">
                 {careerError && (
                   <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 flex items-center gap-2.5 text-xs font-mono">
                     <AlertCircle className="w-4 h-4 flex-shrink-0" />
@@ -612,7 +617,8 @@ ${careerForm.shortIntro}
                   </div>
                 )}
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {/* 4-column wide grid for applicant basic details */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 w-full">
                   {/* Full Name */}
                   <div className="space-y-2">
                     <label className="block font-mono text-xs uppercase tracking-wider font-semibold text-neutral-600">
@@ -656,11 +662,26 @@ ${careerForm.shortIntro}
                       className="w-full px-4 py-3.5 rounded-xl border border-neutral-200 bg-neutral-50/50 text-black text-sm focus:bg-white focus:border-black focus:outline-none transition-colors"
                     />
                   </div>
+
+                  {/* Portfolio URL */}
+                  <div className="space-y-2">
+                    <label className="block font-mono text-xs uppercase tracking-wider font-semibold text-neutral-600">
+                      Portfolio URL (Website / Drive / Behance)
+                    </label>
+                    <input
+                      type="url"
+                      placeholder="https://..."
+                      value={careerForm.portfolioUrl}
+                      onChange={(e) => setCareerForm({ ...careerForm, portfolioUrl: e.target.value })}
+                      className="w-full px-4 py-3.5 rounded-xl border border-neutral-200 bg-neutral-50/50 text-black text-sm focus:bg-white focus:border-black focus:outline-none transition-colors"
+                    />
+                  </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {/* Area of Interest and Resume Upload in balanced 2-column or 12-column layout */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 w-full items-start">
                   {/* Area of Interest */}
-                  <div className="space-y-2">
+                  <div className="lg:col-span-5 space-y-2">
                     <label className="block font-mono text-xs uppercase tracking-wider font-semibold text-neutral-600">
                       Area of Interest
                     </label>
@@ -678,73 +699,61 @@ ${careerForm.shortIntro}
                     </select>
                   </div>
 
-                  {/* Portfolio URL */}
-                  <div className="space-y-2">
+                  {/* Resume Upload Dropzone */}
+                  <div className="lg:col-span-7 space-y-2">
                     <label className="block font-mono text-xs uppercase tracking-wider font-semibold text-neutral-600">
-                      Portfolio URL (Website / Drive / Behance)
+                      Resume Upload (PDF preferred, max 15MB)
                     </label>
                     <input
-                      type="url"
-                      placeholder="https://..."
-                      value={careerForm.portfolioUrl}
-                      onChange={(e) => setCareerForm({ ...careerForm, portfolioUrl: e.target.value })}
-                      className="w-full px-4 py-3.5 rounded-xl border border-neutral-200 bg-neutral-50/50 text-black text-sm focus:bg-white focus:border-black focus:outline-none transition-colors"
+                      ref={fileInputRef}
+                      type="file"
+                      accept=".pdf,.doc,.docx"
+                      onChange={(e) => {
+                        if (e.target.files && e.target.files[0]) {
+                          setCareerFile(e.target.files[0]);
+                        }
+                      }}
+                      className="hidden"
                     />
-                  </div>
-                </div>
-
-                {/* Resume Upload Dropzone */}
-                <div className="space-y-2">
-                  <label className="block font-mono text-xs uppercase tracking-wider font-semibold text-neutral-600">
-                    Resume Upload (PDF preferred, max 15MB)
-                  </label>
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept=".pdf,.doc,.docx"
-                    onChange={(e) => {
-                      if (e.target.files && e.target.files[0]) {
-                        setCareerFile(e.target.files[0]);
-                      }
-                    }}
-                    className="hidden"
-                  />
-                  <div
-                    onClick={() => fileInputRef.current?.click()}
-                    className="w-full p-6 sm:p-8 rounded-2xl border-2 border-dashed border-neutral-200 bg-neutral-50/60 hover:bg-neutral-50 hover:border-black cursor-pointer transition-colors flex flex-col items-center justify-center text-center gap-2 group"
-                  >
-                    {careerFile ? (
-                      <div className="flex items-center gap-3 text-black">
-                        <FileText className="w-6 h-6 text-black" />
-                        <span className="font-mono text-sm font-semibold">{careerFile.name}</span>
-                        <span className="font-mono text-xs text-neutral-400">({(careerFile.size / 1024 / 1024).toFixed(1)} MB)</span>
-                        <button
-                          type="button"
-                          onClick={(ev) => {
-                            ev.stopPropagation();
-                            setCareerFile(null);
-                          }}
-                          className="text-xs text-red-500 underline ml-2"
-                        >
-                          Remove
-                        </button>
-                      </div>
-                    ) : (
-                      <>
-                        <Upload className="w-6 h-6 text-neutral-400 group-hover:text-black transition-colors" />
-                        <span className="font-mono text-xs uppercase tracking-wider font-semibold text-neutral-700">
-                          Click to browse and upload resume / CV
-                        </span>
-                        <span className="font-mono text-[11px] text-neutral-400">
-                          Single document under 15MB (.pdf, .docx)
-                        </span>
-                      </>
-                    )}
+                    <div
+                      onClick={() => fileInputRef.current?.click()}
+                      className="w-full p-6 sm:p-7 rounded-2xl border-2 border-dashed border-neutral-200 bg-neutral-50/60 hover:bg-neutral-50 hover:border-black cursor-pointer transition-colors flex flex-col items-center justify-center text-center gap-2 group"
+                    >
+                      {careerFile ? (
+                        <div className="flex items-center gap-3 text-black">
+                          <FileText className="w-5 h-5 text-black" />
+                          <span className="font-mono text-sm font-semibold">{careerFile.name}</span>
+                          <span className="font-mono text-xs text-neutral-400">({(careerFile.size / 1024 / 1024).toFixed(1)} MB)</span>
+                          <button
+                            type="button"
+                            onClick={(ev) => {
+                              ev.stopPropagation();
+                              setCareerFile(null);
+                            }}
+                            className="text-xs text-red-500 underline ml-2"
+                          >
+                            Remove
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 text-center sm:text-left">
+                          <Upload className="w-5 h-5 text-neutral-400 group-hover:text-black transition-colors flex-shrink-0" />
+                          <div>
+                            <span className="font-mono text-xs uppercase tracking-wider font-semibold text-neutral-700 block">
+                              Click to browse and upload resume / CV
+                            </span>
+                            <span className="font-mono text-[11px] text-neutral-400 block">
+                              Single document under 15MB (.pdf, .docx)
+                            </span>
+                          </div>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
 
                 {/* Short Introduction */}
-                <div className="space-y-2">
+                <div className="space-y-2 w-full">
                   <label className="block font-mono text-xs uppercase tracking-wider font-semibold text-neutral-600">
                     Short Introduction <span className="text-red-500">*</span>
                   </label>
@@ -780,3 +789,4 @@ ${careerForm.shortIntro}
     </div>
   );
 }
+

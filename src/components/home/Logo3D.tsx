@@ -35,8 +35,9 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
 
     const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
 
-    // Responsive Camera Fitting: centers the logo dead in the middle of the viewport
-    // and calculates generous breathing space so rotating in 3D never clips or feels cramped
+    // Responsive Camera Fitting: centers the logo dead in the middle of the viewport.
+    // Mobile stays perfectly the same as now, while laptop and computer screens scale down
+    // to a refined, modest size like before so it never looks too big on large displays.
     const updateCameraDistance = (w: number, h: number) => {
       const aspect = w / h;
       camera.aspect = aspect;
@@ -47,13 +48,21 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
       // Model bounding radius during complete 3D pitch/yaw rotation (half diagonal ~1.71)
       const safeRadius = 1.75;
 
-      // Generous breathing room multiplier: logo occupies ~35-40% of screen, leaving open space to rotate
-      const paddingMultiplier = aspect < 1 ? 1.42 : 1.25;
-
       const reqZ_h = safeRadius / tanHalfFov;
       const reqZ_w = safeRadius / (tanHalfFov * aspect);
 
-      camera.position.set(0, 0, Math.max(reqZ_h, reqZ_w) * paddingMultiplier);
+      let targetZ: number;
+      if (aspect < 1) {
+        // MOBILE & PORTRAIT: Exactly the same as now (retained perfectly)
+        targetZ = Math.max(reqZ_h, reqZ_w) * 1.42;
+      } else {
+        // BIGGER LAPTOP & COMPUTER SCREENS:
+        // Scaled back so the logo looks refined, modest, and small like before
+        const desktopPadding = Math.min(2.15, 1.6 + (aspect - 1) * 0.45);
+        targetZ = Math.max(reqZ_h, reqZ_w) * desktopPadding;
+      }
+
+      camera.position.set(0, 0, targetZ);
       camera.lookAt(0, 0, 0);
       camera.updateProjectionMatrix();
     };
@@ -381,7 +390,7 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
               alt="ARQ Nth DESIGNS"
               width={488}
               height={743}
-              className="h-44 sm:h-56 md:h-72 w-auto object-contain"
+              className="h-44 sm:h-56 md:h-64 lg:h-72 w-auto object-contain"
               priority
             />
           </div>

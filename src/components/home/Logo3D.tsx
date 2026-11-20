@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, memo } from "react";
+import Image from "next/image";
 import * as THREE from "three";
-import ArqnthLogo from "@/components/ui/ArqnthLogo";
 
 interface Logo3DProps {
   className?: string;
@@ -49,27 +49,27 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
     container.appendChild(renderer.domElement);
 
     // --- Architectural Studio Lighting ---
-    // 1. Warm ambient bounce
-    const ambientLight = new THREE.AmbientLight(0xfff8f0, 1.3);
+    // 1. Crisp ambient illumination
+    const ambientLight = new THREE.AmbientLight(0xffffff, 1.4);
     scene.add(ambientLight);
 
-    // 2. High-angle architectural key light (creates crisp top/side shadows)
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.6);
+    // 2. High-angle architectural key light (creates crisp top/side specular reflections)
+    const keyLight = new THREE.DirectionalLight(0xffffff, 3.0);
     keyLight.position.set(4.5, 6.0, 5.5);
     scene.add(keyLight);
 
     // 3. Cool secondary rim / fill light
-    const fillLight = new THREE.DirectionalLight(0xcfdbe6, 1.1);
+    const fillLight = new THREE.DirectionalLight(0xdde8f2, 1.5);
     fillLight.position.set(-5.0, -3.0, 3.5);
     scene.add(fillLight);
 
-    // 4. Interactive dynamic cursor light (tracks mouse across 3D coordinates)
-    const cursorLight = new THREE.PointLight(0xffffff, 3.5, 12, 1.2);
+    // 4. Interactive dynamic cursor light (tracks mouse across 3D coordinates for rich specular sheen)
+    const cursorLight = new THREE.PointLight(0xffffff, 4.2, 14, 1.2);
     cursorLight.position.set(0, 0, 3.0);
     scene.add(cursorLight);
 
     // 5. Backlight rim
-    const rimLight = new THREE.PointLight(0xb4d4e6, 2.0, 8, 1.5);
+    const rimLight = new THREE.PointLight(0xffffff, 2.6, 10, 1.5);
     rimLight.position.set(0, 0, -2.5);
     scene.add(rimLight);
 
@@ -109,14 +109,14 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
     const shadowMat = new THREE.MeshBasicMaterial({
       map: shadowTexture,
       transparent: true,
-      opacity: 0.65,
+      opacity: 0.55,
       depthWrite: false,
     });
     const shadowMesh = new THREE.Mesh(shadowGeo, shadowMat);
     shadowMesh.position.set(0, -0.2, -0.45);
     rootGroup.add(shadowMesh);
 
-    // Front Face Material (Monolithic dark graphite / obsidian architectural finish)
+    // Front Face Material (Monolithic dark slate / anodized architectural finish)
     const frontMat = new THREE.MeshPhysicalMaterial({
       map: logoTexture,
       normalMap: normalTexture,
@@ -124,7 +124,7 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
       roughness: 0.28,
       metalness: 0.35,
       clearcoat: 0.65,
-      clearcoatRoughness: 0.15,
+      clearcoatRoughness: 0.16,
       reflectivity: 0.9,
       transparent: true,
       alphaTest: 0.08,
@@ -139,8 +139,8 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
       normalScale: new THREE.Vector2(-1.8, 1.8),
       roughness: 0.35,
       metalness: 0.3,
-      clearcoat: 0.45,
-      clearcoatRoughness: 0.2,
+      clearcoat: 0.4,
+      clearcoatRoughness: 0.22,
       transparent: true,
       alphaTest: 0.08,
       side: THREE.BackSide,
@@ -150,8 +150,9 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
     // Internal Solid Slices (Creates dense, tangible physical thickness)
     const coreMat = new THREE.MeshStandardMaterial({
       map: logoTexture,
+      color: 0xffffff,
       roughness: 0.4,
-      metalness: 0.25,
+      metalness: 0.3,
       transparent: true,
       alphaTest: 0.08,
       side: THREE.DoubleSide,
@@ -352,7 +353,14 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
       {!isLoaded && (
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none transition-opacity duration-500">
           <div className="drop-shadow-[0_12px_40px_rgba(0,0,0,0.65)]">
-            <ArqnthLogo className="h-64 sm:h-80 md:h-[28rem] lg:h-[32rem] w-auto max-h-[75vh]" invert={false} />
+            <Image
+              src="/logo-dark.png"
+              alt="ARQ Nth DESIGNS"
+              width={488}
+              height={743}
+              className="h-64 sm:h-80 md:h-[28rem] lg:h-[32rem] w-auto max-h-[75vh] object-contain"
+              priority
+            />
           </div>
         </div>
       )}
@@ -373,7 +381,7 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
           isLoaded ? "opacity-85 translate-y-0" : "opacity-0 translate-y-2"
         }`}
       >
-        <div className="inline-flex items-center gap-2 font-mono text-[9px] md:text-[11px] uppercase tracking-[0.24em] text-white/90 bg-black/60 backdrop-blur-md px-5 py-2 rounded-full border border-white/20 shadow-xl">
+        <div className="inline-flex items-center gap-2 font-mono text-[9px] md:text-[11px] uppercase tracking-[0.24em] text-white/90 bg-black/50 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/15 shadow-xl">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
           <span>Click to enter</span>
         </div>

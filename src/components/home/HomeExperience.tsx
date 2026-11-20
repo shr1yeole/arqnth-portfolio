@@ -144,8 +144,8 @@ export default function HomeExperience() {
           <SplashBackground />
 
           {/* Centered Interactive 3D Brand Logo Monolith (Persistent Three.js WebGL canvas) */}
-          <div className="absolute inset-0 z-20 flex items-center justify-center p-4 select-none pointer-events-none">
-            <div className="pointer-events-auto w-full max-w-[16rem] sm:max-w-[22rem] md:max-w-[30rem] lg:max-w-[36rem] h-[48vh] sm:h-[60vh] md:h-[75vh] flex items-center justify-center">
+          <div className="absolute inset-0 z-20 flex items-center justify-center select-none pointer-events-none">
+            <div className="pointer-events-auto w-full h-full flex items-center justify-center">
               <Logo3D
                 className="w-full h-full"
                 onEnterStudio={handleOpenStudio}

@@ -30,11 +30,31 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
     // --- Scene & Camera Setup ---
     const scene = new THREE.Scene();
 
-    const width = container.clientWidth || 500;
-    const height = container.clientHeight || 500;
+    const width = container.clientWidth || window.innerWidth || 500;
+    const height = container.clientHeight || window.innerHeight || 500;
 
     const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
-    camera.position.set(0, 0, 7.5);
+
+    // Dynamic responsive camera distance calculation:
+    // Guarantees the rotating 3D monolith (and its full bounding sphere radius) never touches or clips the screen edge on any device
+    const updateCameraDistance = (w: number, h: number) => {
+      const aspect = w / h;
+      const targetDimension = 6.2; // Generous framing ensuring 360-degree rotation never clips
+      const fovRad = (camera.fov * Math.PI) / 180;
+      const halfFovTan = Math.tan(fovRad / 2);
+
+      if (aspect < 1) {
+        // Mobile & Portrait: width is limiting factor
+        camera.position.z = Math.max(8.2, targetDimension / (2 * halfFovTan * aspect));
+      } else {
+        // Desktop & Landscape: height is limiting factor
+        camera.position.z = Math.max(8.0, targetDimension / (2 * halfFovTan));
+      }
+      camera.aspect = aspect;
+      camera.updateProjectionMatrix();
+    };
+
+    updateCameraDistance(width, height);
 
     const renderer = new THREE.WebGLRenderer({
       alpha: true,
@@ -270,10 +290,9 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
     // Responsive Resize Handler
     const handleResize = () => {
       if (!container || isDisposed) return;
-      const newW = container.clientWidth || 500;
-      const newH = container.clientHeight || 500;
-      camera.aspect = newW / newH;
-      camera.updateProjectionMatrix();
+      const newW = container.clientWidth || window.innerWidth || 500;
+      const newH = container.clientHeight || window.innerHeight || 500;
+      updateCameraDistance(newW, newH);
       renderer.setSize(newW, newH);
     };
     window.addEventListener("resize", handleResize);
@@ -377,7 +396,7 @@ const Logo3D = memo(function Logo3D({ className = "", onEnterStudio }: Logo3DPro
 
       {/* Interactive Guidance Micro-badge */}
       <div
-        className={`absolute -bottom-10 md:-bottom-12 left-1/2 -translate-x-1/2 pointer-events-none transition-all duration-500 whitespace-nowrap text-center ${
+        className={`absolute bottom-8 sm:bottom-10 md:bottom-12 left-1/2 -translate-x-1/2 pointer-events-none transition-all duration-500 whitespace-nowrap text-center ${
           isLoaded ? "opacity-85 translate-y-0" : "opacity-0 translate-y-2"
         }`}
       >

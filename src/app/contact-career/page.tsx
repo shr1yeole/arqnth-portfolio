@@ -1,17 +1,21 @@
 import { Metadata } from "next";
 import Header from "@/components/layout/Header";
+import ContactContent from "@/components/contact/ContactContent";
 
 export const metadata: Metadata = {
   title: "Contact + Career | ArqNTH Designs",
   description:
-    "Atelier communications, private residential commissions, cultural institutions, and speculative studio applications.",
+    "Connect with ArqNTH Designs LLP in Pune. Project inquiries, founder contact, and career collaborations.",
 };
 
 export default function ContactCareerPage() {
   return (
-    <main className="relative w-full h-screen overflow-hidden bg-white">
+    <main className="relative w-full min-h-screen bg-white">
       {/* Pristine Header with Active CONTACT + CAREER Label */}
       <Header alwaysTransparent={true} />
+
+      {/* Structured Editorial Contact & Career Dossier with Subtle Reveal Animation */}
+      <ContactContent />
     </main>
   );
 }

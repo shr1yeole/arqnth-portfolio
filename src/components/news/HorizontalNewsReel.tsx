@@ -154,29 +154,31 @@ export default function HorizontalNewsReel() {
   const containerRef = useRef<HTMLDivElement>(null);
   const cardElementsRef = useRef<(HTMLElement | null)[]>([]);
 
-  // Smooth inertial scroll offset
+  // Bounded scroll offset (Strictly bounded from 0 to maxScroll, NO unlimited scroll)
   const offsetRef = useRef(0);
   const targetOffsetRef = useRef(0);
   const isDraggingRef = useRef(false);
   const dragStartPosRef = useRef(0);
   const dragStartOffsetRef = useRef(0);
 
+  // Active news item currently in the center of the screen
+  const [activeIndex, setActiveIndex] = useState(0);
+
   // Layout parameters
   const [metrics, setMetrics] = useState({
-    cardWidth: 300,
-    gap: 24,
+    cardWidth: 280,
+    gap: 20,
     containerWidth: 1400,
   });
 
   const updateMetrics = useCallback(() => {
     if (!containerRef.current) return;
     const cw = containerRef.current.clientWidth || 1400;
-    const gap = cw < 768 ? 16 : 24;
+    const gap = cw < 768 ? 14 : 20;
 
-    // Determine how many cards should fit across the screen
-    // On desktop: exactly 5 cards fit across the screen
+    // Exactly 5 cards fit across the screen width on desktop
     let visibleCount = 5;
-    if (cw < 640) visibleCount = 1.25;
+    if (cw < 640) visibleCount = 1.35;
     else if (cw < 1024) visibleCount = 2.6;
     else if (cw < 1280) visibleCount = 3.8;
 
@@ -190,50 +192,45 @@ export default function HorizontalNewsReel() {
     return () => window.removeEventListener("resize", updateMetrics);
   }, [updateMetrics]);
 
-  // Main animation render loop: calculates each card's 3D curved perspective & position
+  const totalCards = LATEST_NEWS_DATA.length;
+  const stride = metrics.cardWidth + metrics.gap;
+  const maxOffset = (totalCards - 1) * stride;
+
+  // Animation Loop: Updates 3D curved arc & calculates active centered card
   useEffect(() => {
     let animId: number;
-    const totalCards = LATEST_NEWS_DATA.length;
 
     const render = () => {
-      // Smooth lerp towards target offset (buttery damping)
-      offsetRef.current += (targetOffsetRef.current - offsetRef.current) * 0.085;
+      // Smooth lerp damping towards target offset
+      offsetRef.current += (targetOffsetRef.current - offsetRef.current) * 0.09;
 
-      const { cardWidth, gap, containerWidth } = metrics;
-      const stride = cardWidth + gap;
-      const totalSpan = totalCards * stride;
-      const centerX = containerWidth / 2;
+      const currentOffset = offsetRef.current;
+      const { containerWidth } = metrics;
+      const currentStride = metrics.cardWidth + metrics.gap;
+
+      // Calculate which card is in the center
+      const currentActive = Math.round(currentOffset / currentStride);
+      const clampedActive = Math.max(0, Math.min(totalCards - 1, currentActive));
+      setActiveIndex((prev) => (prev !== clampedActive ? clampedActive : prev));
 
       cardElementsRef.current.forEach((el, i) => {
         if (!el) return;
 
-        // Base position with current scroll offset
-        // Cards slide in from left and slide out to the right
-        const rawX = i * stride + offsetRef.current;
-
-        // Wrap around smoothly across totalSpan
-        let normalizedX = ((rawX % totalSpan) + totalSpan) % totalSpan;
-        // Center around the middle of the viewport
-        if (normalizedX > totalSpan / 2) {
-          normalizedX -= totalSpan;
-        }
-
-        // Distance from dead center
-        const distFromCenter = normalizedX;
+        // Position: Cards slide in from left to right as offset increases
+        // At offset = 0, card 0 is centered.
+        // As offset increases, card 0 moves right (+x), and card 1 enters from left to center!
+        const distFromCenter = currentOffset - i * currentStride;
         const normDist = distFromCenter / (containerWidth / 2); // -1 (left edge) to +1 (right edge)
 
         // 3D Bending towards the screen:
-        // Cards on the left (normDist < 0) rotate positively (facing inward towards screen center)
-        // Cards on the right (normDist > 0) rotate negatively (facing inward towards screen center)
-        const rotateY = -normDist * 22; // Inward curved bowl / amphitheater angle
-        const translateZ = -Math.pow(Math.abs(normDist), 1.6) * 110; // Recedes at the edges, closest in center
-        const scale = Math.max(0.88, 1 - Math.abs(normDist) * 0.12);
+        // Left cards tilt inward right, right cards tilt inward left
+        const rotateY = -normDist * 22; // Inward curved bowl / arc
+        const translateZ = -Math.pow(Math.abs(normDist), 1.6) * 110;
+        const scale = Math.max(0.86, 1.04 - Math.abs(normDist) * 0.14);
 
-        // Hide cards that are completely off screen to save GPU cycles
-        const isOffscreen = Math.abs(normDist) > 1.8;
+        const isOffscreen = Math.abs(normDist) > 1.6;
         if (isOffscreen) {
           el.style.visibility = "hidden";
-          return;
         } else {
           el.style.visibility = "visible";
         }
@@ -241,6 +238,16 @@ export default function HorizontalNewsReel() {
         // Apply 3D matrix transform
         el.style.transform = `translate3d(${distFromCenter}px, 0, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
         el.style.zIndex = `${Math.round(100 - Math.abs(normDist) * 50)}`;
+
+        // When card is near the center, show full color; otherwise grayscale
+        const img = el.querySelector("img");
+        if (img) {
+          if (Math.abs(normDist) < 0.28) {
+            img.style.filter = "grayscale(0%)";
+          } else {
+            img.style.filter = "grayscale(95%)";
+          }
+        }
       });
 
       animId = requestAnimationFrame(render);
@@ -248,9 +255,9 @@ export default function HorizontalNewsReel() {
 
     animId = requestAnimationFrame(render);
     return () => cancelAnimationFrame(animId);
-  }, [metrics]);
+  }, [metrics, maxOffset, totalCards]);
 
-  // Mouse wheel listener: scrolls cards so they slide in from left and exit to the right
+  // Smooth wheel listener: bounded scroll, slides cards left-to-right
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
@@ -258,15 +265,22 @@ export default function HorizontalNewsReel() {
     const handleWheel = (e: WheelEvent) => {
       e.preventDefault();
       const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      // Scrolling down (delta > 0) increases offset => moves cards from LEFT to RIGHT!
-      targetOffsetRef.current += delta * 1.5;
+      const currentStride = metrics.cardWidth + metrics.gap;
+      const limit = (totalCards - 1) * currentStride;
+
+      // Scrolling down (delta > 0) advances cards from left to right!
+      // Clamped strictly between 0 and limit (NO unlimited scroll)
+      targetOffsetRef.current = Math.max(
+        0,
+        Math.min(limit, targetOffsetRef.current + delta * 1.5)
+      );
     };
 
     container.addEventListener("wheel", handleWheel, { passive: false });
     return () => container.removeEventListener("wheel", handleWheel);
-  }, []);
+  }, [metrics, totalCards]);
 
-  // Touch and pointer drag listeners
+  // Pointer drag listeners (bounded)
   const onPointerDown = (e: React.PointerEvent) => {
     isDraggingRef.current = true;
     dragStartPosRef.current = e.clientX;
@@ -276,109 +290,152 @@ export default function HorizontalNewsReel() {
   const onPointerMove = (e: React.PointerEvent) => {
     if (!isDraggingRef.current) return;
     const diff = e.clientX - dragStartPosRef.current;
-    targetOffsetRef.current = dragStartOffsetRef.current + diff * 1.8;
+    const currentStride = metrics.cardWidth + metrics.gap;
+    const limit = (totalCards - 1) * currentStride;
+    targetOffsetRef.current = Math.max(
+      0,
+      Math.min(limit, dragStartOffsetRef.current + diff * 1.6)
+    );
   };
 
   const onPointerUp = () => {
     isDraggingRef.current = false;
   };
 
+  const scrollToCard = (index: number) => {
+    const currentStride = metrics.cardWidth + metrics.gap;
+    targetOffsetRef.current = index * currentStride;
+  };
+
+  const activeNews = LATEST_NEWS_DATA[activeIndex] || LATEST_NEWS_DATA[0];
+
   return (
-    <div
-      ref={containerRef}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={onPointerUp}
-      onPointerCancel={onPointerUp}
-      className="relative w-full h-[74vh] min-h-[580px] max-h-[740px] overflow-hidden select-none cursor-grab active:cursor-grabbing"
-      style={{
-        perspective: "1400px",
-        perspectiveOrigin: "50% 50%",
-      }}
-    >
-      {/* 3D Scene Container */}
+    <div className="w-full h-full flex flex-col justify-between items-center select-none pt-4">
+      {/* 1. 3D BENT HORIZONTAL CARDS TRACK */}
       <div
-        className="absolute inset-0 w-full h-full flex items-center justify-center pointer-events-none"
+        ref={containerRef}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+        className="relative w-full h-[46vh] sm:h-[48vh] md:h-[50vh] min-h-[360px] max-h-[500px] overflow-hidden cursor-grab active:cursor-grabbing"
         style={{
-          transformStyle: "preserve-3d",
+          perspective: "1400px",
+          perspectiveOrigin: "50% 50%",
         }}
       >
-        {LATEST_NEWS_DATA.map((item, i) => (
-          <article
-            key={item.id}
-            ref={(el) => {
-              cardElementsRef.current[i] = el;
-            }}
-            style={{
-              width: `${metrics.cardWidth}px`,
-              transformStyle: "preserve-3d",
-              willChange: "transform",
-            }}
-            className="group absolute top-1/2 -translate-y-1/2 flex flex-col justify-between h-[72vh] min-h-[560px] max-h-[710px] rounded-3xl bg-white border border-neutral-200/90 shadow-lg hover:shadow-2xl hover:border-black/35 transition-shadow duration-300 overflow-hidden pointer-events-auto"
-          >
-            {/* Card Top: Tall Architectural Image (Black & White by default, colorful on hover) */}
-            <div className="relative w-full h-[52%] overflow-hidden bg-neutral-100 flex-shrink-0">
-              <Image
-                src={item.image}
-                alt={item.title}
-                fill
-                sizes="(max-width: 640px) 80vw, (max-width: 1024px) 35vw, 20vw"
-                className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700 ease-out group-hover:scale-105"
-                draggable={false}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent opacity-75 group-hover:opacity-40 transition-opacity duration-700" />
+        <div
+          className="absolute inset-0 w-full h-full flex items-center justify-center pointer-events-none"
+          style={{ transformStyle: "preserve-3d" }}
+        >
+          {LATEST_NEWS_DATA.map((item, i) => (
+            <article
+              key={item.id}
+              ref={(el) => {
+                cardElementsRef.current[i] = el;
+              }}
+              onClick={() => scrollToCard(i)}
+              style={{
+                width: `${metrics.cardWidth}px`,
+                transformStyle: "preserve-3d",
+                willChange: "transform",
+              }}
+              className={`group absolute top-1/2 -translate-y-1/2 flex flex-col justify-between h-[44vh] sm:h-[46vh] min-h-[340px] max-h-[460px] rounded-3xl bg-white border border-neutral-200/90 shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden pointer-events-auto cursor-pointer ${
+                i === activeIndex
+                  ? "border-black/40 shadow-xl ring-1 ring-black/10"
+                  : "opacity-85 hover:opacity-100"
+              }`}
+            >
+              {/* Full Card Architectural Photo */}
+              <div className="relative w-full h-full overflow-hidden bg-neutral-100">
+                <Image
+                  src={item.image}
+                  alt={item.title}
+                  fill
+                  sizes="(max-width: 640px) 70vw, 300px"
+                  className="object-cover transition-all duration-700 ease-out group-hover:scale-105"
+                  draggable={false}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
 
-              {/* Top Floating Badge: Publication Source */}
-              <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-black/10 flex items-center gap-1.5 shadow-sm">
-                <span className="w-1.5 h-1.5 rounded-full bg-black inline-block" />
-                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-black">
-                  {item.source}
-                </span>
-              </div>
-
-              {/* Bottom Overlay Info: Index & Category */}
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-[11px] font-mono uppercase tracking-wider">
-                <span className="opacity-90">{item.category}</span>
-                <span className="font-bold">{item.indexStr}</span>
-              </div>
-            </div>
-
-            {/* Card Body: Editorial Content */}
-            <div className="flex-1 p-5 md:p-6 flex flex-col justify-between">
-              <div>
-                {/* Date & Domain */}
-                <div className="flex items-center justify-between font-mono text-[11px] text-neutral-400 uppercase tracking-widest mb-3">
-                  <span>{item.date}</span>
-                  <span className="text-neutral-500 font-medium">{item.sourceUrlName}</span>
+                {/* Floating Source Pill */}
+                <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full border border-black/10 flex items-center gap-1.5 shadow-sm">
+                  <span className="w-1.5 h-1.5 rounded-full bg-black inline-block" />
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-black">
+                    {item.source}
+                  </span>
                 </div>
 
-                {/* Headline Title */}
-                <h2 className="font-display text-base md:text-[17px] font-bold uppercase tracking-tight text-black leading-snug group-hover:text-neutral-700 transition-colors line-clamp-3">
-                  {item.title}
-                </h2>
-
-                {/* Narrative Excerpt */}
-                <p className="font-body text-xs text-neutral-600 line-clamp-4 leading-relaxed mt-3">
-                  {item.excerpt}
-                </p>
+                {/* Card Bottom Meta Overlay */}
+                <div className="absolute bottom-4 left-4 right-4 text-white">
+                  <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider mb-1 opacity-90">
+                    <span>{item.category}</span>
+                    <span className="font-bold">{item.indexStr}</span>
+                  </div>
+                  <h3 className="font-display text-sm font-bold uppercase leading-snug line-clamp-2 text-white/95">
+                    {item.title}
+                  </h3>
+                </div>
               </div>
+            </article>
+          ))}
+        </div>
+      </div>
 
-              {/* Card Bottom: Direct External Redirect Button */}
-              <div className="pt-4 border-t border-neutral-100 mt-4">
-                <a
-                  href={item.redirectUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-3 px-4 rounded-2xl border border-black/15 bg-neutral-50 hover:bg-black hover:text-white text-black transition-all duration-200 flex items-center justify-between text-xs font-mono uppercase tracking-wider font-semibold group/btn shadow-xs"
-                  aria-label={`Read article on ${item.source}`}
-                >
-                  <span className="truncate pr-2">Read on {item.source}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 flex-shrink-0 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-                </a>
-              </div>
-            </div>
-          </article>
-        ))}
+      {/* 2. CENTERED NEWS ARTICLE INFO (Showcases the active news item in the center of the screen) */}
+      <div className="w-full max-w-3xl px-6 flex flex-col items-center text-center pb-2 z-10 transition-all duration-500">
+        {/* Source, Date & Category Tagline */}
+        <div className="flex items-center gap-3 font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-neutral-500 mb-2">
+          <span className="text-black font-semibold">
+            {activeNews.indexStr} / 10
+          </span>
+          <span>•</span>
+          <span className="text-neutral-800 font-medium">
+            {activeNews.source}
+          </span>
+          <span>•</span>
+          <span>{activeNews.date}</span>
+        </div>
+
+        {/* Centered Bold Headline */}
+        <h2 className="font-display text-lg sm:text-2xl md:text-3xl font-black uppercase tracking-tight text-black leading-tight max-w-2xl line-clamp-2 my-1">
+          {activeNews.title}
+        </h2>
+
+        {/* Centered Architectural Narrative Excerpt */}
+        <p className="font-body text-xs sm:text-sm text-neutral-600 line-clamp-2 leading-relaxed max-w-xl my-2">
+          {activeNews.excerpt}
+        </p>
+
+        {/* Centered Direct Redirect Button to Particular Website */}
+        <div className="flex items-center gap-4 mt-2">
+          <a
+            href={activeNews.redirectUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group px-7 py-2.5 rounded-full bg-black text-white hover:bg-neutral-800 transition-all duration-300 flex items-center gap-2.5 text-xs font-mono uppercase tracking-wider font-semibold shadow-md"
+            aria-label={`Read article on ${activeNews.source}`}
+          >
+            <span>Read on {activeNews.source}</span>
+            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
+        </div>
+
+        {/* Bounded Progress Indicator (10 Dashes showing exact position from Card 01 to 10) */}
+        <div className="flex items-center gap-1.5 mt-4">
+          {LATEST_NEWS_DATA.map((item, idx) => (
+            <button
+              key={item.id}
+              onClick={() => scrollToCard(idx)}
+              aria-label={`Go to chronicle ${item.indexStr}`}
+              className={`h-1.5 transition-all duration-300 rounded-full ${
+                idx === activeIndex
+                  ? "w-8 bg-black"
+                  : "w-2 bg-neutral-300 hover:bg-neutral-500"
+              }`}
+            />
+          ))}
+        </div>
       </div>
     </div>
   );

@@ -173,11 +173,16 @@ export default function StudioContent() {
         }
       } else {
         // MOBILE & TABLET (< 1024px): Zero-overlap spotlight layout
-        // Portrait scales down and ascends cleanly, card presents in spacious lower arena
+        // Image keeps the SAME size (DOES NOT shrink) and moves a bit up on the screen (y: -140),
+        // so the card text below it has generous room and will never overlap.
+        const mobileScale = 1.35;
+        const targetPortraitY = clamped === 0 ? 0 : -140;
+        const targetCaptionY = clamped === 0 ? 82 : -45;
+
         if (portraitRef.current) {
           gsap.to(portraitRef.current, {
-            scale: clamped === 0 ? 1.55 : 0.76,
-            y: clamped === 0 ? 0 : -105,
+            scale: mobileScale,
+            y: targetPortraitY,
             duration: 0.85,
             ease: "power3.inOut",
             overwrite: "auto",
@@ -186,8 +191,8 @@ export default function StudioContent() {
 
         if (captionRef.current) {
           gsap.to(captionRef.current, {
-            y: clamped === 0 ? 82 : -52,
-            scale: clamped === 0 ? 1.05 : 0.9,
+            scale: 1.0,
+            y: targetCaptionY,
             duration: 0.85,
             ease: "power3.inOut",
             overwrite: "auto",
@@ -205,7 +210,7 @@ export default function StudioContent() {
           if (!ref.current) return;
           if (clamped === index) {
             gsap.to(ref.current, {
-              y: 72,
+              y: 110,
               x: 0,
               opacity: 1,
               scale: 1,
@@ -215,10 +220,10 @@ export default function StudioContent() {
             });
           } else {
             gsap.to(ref.current, {
-              y: 95,
+              y: 130,
               x: 0,
               opacity: 0,
-              scale: 0.9,
+              scale: 0.95,
               duration: 0.45,
               ease: "power3.in",
               overwrite: "auto",
@@ -244,41 +249,45 @@ export default function StudioContent() {
         { x: 0, y: 0, opacity: 0, scale: 0.65 }
       );
 
-      // Start portrait at double size (1.85) and place caption safely below the expanded image
-      gsap.set(portraitRef.current, { scale: 1.85 });
-      gsap.set(captionRef.current, { y: 98, scale: 1.08 });
+      const isMobile = typeof window !== "undefined" && window.innerWidth < 1024;
+      const initialScale = isMobile ? 1.35 : 1.85;
+      const initialCaptionY = isMobile ? 82 : 98;
+
+      // Start portrait and place caption safely below the expanded image
+      gsap.set(portraitRef.current, { scale: initialScale, y: 0 });
+      gsap.set(captionRef.current, { y: initialCaptionY, scale: 1.0 });
 
       const introTl = gsap.timeline({ delay: 0.2 });
 
-      // Slow, luxurious blur-in of center portrait at double size
+      // Slow, luxurious blur-in of center portrait
       if (portraitRef.current) {
         introTl.fromTo(
           portraitRef.current,
           {
             filter: "blur(28px)",
             opacity: 0,
-            scale: 1.65,
+            scale: isMobile ? 1.2 : 1.65,
           },
           {
             filter: "blur(0px)",
             opacity: 1,
-            scale: 1.85,
+            scale: initialScale,
             duration: 1.8,
             ease: "power2.out",
           }
         );
       }
 
-      // Founder text slides up smoothly into place well below the double-sized image
+      // Founder text slides up smoothly into place well below the image
       if (captionRef.current) {
         introTl.fromTo(
           captionRef.current,
           {
-            y: 118,
+            y: initialCaptionY + 20,
             opacity: 0,
           },
           {
-            y: 98,
+            y: initialCaptionY,
             opacity: 1,
             duration: 0.9,
             ease: "power3.out",

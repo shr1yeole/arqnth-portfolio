@@ -169,6 +169,7 @@ export default function HorizontalNewsReel() {
     cardWidth: 280,
     gap: 20,
     containerWidth: 1400,
+    visibleCount: 5,
   });
 
   const updateMetrics = useCallback(() => {
@@ -183,7 +184,7 @@ export default function HorizontalNewsReel() {
     else if (cw < 1280) visibleCount = 3.8;
 
     const cardWidth = (cw - (visibleCount - 1) * gap) / visibleCount;
-    setMetrics({ cardWidth, gap, containerWidth: cw });
+    setMetrics({ cardWidth, gap, containerWidth: cw, visibleCount });
   }, []);
 
   useEffect(() => {
@@ -194,60 +195,64 @@ export default function HorizontalNewsReel() {
 
   const totalCards = LATEST_NEWS_DATA.length;
   const currentStride = metrics.cardWidth + metrics.gap;
-  const maxOffset = (totalCards - 1) * currentStride;
+  // Bounded scroll: starts with Card 01 at the left and stops when Card 10 is at the right
+  const maxOffset = Math.max(0, (totalCards - metrics.visibleCount) * currentStride);
 
   // Animation Loop: 3D curved arc & calculates active centered card
   useEffect(() => {
     let animId: number;
 
     const render = () => {
-      // Smooth lerp damping towards target offset
-      offsetRef.current += (targetOffsetRef.current - offsetRef.current) * 0.09;
+      // Smooth lerp damping towards target offset (buttery glide)
+      offsetRef.current += (targetOffsetRef.current - offsetRef.current) * 0.085;
 
       const currentOffset = offsetRef.current;
-      const { containerWidth } = metrics;
+      const { containerWidth, visibleCount } = metrics;
       const stride = metrics.cardWidth + metrics.gap;
+      const halfSpan = (visibleCount - 1) / 2;
 
-      // Calculate which card is in the center
-      const currentActive = Math.round(currentOffset / stride);
+      // Active index for progress navigation (0 to totalCards - 1)
+      const progress = maxOffset > 0 ? currentOffset / maxOffset : 0;
+      const currentActive = Math.round(progress * (totalCards - 1));
       const clampedActive = Math.max(0, Math.min(totalCards - 1, currentActive));
       setActiveIndex((prev) => (prev !== clampedActive ? clampedActive : prev));
 
       cardElementsRef.current.forEach((el, i) => {
         if (!el) return;
 
-        // Position: Cards slide in from left to right as offset increases
-        // At offset = 0, card 0 is centered.
-        // As offset increases, card 0 moves right (+x), and card 1 enters from left to center!
-        const distFromCenter = currentOffset - i * stride;
+        // Position:
+        // At offset = 0, Card 0 is at -halfSpan * stride (starts from left most card)
+        // At offset = maxOffset, Card (totalCards - 1) is at +halfSpan * stride (stops at right most card)
+        const distFromCenter = (i - halfSpan) * stride - currentOffset;
         const normDist = distFromCenter / (containerWidth / 2); // -1 (left edge) to +1 (right edge)
 
         // 3D Bending towards the screen:
         // Left cards tilt inward right, right cards tilt inward left
-        const rotateY = -normDist * 20; // Inward curved bowl / arc
-        const translateZ = -Math.pow(Math.abs(normDist), 1.6) * 100;
-        const scale = Math.max(0.88, 1.02 - Math.abs(normDist) * 0.12);
+        const rotateY = -normDist * 16;
+        const translateZ = -Math.pow(Math.abs(normDist), 1.6) * 90;
+        const scale = Math.max(0.85, 1.02 - Math.abs(normDist) * 0.12);
 
-        const isOffscreen = Math.abs(normDist) > 1.6;
-        if (isOffscreen) {
+        // Smooth Appearance & Disappearance (Cubic ease opacity falloff at the edges)
+        const absDist = Math.abs(normDist);
+        let opacity = 1;
+        if (absDist > 0.72) {
+          const fade = Math.min(1, Math.max(0, (absDist - 0.72) / 0.52));
+          // Smooth cubic ease: 1 - (3*fade^2 - 2*fade^3)
+          opacity = Math.max(0, 1 - (fade * fade * (3 - 2 * fade)));
+        }
+
+        if (opacity <= 0.005) {
           el.style.visibility = "hidden";
+          el.style.pointerEvents = "none";
         } else {
           el.style.visibility = "visible";
+          el.style.pointerEvents = "auto";
         }
 
-        // Apply 3D matrix transform with vertical centering (-50%) preserved!
+        el.style.opacity = opacity.toFixed(3);
+        // Apply 3D matrix transform with vertical centering (-50%) preserved
         el.style.transform = `translate3d(${distFromCenter}px, -50%, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
         el.style.zIndex = `${Math.round(100 - Math.abs(normDist) * 50)}`;
-
-        // When card is near the center, show full color; otherwise subtle grayscale
-        const img = el.querySelector("img");
-        if (img) {
-          if (Math.abs(normDist) < 0.28) {
-            img.style.filter = "grayscale(0%)";
-          } else {
-            img.style.filter = "grayscale(95%)";
-          }
-        }
       });
 
       animId = requestAnimationFrame(render);
@@ -257,7 +262,7 @@ export default function HorizontalNewsReel() {
     return () => cancelAnimationFrame(animId);
   }, [metrics, maxOffset, totalCards]);
 
-  // Smooth wheel listener: bounded scroll, slides cards left-to-right
+  // Smooth wheel listener: bounded scroll from leftmost card to rightmost card
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
@@ -266,13 +271,12 @@ export default function HorizontalNewsReel() {
       e.preventDefault();
       const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
       const stride = metrics.cardWidth + metrics.gap;
-      const limit = (totalCards - 1) * stride;
+      const limit = Math.max(0, (totalCards - metrics.visibleCount) * stride);
 
-      // Scrolling down advances cards from left to right!
-      // Clamped strictly between 0 and limit (NO unlimited scroll)
+      // Advances smoothly between 0 (leftmost) and limit (rightmost)
       targetOffsetRef.current = Math.max(
         0,
-        Math.min(limit, targetOffsetRef.current + delta * 1.5)
+        Math.min(limit, targetOffsetRef.current + delta * 1.25)
       );
     };
 
@@ -291,10 +295,11 @@ export default function HorizontalNewsReel() {
     if (!isDraggingRef.current) return;
     const diff = e.clientX - dragStartPosRef.current;
     const stride = metrics.cardWidth + metrics.gap;
-    const limit = (totalCards - 1) * stride;
+    const limit = Math.max(0, (totalCards - metrics.visibleCount) * stride);
+    // Dragging left (diff < 0) advances towards rightmost card
     targetOffsetRef.current = Math.max(
       0,
-      Math.min(limit, dragStartOffsetRef.current + diff * 1.6)
+      Math.min(limit, dragStartOffsetRef.current - diff * 1.3)
     );
   };
 
@@ -304,7 +309,9 @@ export default function HorizontalNewsReel() {
 
   const scrollToCard = (index: number) => {
     const stride = metrics.cardWidth + metrics.gap;
-    targetOffsetRef.current = index * stride;
+    const limit = Math.max(0, (totalCards - metrics.visibleCount) * stride);
+    const target = (index / (totalCards - 1)) * limit;
+    targetOffsetRef.current = Math.max(0, Math.min(limit, target));
   };
 
   return (

@@ -69,11 +69,11 @@ export default function Header({
             }}
           />
         )}
-        <div className="min-h-[80px] sm:min-h-[96px] md:min-h-[112px] py-2 sm:py-3 w-full px-4 sm:px-6 md:px-16 flex items-center justify-between">
+        <div className="min-h-[64px] sm:min-h-[80px] md:min-h-[112px] py-1.5 sm:py-2.5 md:py-3 w-full px-4 sm:px-6 md:px-16 flex items-center justify-between">
           {/* Studio Logo Only */}
           <div className="flex items-center">
-            <Link href="/" className="flex items-center group py-1" aria-label="Home">
-              <ArqnthLogo className="h-16 sm:h-20 md:h-28 w-auto" />
+            <Link href="/" className="flex items-center group py-0.5 sm:py-1" aria-label="Home">
+              <ArqnthLogo className="h-10 sm:h-14 md:h-24 lg:h-28 w-auto" />
             </Link>
           </div>
 

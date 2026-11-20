@@ -145,7 +145,7 @@ export default function HomeExperience() {
 
           {/* Centered Interactive 3D Brand Logo Monolith (Persistent Three.js WebGL canvas) */}
           <div className="absolute inset-0 z-20 flex items-center justify-center p-4 select-none pointer-events-none">
-            <div className="pointer-events-auto w-full max-w-[24rem] sm:max-w-[28rem] md:max-w-[32rem] lg:max-w-[36rem] h-[65vh] sm:h-[70vh] md:h-[75vh] flex items-center justify-center">
+            <div className="pointer-events-auto w-full max-w-[16rem] sm:max-w-[22rem] md:max-w-[30rem] lg:max-w-[36rem] h-[48vh] sm:h-[60vh] md:h-[75vh] flex items-center justify-center">
               <Logo3D
                 className="w-full h-full"
                 onEnterStudio={handleOpenStudio}

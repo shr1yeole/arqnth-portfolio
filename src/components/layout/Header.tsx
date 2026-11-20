@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { User, Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import ArqnthLogo from "@/components/ui/ArqnthLogo";
 
 interface HeaderProps {
@@ -107,16 +107,6 @@ export default function Header({
               })}
             </nav>
 
-            {/* Admin Access Button */}
-            <Link
-              href="/admin"
-              title="Studio Admin Portal"
-              aria-label="Admin Portal"
-              className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white hover:bg-graphite transition-colors duration-200"
-            >
-              <User size={18} />
-            </Link>
-
             {/* Mobile Menu Toggle Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -172,14 +162,6 @@ export default function Header({
               <span>New Delhi Atelier</span>
               <span>28.6139° N, 77.2090° E</span>
             </div>
-            <Link
-              href="/admin"
-              onClick={() => setMobileMenuOpen(false)}
-              className="inline-flex items-center gap-2 font-label-caps text-label-caps uppercase tracking-widest text-primary pt-2"
-            >
-              <span>Atelier Management Login</span>
-              <ArrowUpRight size={14} />
-            </Link>
           </div>
         </div>
       )}

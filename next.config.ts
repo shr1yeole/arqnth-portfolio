@@ -22,6 +22,18 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async rewrites() {
+    return [
+      {
+        source: "/arqnth-admin60200",
+        destination: "/admin",
+      },
+      {
+        source: "/arqnth-admin60200/:path*",
+        destination: "/admin/:path*",
+      },
+    ];
+  },
 };
 
 export default nextConfig;

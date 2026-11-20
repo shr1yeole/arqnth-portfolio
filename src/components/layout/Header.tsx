@@ -56,8 +56,6 @@ export default function Header({
         className={`fixed top-0 left-0 right-0 w-full z-40 transition-all duration-300 ${
           scrolled && !alwaysTransparent
             ? "bg-background/95 backdrop-blur-sm border-b border-border-hairline shadow-none"
-            : pathname === "/projects"
-            ? "bg-gradient-to-b from-white/95 via-white/70 to-transparent backdrop-blur-[1px]"
             : "bg-transparent border-b border-transparent"
         }`}
       >

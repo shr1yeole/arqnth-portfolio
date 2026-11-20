@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useRef, useEffect } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 
@@ -151,28 +151,60 @@ export const LATEST_NEWS_DATA: NewsItem[] = [
 ];
 
 export default function HorizontalNewsReel() {
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  // Smooth wheel-driven horizontal scroll (converts vertical mouse wheel delta into horizontal scroll)
+  useEffect(() => {
+    const el = scrollContainerRef.current;
+    if (!el) return;
+
+    const handleWheel = (e: WheelEvent) => {
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (Math.abs(delta) > 5) {
+        e.preventDefault();
+        el.scrollBy({
+          left: delta * 1.6,
+          behavior: "smooth",
+        });
+      }
+    };
+
+    el.addEventListener("wheel", handleWheel, { passive: false });
+    return () => el.removeEventListener("wheel", handleWheel);
+  }, []);
+
   return (
-    <section className="w-full">
-      {/* 5-Column Vertical Cards Grid: No horizontal scroll, vertically commanding cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 lg:gap-6">
+    <div className="w-full px-6 md:px-12 lg:px-16 overflow-hidden select-none">
+      {/* Horizontal Scrolling Track of Tall Vertical Cards */}
+      {/* On desktop (xl/2xl): exactly 5 cards visible across the screen at a time */}
+      <div
+        ref={scrollContainerRef}
+        className="flex items-stretch gap-5 lg:gap-6 overflow-x-auto no-scrollbar py-2"
+        style={{
+          scrollbarWidth: "none",
+          msOverflowStyle: "none",
+          scrollSnapType: "x proximity",
+        }}
+      >
         {LATEST_NEWS_DATA.map((item) => (
           <article
             key={item.id}
-            className="group relative flex flex-col justify-between w-full h-[620px] md:h-[660px] lg:h-[700px] rounded-2xl bg-white border border-neutral-200/90 shadow-sm hover:shadow-xl hover:border-black/35 transition-all duration-300 overflow-hidden"
+            className="group relative flex-shrink-0 flex flex-col justify-between w-[80vw] sm:w-[46vw] md:w-[31vw] lg:w-[23vw] xl:w-[calc((100%-4*1.5rem)/5)] h-[72vh] min-h-[580px] max-h-[740px] rounded-3xl bg-white border border-neutral-200/90 shadow-sm hover:shadow-2xl hover:border-black/35 transition-all duration-300 overflow-hidden"
+            style={{ scrollSnapAlign: "start" }}
           >
-            {/* Card Top: Large Architectural Image */}
+            {/* Card Top: Tall Architectural Image */}
             <div className="relative w-full h-[52%] overflow-hidden bg-neutral-100 flex-shrink-0">
               <Image
                 src={item.image}
                 alt={item.title}
                 fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
+                sizes="(max-width: 640px) 80vw, (max-width: 1024px) 35vw, 20vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent opacity-75" />
 
-              {/* Top Floating Badge: Publication Name */}
-              <div className="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-md px-3.5 py-1 rounded-full border border-black/10 flex items-center gap-1.5 shadow-sm">
+              {/* Top Floating Badge: Publication Source */}
+              <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-black/10 flex items-center gap-1.5 shadow-sm">
                 <span className="w-1.5 h-1.5 rounded-full bg-black inline-block" />
                 <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-black">
                   {item.source}
@@ -180,16 +212,16 @@ export default function HorizontalNewsReel() {
               </div>
 
               {/* Bottom Overlay Info: Index & Category */}
-              <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-white text-[11px] font-mono uppercase tracking-wider">
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-[11px] font-mono uppercase tracking-wider">
                 <span className="opacity-90">{item.category}</span>
                 <span className="font-bold">{item.indexStr}</span>
               </div>
             </div>
 
-            {/* Card Body: Editorial Content */}
+            {/* Card Body: Editorial Metadata & Narrative */}
             <div className="flex-1 p-5 md:p-6 flex flex-col justify-between">
               <div>
-                {/* Date & Domain */}
+                {/* Date & Citation Domain */}
                 <div className="flex items-center justify-between font-mono text-[11px] text-neutral-400 uppercase tracking-widest mb-3">
                   <span>{item.date}</span>
                   <span className="text-neutral-500 font-medium">{item.sourceUrlName}</span>
@@ -212,7 +244,7 @@ export default function HorizontalNewsReel() {
                   href={item.redirectUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3 px-4 rounded-xl border border-black/15 bg-neutral-50 hover:bg-black hover:text-white text-black transition-all duration-200 flex items-center justify-between text-xs font-mono uppercase tracking-wider font-semibold group/btn shadow-xs"
+                  className="w-full py-3 px-4 rounded-2xl border border-black/15 bg-neutral-50 hover:bg-black hover:text-white text-black transition-all duration-200 flex items-center justify-between text-xs font-mono uppercase tracking-wider font-semibold group/btn shadow-xs"
                   aria-label={`Read article on ${item.source}`}
                 >
                   <span className="truncate pr-2">Read on {item.source}</span>
@@ -223,6 +255,6 @@ export default function HorizontalNewsReel() {
           </article>
         ))}
       </div>
-    </section>
+    </div>
   );
 }

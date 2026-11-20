@@ -10,11 +10,11 @@ export const metadata: Metadata = {
 
 export default function NewsPage() {
   return (
-    <main className="w-full min-h-screen bg-white px-6 md:px-12 lg:px-16 pt-32 md:pt-36 pb-24">
+    <main className="w-full h-screen overflow-hidden bg-white flex flex-col justify-end pb-8 md:pb-12">
       {/* Pristine Header with Active NEWS Label */}
       <Header alwaysTransparent={true} />
 
-      {/* Vertical News Cards Grid (5-Columns on Desktop, Vertically Bigger, No Horizontal Scroll) */}
+      {/* Horizontal Scroll Track of Tall Vertical Cards (5 Visible at a time) */}
       <HorizontalNewsReel />
     </main>
   );

@@ -173,10 +173,10 @@ export default function StudioContent() {
         }
       } else {
         // MOBILE & TABLET (< 1024px): Zero-overlap spotlight layout
-        // Image keeps the SAME size (DOES NOT shrink) and moves a bit up on the screen (y: -140),
-        // so the card text below it has generous room and will never overlap.
+        // Image keeps the SAME size (DOES NOT shrink) and moves further up on the screen (y: -175),
+        // with suitable, comfortable space between the image and the text card below it.
         const mobileScale = 1.35;
-        const targetPortraitY = clamped === 0 ? 0 : -140;
+        const targetPortraitY = clamped === 0 ? 0 : -175;
         const targetCaptionY = clamped === 0 ? 82 : -45;
 
         if (portraitRef.current) {
@@ -210,7 +210,7 @@ export default function StudioContent() {
           if (!ref.current) return;
           if (clamped === index) {
             gsap.to(ref.current, {
-              y: 110,
+              y: 85,
               x: 0,
               opacity: 1,
               scale: 1,
@@ -220,7 +220,7 @@ export default function StudioContent() {
             });
           } else {
             gsap.to(ref.current, {
-              y: 130,
+              y: 110,
               x: 0,
               opacity: 0,
               scale: 0.95,

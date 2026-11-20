@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 
@@ -151,48 +151,172 @@ export const LATEST_NEWS_DATA: NewsItem[] = [
 ];
 
 export default function HorizontalNewsReel() {
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const cardElementsRef = useRef<(HTMLElement | null)[]>([]);
 
-  // Smooth wheel-driven horizontal scroll (converts vertical mouse wheel delta into horizontal scroll)
-  useEffect(() => {
-    const el = scrollContainerRef.current;
-    if (!el) return;
+  // Smooth inertial scroll offset
+  const offsetRef = useRef(0);
+  const targetOffsetRef = useRef(0);
+  const isDraggingRef = useRef(false);
+  const dragStartPosRef = useRef(0);
+  const dragStartOffsetRef = useRef(0);
 
-    const handleWheel = (e: WheelEvent) => {
-      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      if (Math.abs(delta) > 5) {
-        e.preventDefault();
-        el.scrollBy({
-          left: delta * 1.6,
-          behavior: "smooth",
-        });
-      }
-    };
+  // Layout parameters
+  const [metrics, setMetrics] = useState({
+    cardWidth: 300,
+    gap: 24,
+    containerWidth: 1400,
+  });
 
-    el.addEventListener("wheel", handleWheel, { passive: false });
-    return () => el.removeEventListener("wheel", handleWheel);
+  const updateMetrics = useCallback(() => {
+    if (!containerRef.current) return;
+    const cw = containerRef.current.clientWidth || 1400;
+    const gap = cw < 768 ? 16 : 24;
+
+    // Determine how many cards should fit across the screen
+    // On desktop: exactly 5 cards fit across the screen
+    let visibleCount = 5;
+    if (cw < 640) visibleCount = 1.25;
+    else if (cw < 1024) visibleCount = 2.6;
+    else if (cw < 1280) visibleCount = 3.8;
+
+    const cardWidth = (cw - (visibleCount - 1) * gap) / visibleCount;
+    setMetrics({ cardWidth, gap, containerWidth: cw });
   }, []);
 
+  useEffect(() => {
+    updateMetrics();
+    window.addEventListener("resize", updateMetrics);
+    return () => window.removeEventListener("resize", updateMetrics);
+  }, [updateMetrics]);
+
+  // Main animation render loop: calculates each card's 3D curved perspective & position
+  useEffect(() => {
+    let animId: number;
+    const totalCards = LATEST_NEWS_DATA.length;
+
+    const render = () => {
+      // Smooth lerp towards target offset (buttery damping)
+      offsetRef.current += (targetOffsetRef.current - offsetRef.current) * 0.085;
+
+      const { cardWidth, gap, containerWidth } = metrics;
+      const stride = cardWidth + gap;
+      const totalSpan = totalCards * stride;
+      const centerX = containerWidth / 2;
+
+      cardElementsRef.current.forEach((el, i) => {
+        if (!el) return;
+
+        // Base position with current scroll offset
+        // Cards slide in from left and slide out to the right
+        const rawX = i * stride + offsetRef.current;
+
+        // Wrap around smoothly across totalSpan
+        let normalizedX = ((rawX % totalSpan) + totalSpan) % totalSpan;
+        // Center around the middle of the viewport
+        if (normalizedX > totalSpan / 2) {
+          normalizedX -= totalSpan;
+        }
+
+        // Distance from dead center
+        const distFromCenter = normalizedX;
+        const normDist = distFromCenter / (containerWidth / 2); // -1 (left edge) to +1 (right edge)
+
+        // 3D Bending towards the screen:
+        // Cards on the left (normDist < 0) rotate positively (facing inward towards screen center)
+        // Cards on the right (normDist > 0) rotate negatively (facing inward towards screen center)
+        const rotateY = -normDist * 22; // Inward curved bowl / amphitheater angle
+        const translateZ = -Math.pow(Math.abs(normDist), 1.6) * 110; // Recedes at the edges, closest in center
+        const scale = Math.max(0.88, 1 - Math.abs(normDist) * 0.12);
+
+        // Hide cards that are completely off screen to save GPU cycles
+        const isOffscreen = Math.abs(normDist) > 1.8;
+        if (isOffscreen) {
+          el.style.visibility = "hidden";
+          return;
+        } else {
+          el.style.visibility = "visible";
+        }
+
+        // Apply 3D matrix transform
+        el.style.transform = `translate3d(${distFromCenter}px, 0, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
+        el.style.zIndex = `${Math.round(100 - Math.abs(normDist) * 50)}`;
+      });
+
+      animId = requestAnimationFrame(render);
+    };
+
+    animId = requestAnimationFrame(render);
+    return () => cancelAnimationFrame(animId);
+  }, [metrics]);
+
+  // Mouse wheel listener: scrolls cards so they slide in from left and exit to the right
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const handleWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      // Scrolling down (delta > 0) increases offset => moves cards from LEFT to RIGHT!
+      targetOffsetRef.current += delta * 1.5;
+    };
+
+    container.addEventListener("wheel", handleWheel, { passive: false });
+    return () => container.removeEventListener("wheel", handleWheel);
+  }, []);
+
+  // Touch and pointer drag listeners
+  const onPointerDown = (e: React.PointerEvent) => {
+    isDraggingRef.current = true;
+    dragStartPosRef.current = e.clientX;
+    dragStartOffsetRef.current = targetOffsetRef.current;
+  };
+
+  const onPointerMove = (e: React.PointerEvent) => {
+    if (!isDraggingRef.current) return;
+    const diff = e.clientX - dragStartPosRef.current;
+    targetOffsetRef.current = dragStartOffsetRef.current + diff * 1.8;
+  };
+
+  const onPointerUp = () => {
+    isDraggingRef.current = false;
+  };
+
   return (
-    <div className="w-full px-6 md:px-12 lg:px-16 overflow-hidden select-none">
-      {/* Horizontal Scrolling Track of Tall Vertical Cards */}
-      {/* On desktop (xl/2xl): exactly 5 cards visible across the screen at a time */}
+    <div
+      ref={containerRef}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={onPointerUp}
+      onPointerCancel={onPointerUp}
+      className="relative w-full h-[74vh] min-h-[580px] max-h-[740px] overflow-hidden select-none cursor-grab active:cursor-grabbing"
+      style={{
+        perspective: "1400px",
+        perspectiveOrigin: "50% 50%",
+      }}
+    >
+      {/* 3D Scene Container */}
       <div
-        ref={scrollContainerRef}
-        className="flex items-stretch gap-5 lg:gap-6 overflow-x-auto no-scrollbar py-2"
+        className="absolute inset-0 w-full h-full flex items-center justify-center pointer-events-none"
         style={{
-          scrollbarWidth: "none",
-          msOverflowStyle: "none",
-          scrollSnapType: "x proximity",
+          transformStyle: "preserve-3d",
         }}
       >
-        {LATEST_NEWS_DATA.map((item) => (
+        {LATEST_NEWS_DATA.map((item, i) => (
           <article
             key={item.id}
-            className="group relative flex-shrink-0 flex flex-col justify-between w-[80vw] sm:w-[46vw] md:w-[31vw] lg:w-[23vw] xl:w-[calc((100%-4*1.5rem)/5)] h-[72vh] min-h-[580px] max-h-[740px] rounded-3xl bg-white border border-neutral-200/90 shadow-sm hover:shadow-2xl hover:border-black/35 transition-all duration-300 overflow-hidden"
-            style={{ scrollSnapAlign: "start" }}
+            ref={(el) => {
+              cardElementsRef.current[i] = el;
+            }}
+            style={{
+              width: `${metrics.cardWidth}px`,
+              transformStyle: "preserve-3d",
+              willChange: "transform",
+            }}
+            className="group absolute top-1/2 -translate-y-1/2 flex flex-col justify-between h-[72vh] min-h-[560px] max-h-[710px] rounded-3xl bg-white border border-neutral-200/90 shadow-lg hover:shadow-2xl hover:border-black/35 transition-shadow duration-300 overflow-hidden pointer-events-auto"
           >
-            {/* Card Top: Tall Architectural Image */}
+            {/* Card Top: Tall Architectural Image (Black & White by default, colorful on hover) */}
             <div className="relative w-full h-[52%] overflow-hidden bg-neutral-100 flex-shrink-0">
               <Image
                 src={item.image}
@@ -200,6 +324,7 @@ export default function HorizontalNewsReel() {
                 fill
                 sizes="(max-width: 640px) 80vw, (max-width: 1024px) 35vw, 20vw"
                 className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700 ease-out group-hover:scale-105"
+                draggable={false}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent opacity-75 group-hover:opacity-40 transition-opacity duration-700" />
 
@@ -218,10 +343,10 @@ export default function HorizontalNewsReel() {
               </div>
             </div>
 
-            {/* Card Body: Editorial Metadata & Narrative */}
+            {/* Card Body: Editorial Content */}
             <div className="flex-1 p-5 md:p-6 flex flex-col justify-between">
               <div>
-                {/* Date & Citation Domain */}
+                {/* Date & Domain */}
                 <div className="flex items-center justify-between font-mono text-[11px] text-neutral-400 uppercase tracking-widest mb-3">
                   <span>{item.date}</span>
                   <span className="text-neutral-500 font-medium">{item.sourceUrlName}</span>

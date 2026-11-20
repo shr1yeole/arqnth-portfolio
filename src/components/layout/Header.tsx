@@ -59,6 +59,16 @@ export default function Header({
             : "bg-transparent border-b border-transparent"
         }`}
       >
+        {/* Ultra-smooth feathered white gradient for Projects page */}
+        {pathname === "/projects" && (
+          <div
+            className="absolute inset-0 -bottom-10 md:-bottom-16 pointer-events-none -z-10"
+            style={{
+              background:
+                "linear-gradient(to bottom, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.90) 22%, rgba(255, 255, 255, 0.76) 42%, rgba(255, 255, 255, 0.54) 60%, rgba(255, 255, 255, 0.32) 75%, rgba(255, 255, 255, 0.14) 87%, rgba(255, 255, 255, 0.03) 95%, rgba(255, 255, 255, 0) 100%)",
+            }}
+          />
+        )}
         <div className="min-h-[96px] md:min-h-[112px] py-3 w-full px-6 md:px-16 flex items-center justify-between">
           {/* Studio Logo Only */}
           <div className="flex items-center">

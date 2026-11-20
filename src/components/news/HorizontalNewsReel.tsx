@@ -203,8 +203,13 @@ export default function HorizontalNewsReel() {
     let animId: number;
 
     const render = () => {
-      // Snappy, faster lerp animation towards target offset
-      offsetRef.current += (targetOffsetRef.current - offsetRef.current) * 0.135;
+      // Snappy lerp that settles immediately without trailing drift
+      const diff = targetOffsetRef.current - offsetRef.current;
+      if (Math.abs(diff) < 0.6) {
+        offsetRef.current = targetOffsetRef.current;
+      } else {
+        offsetRef.current += diff * 0.18;
+      }
 
       const currentOffset = offsetRef.current;
       const { containerWidth } = metrics;
@@ -262,26 +267,60 @@ export default function HorizontalNewsReel() {
     return () => cancelAnimationFrame(animId);
   }, [metrics, maxOffset, totalCards]);
 
-  // Smooth wheel listener: fast & responsive scroll
+  // Wheel listener: cleanly switches to next/previous card with debounce, no endless scrolling drift
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
+    let lastScrollTime = 0;
+    let accumulatedDelta = 0;
+    let resetTimer: ReturnType<typeof setTimeout> | null = null;
+
     const handleWheel = (e: WheelEvent) => {
       e.preventDefault();
+      const now = Date.now();
       const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      const stride = metrics.cardWidth + metrics.gap;
-      const limit = (totalCards - 1) * stride;
 
-      // Fast, snappy wheel response between Card 01 in center and Card 10 in center
-      targetOffsetRef.current = Math.max(
-        0,
-        Math.min(limit, targetOffsetRef.current + delta * 1.55)
-      );
+      // Ignore micro noise
+      if (Math.abs(delta) < 4) return;
+
+      accumulatedDelta += delta;
+
+      // Debounce window to ignore trailing inertial momentum ticks
+      if (now - lastScrollTime < 280) {
+        return;
+      }
+
+      const threshold = 18;
+      if (Math.abs(accumulatedDelta) >= threshold) {
+        lastScrollTime = now;
+        const stride = metrics.cardWidth + metrics.gap;
+
+        // Current base card index from current position
+        const currentBase = Math.round(offsetRef.current / stride);
+        let nextTarget = currentBase;
+
+        if (accumulatedDelta > 0) {
+          nextTarget = Math.min(totalCards - 1, currentBase + 1);
+        } else {
+          nextTarget = Math.max(0, currentBase - 1);
+        }
+
+        accumulatedDelta = 0;
+        targetOffsetRef.current = nextTarget * stride;
+      }
+
+      if (resetTimer) clearTimeout(resetTimer);
+      resetTimer = setTimeout(() => {
+        accumulatedDelta = 0;
+      }, 150);
     };
 
     container.addEventListener("wheel", handleWheel, { passive: false });
-    return () => container.removeEventListener("wheel", handleWheel);
+    return () => {
+      container.removeEventListener("wheel", handleWheel);
+      if (resetTimer) clearTimeout(resetTimer);
+    };
   }, [metrics, totalCards]);
 
   // Pointer drag listeners (fast & responsive)
@@ -296,15 +335,23 @@ export default function HorizontalNewsReel() {
     const diff = e.clientX - dragStartPosRef.current;
     const stride = metrics.cardWidth + metrics.gap;
     const limit = (totalCards - 1) * stride;
-    // Dragging left (diff < 0) advances towards end card
+    // Direct 1:1 tactile drag tracking
     targetOffsetRef.current = Math.max(
       0,
-      Math.min(limit, dragStartOffsetRef.current - diff * 1.45)
+      Math.min(limit, dragStartOffsetRef.current - diff)
     );
   };
 
   const onPointerUp = () => {
+    if (!isDraggingRef.current) return;
     isDraggingRef.current = false;
+    const stride = metrics.cardWidth + metrics.gap;
+    // Snap cleanly to nearest card upon drag release
+    const nearestIndex = Math.max(
+      0,
+      Math.min(totalCards - 1, Math.round(targetOffsetRef.current / stride))
+    );
+    targetOffsetRef.current = nearestIndex * stride;
   };
 
   const scrollToCard = (index: number) => {

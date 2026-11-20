@@ -195,35 +195,35 @@ export default function HorizontalNewsReel() {
 
   const totalCards = LATEST_NEWS_DATA.length;
   const currentStride = metrics.cardWidth + metrics.gap;
-  // Bounded scroll: starts with Card 01 at the left and stops when Card 10 is at the right
-  const maxOffset = Math.max(0, (totalCards - metrics.visibleCount) * currentStride);
+  // Bounded scroll: start card (01) comes till center, and end card (10) comes till center
+  const maxOffset = (totalCards - 1) * currentStride;
 
   // Animation Loop: 3D curved arc & calculates active centered card
   useEffect(() => {
     let animId: number;
 
     const render = () => {
-      // Smooth lerp damping towards target offset (buttery glide)
-      offsetRef.current += (targetOffsetRef.current - offsetRef.current) * 0.085;
+      // Snappy, faster lerp animation towards target offset
+      offsetRef.current += (targetOffsetRef.current - offsetRef.current) * 0.135;
 
       const currentOffset = offsetRef.current;
-      const { containerWidth, visibleCount } = metrics;
+      const { containerWidth } = metrics;
       const stride = metrics.cardWidth + metrics.gap;
-      const halfSpan = (visibleCount - 1) / 2;
 
-      // Active index for progress navigation (0 to totalCards - 1)
-      const progress = maxOffset > 0 ? currentOffset / maxOffset : 0;
-      const currentActive = Math.round(progress * (totalCards - 1));
-      const clampedActive = Math.max(0, Math.min(totalCards - 1, currentActive));
-      setActiveIndex((prev) => (prev !== clampedActive ? clampedActive : prev));
+      // Active index currently in the center of the screen
+      const currentActive = Math.max(
+        0,
+        Math.min(totalCards - 1, Math.round(currentOffset / stride))
+      );
+      setActiveIndex((prev) => (prev !== currentActive ? currentActive : prev));
 
       cardElementsRef.current.forEach((el, i) => {
         if (!el) return;
 
         // Position:
-        // At offset = 0, Card 0 is at -halfSpan * stride (starts from left most card)
-        // At offset = maxOffset, Card (totalCards - 1) is at +halfSpan * stride (stops at right most card)
-        const distFromCenter = (i - halfSpan) * stride - currentOffset;
+        // At offset = 0: Card 0 is in the EXACT center (distFromCenter = 0)
+        // At offset = maxOffset: Card (totalCards - 1) is in the EXACT center (distFromCenter = 0)
+        const distFromCenter = i * stride - currentOffset;
         const normDist = distFromCenter / (containerWidth / 2); // -1 (left edge) to +1 (right edge)
 
         // 3D Bending towards the screen:
@@ -262,7 +262,7 @@ export default function HorizontalNewsReel() {
     return () => cancelAnimationFrame(animId);
   }, [metrics, maxOffset, totalCards]);
 
-  // Smooth wheel listener: bounded scroll from leftmost card to rightmost card
+  // Smooth wheel listener: fast & responsive scroll
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
@@ -271,12 +271,12 @@ export default function HorizontalNewsReel() {
       e.preventDefault();
       const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
       const stride = metrics.cardWidth + metrics.gap;
-      const limit = Math.max(0, (totalCards - metrics.visibleCount) * stride);
+      const limit = (totalCards - 1) * stride;
 
-      // Advances smoothly between 0 (leftmost) and limit (rightmost)
+      // Fast, snappy wheel response between Card 01 in center and Card 10 in center
       targetOffsetRef.current = Math.max(
         0,
-        Math.min(limit, targetOffsetRef.current + delta * 1.25)
+        Math.min(limit, targetOffsetRef.current + delta * 1.55)
       );
     };
 
@@ -284,7 +284,7 @@ export default function HorizontalNewsReel() {
     return () => container.removeEventListener("wheel", handleWheel);
   }, [metrics, totalCards]);
 
-  // Pointer drag listeners (strictly bounded)
+  // Pointer drag listeners (fast & responsive)
   const onPointerDown = (e: React.PointerEvent) => {
     isDraggingRef.current = true;
     dragStartPosRef.current = e.clientX;
@@ -295,11 +295,11 @@ export default function HorizontalNewsReel() {
     if (!isDraggingRef.current) return;
     const diff = e.clientX - dragStartPosRef.current;
     const stride = metrics.cardWidth + metrics.gap;
-    const limit = Math.max(0, (totalCards - metrics.visibleCount) * stride);
-    // Dragging left (diff < 0) advances towards rightmost card
+    const limit = (totalCards - 1) * stride;
+    // Dragging left (diff < 0) advances towards end card
     targetOffsetRef.current = Math.max(
       0,
-      Math.min(limit, dragStartOffsetRef.current - diff * 1.3)
+      Math.min(limit, dragStartOffsetRef.current - diff * 1.45)
     );
   };
 
@@ -309,21 +309,19 @@ export default function HorizontalNewsReel() {
 
   const scrollToCard = (index: number) => {
     const stride = metrics.cardWidth + metrics.gap;
-    const limit = Math.max(0, (totalCards - metrics.visibleCount) * stride);
-    const target = (index / (totalCards - 1)) * limit;
-    targetOffsetRef.current = Math.max(0, Math.min(limit, target));
+    targetOffsetRef.current = index * stride;
   };
 
   return (
     <div className="w-full flex flex-col justify-center items-center select-none">
-      {/* 1. 3D BENT HORIZONTAL CARDS TRACK (Perfect Center Staging) */}
+      {/* 1. 3D BENT HORIZONTAL CARDS TRACK (Vertically fitted to screen height) */}
       <div
         ref={containerRef}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        className="relative w-full h-[58vh] sm:h-[60vh] md:h-[62vh] min-h-[460px] max-h-[580px] overflow-visible cursor-grab active:cursor-grabbing flex items-center justify-center"
+        className="relative w-full h-[calc(100dvh-170px)] min-h-[420px] max-h-[740px] overflow-visible cursor-grab active:cursor-grabbing flex items-center justify-center"
         style={{
           perspective: "1400px",
           perspectiveOrigin: "50% 50%",
@@ -347,14 +345,14 @@ export default function HorizontalNewsReel() {
                 transformStyle: "preserve-3d",
                 willChange: "transform",
               }}
-              className={`group absolute flex flex-col justify-between h-[54vh] sm:h-[56vh] md:h-[58vh] min-h-[430px] max-h-[550px] rounded-2xl md:rounded-3xl bg-white border border-neutral-200/90 shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden pointer-events-auto cursor-pointer ${
+              className={`group absolute flex flex-col justify-between h-[calc(100dvh-180px)] min-h-[410px] max-h-[720px] rounded-2xl md:rounded-3xl bg-white border border-neutral-200/90 shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden pointer-events-auto cursor-pointer ${
                 i === activeIndex
                   ? "border-black/40 shadow-2xl ring-1 ring-black/10"
                   : "opacity-90 hover:opacity-100"
               }`}
             >
               {/* Card Top: One Large Architectural Photo */}
-              <div className="relative w-full h-[48%] overflow-hidden bg-neutral-100 flex-shrink-0">
+              <div className="relative w-full h-[50%] md:h-[52%] overflow-hidden bg-neutral-100 flex-shrink-0">
                 <Image
                   src={item.image}
                   alt={item.title}
@@ -385,7 +383,7 @@ export default function HorizontalNewsReel() {
               </div>
 
               {/* Card Bottom: News Information Included Inside the Card Below the Image */}
-              <div className="flex-1 p-4 sm:p-5 flex flex-col justify-between bg-white">
+              <div className="flex-1 p-4 sm:p-5 md:p-6 flex flex-col justify-between bg-white min-h-0">
                 <div>
                   {/* Date & Domain Citation */}
                   <div className="flex items-center justify-between font-mono text-[10px] sm:text-[11px] text-neutral-400 uppercase tracking-widest mb-1.5">
@@ -394,12 +392,12 @@ export default function HorizontalNewsReel() {
                   </div>
 
                   {/* Article Headline Title */}
-                  <h2 className="font-display text-xs sm:text-sm md:text-[15px] font-bold uppercase tracking-tight text-black leading-snug group-hover:text-neutral-700 transition-colors line-clamp-2 sm:line-clamp-3">
+                  <h2 className="font-display text-sm md:text-base font-bold uppercase tracking-tight text-black leading-snug group-hover:text-neutral-700 transition-colors line-clamp-2 md:line-clamp-3">
                     {item.title}
                   </h2>
 
                   {/* Architectural Narrative Excerpt */}
-                  <p className="font-body text-[11px] sm:text-xs text-neutral-600 line-clamp-2 sm:line-clamp-3 leading-relaxed mt-1.5">
+                  <p className="font-body text-xs md:text-[13px] text-neutral-600 line-clamp-2 md:line-clamp-3 leading-relaxed mt-1.5">
                     {item.excerpt}
                   </p>
                 </div>
@@ -410,7 +408,7 @@ export default function HorizontalNewsReel() {
                     href={item.redirectUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-2 px-3 sm:py-2.5 sm:px-3.5 rounded-xl border border-black/15 bg-neutral-50 hover:bg-black hover:text-white text-black transition-all duration-200 flex items-center justify-between text-[10px] sm:text-xs font-mono uppercase tracking-wider font-semibold group/btn shadow-xs"
+                    className="w-full py-2 sm:py-2.5 px-3 sm:px-3.5 rounded-xl border border-black/15 bg-neutral-50 hover:bg-black hover:text-white text-black transition-all duration-200 flex items-center justify-between text-[11px] sm:text-xs font-mono uppercase tracking-wider font-semibold group/btn shadow-xs"
                     aria-label={`Read article on ${item.source}`}
                   >
                     <span className="truncate pr-2">Read on {item.source}</span>

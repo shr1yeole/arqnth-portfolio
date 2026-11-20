@@ -224,9 +224,9 @@ export default function HorizontalNewsReel() {
 
         // 3D Bending towards the screen:
         // Left cards tilt inward right, right cards tilt inward left
-        const rotateY = -normDist * 22; // Inward curved bowl / arc
-        const translateZ = -Math.pow(Math.abs(normDist), 1.6) * 110;
-        const scale = Math.max(0.86, 1.04 - Math.abs(normDist) * 0.14);
+        const rotateY = -normDist * 20; // Inward curved bowl / arc
+        const translateZ = -Math.pow(Math.abs(normDist), 1.6) * 100;
+        const scale = Math.max(0.88, 1.02 - Math.abs(normDist) * 0.12);
 
         const isOffscreen = Math.abs(normDist) > 1.6;
         if (isOffscreen) {
@@ -235,8 +235,8 @@ export default function HorizontalNewsReel() {
           el.style.visibility = "visible";
         }
 
-        // Apply 3D matrix transform
-        el.style.transform = `translate3d(${distFromCenter}px, 0, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
+        // Apply 3D matrix transform with vertical centering (-50%) preserved!
+        el.style.transform = `translate3d(${distFromCenter}px, -50%, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
         el.style.zIndex = `${Math.round(100 - Math.abs(normDist) * 50)}`;
 
         // When card is near the center, show full color; otherwise subtle grayscale
@@ -308,22 +308,22 @@ export default function HorizontalNewsReel() {
   };
 
   return (
-    <div className="w-full h-full flex flex-col justify-center items-center select-none">
-      {/* 1. 3D BENT HORIZONTAL CARDS TRACK */}
+    <div className="w-full flex flex-col justify-center items-center select-none">
+      {/* 1. 3D BENT HORIZONTAL CARDS TRACK (Perfect Center Staging) */}
       <div
         ref={containerRef}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        className="relative w-full h-[72vh] sm:h-[74vh] md:h-[76vh] min-h-[560px] max-h-[740px] overflow-hidden cursor-grab active:cursor-grabbing"
+        className="relative w-full h-[58vh] sm:h-[60vh] md:h-[62vh] min-h-[460px] max-h-[580px] overflow-visible cursor-grab active:cursor-grabbing flex items-center justify-center"
         style={{
           perspective: "1400px",
           perspectiveOrigin: "50% 50%",
         }}
       >
         <div
-          className="absolute inset-0 w-full h-full flex items-center justify-center pointer-events-none"
+          className="absolute inset-0 w-full h-full pointer-events-none"
           style={{ transformStyle: "preserve-3d" }}
         >
           {LATEST_NEWS_DATA.map((item, i) => (
@@ -335,10 +335,12 @@ export default function HorizontalNewsReel() {
               onClick={() => scrollToCard(i)}
               style={{
                 width: `${metrics.cardWidth}px`,
+                left: `calc(50% - ${metrics.cardWidth / 2}px)`,
+                top: "50%",
                 transformStyle: "preserve-3d",
                 willChange: "transform",
               }}
-              className={`group absolute top-1/2 -translate-y-1/2 flex flex-col justify-between h-[70vh] sm:h-[72vh] md:h-[74vh] min-h-[540px] max-h-[710px] rounded-3xl bg-white border border-neutral-200/90 shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden pointer-events-auto cursor-pointer ${
+              className={`group absolute flex flex-col justify-between h-[54vh] sm:h-[56vh] md:h-[58vh] min-h-[430px] max-h-[550px] rounded-2xl md:rounded-3xl bg-white border border-neutral-200/90 shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden pointer-events-auto cursor-pointer ${
                 i === activeIndex
                   ? "border-black/40 shadow-2xl ring-1 ring-black/10"
                   : "opacity-90 hover:opacity-100"
@@ -357,51 +359,51 @@ export default function HorizontalNewsReel() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent opacity-75 group-hover:opacity-40 transition-opacity duration-700" />
 
                 {/* Floating Publication Source Pill */}
-                <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-black/10 flex items-center gap-1.5 shadow-sm">
+                <div className="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full border border-black/10 flex items-center gap-1.5 shadow-sm">
                   <span className="w-1.5 h-1.5 rounded-full bg-black inline-block" />
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-black">
+                  <span className="font-mono text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-black">
                     {item.source}
                   </span>
                 </div>
 
                 {/* Floating Index Counter */}
-                <div className="absolute top-4 right-4 bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/20 text-white font-mono text-[10px] font-bold">
+                <div className="absolute top-3.5 right-3.5 bg-black/40 backdrop-blur-md px-2.5 py-0.5 rounded-full border border-white/20 text-white font-mono text-[9px] sm:text-[10px] font-bold">
                   {item.indexStr}
                 </div>
 
                 {/* Bottom Overlay Category */}
-                <div className="absolute bottom-3 left-4 right-4 text-white text-[11px] font-mono uppercase tracking-wider opacity-90">
+                <div className="absolute bottom-2.5 left-3.5 right-3.5 text-white text-[10px] sm:text-[11px] font-mono uppercase tracking-wider opacity-90 truncate">
                   {item.category}
                 </div>
               </div>
 
               {/* Card Bottom: News Information Included Inside the Card Below the Image */}
-              <div className="flex-1 p-5 md:p-6 flex flex-col justify-between bg-white">
+              <div className="flex-1 p-4 sm:p-5 flex flex-col justify-between bg-white">
                 <div>
                   {/* Date & Domain Citation */}
-                  <div className="flex items-center justify-between font-mono text-[11px] text-neutral-400 uppercase tracking-widest mb-2.5">
+                  <div className="flex items-center justify-between font-mono text-[10px] sm:text-[11px] text-neutral-400 uppercase tracking-widest mb-1.5">
                     <span>{item.date}</span>
                     <span className="text-neutral-500 font-medium">{item.sourceUrlName}</span>
                   </div>
 
                   {/* Article Headline Title */}
-                  <h2 className="font-display text-base md:text-[17px] font-bold uppercase tracking-tight text-black leading-snug group-hover:text-neutral-700 transition-colors line-clamp-3">
+                  <h2 className="font-display text-xs sm:text-sm md:text-[15px] font-bold uppercase tracking-tight text-black leading-snug group-hover:text-neutral-700 transition-colors line-clamp-2 sm:line-clamp-3">
                     {item.title}
                   </h2>
 
                   {/* Architectural Narrative Excerpt */}
-                  <p className="font-body text-xs text-neutral-600 line-clamp-3 leading-relaxed mt-2.5">
+                  <p className="font-body text-[11px] sm:text-xs text-neutral-600 line-clamp-2 sm:line-clamp-3 leading-relaxed mt-1.5">
                     {item.excerpt}
                   </p>
                 </div>
 
                 {/* Card Action: Direct External Redirect Button */}
-                <div className="pt-3 border-t border-neutral-100 mt-3">
+                <div className="pt-2.5 border-t border-neutral-100 mt-2">
                   <a
                     href={item.redirectUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-2.5 px-3.5 rounded-xl border border-black/15 bg-neutral-50 hover:bg-black hover:text-white text-black transition-all duration-200 flex items-center justify-between text-xs font-mono uppercase tracking-wider font-semibold group/btn shadow-xs"
+                    className="w-full py-2 px-3 sm:py-2.5 sm:px-3.5 rounded-xl border border-black/15 bg-neutral-50 hover:bg-black hover:text-white text-black transition-all duration-200 flex items-center justify-between text-[10px] sm:text-xs font-mono uppercase tracking-wider font-semibold group/btn shadow-xs"
                     aria-label={`Read article on ${item.source}`}
                   >
                     <span className="truncate pr-2">Read on {item.source}</span>
@@ -415,7 +417,7 @@ export default function HorizontalNewsReel() {
       </div>
 
       {/* 2. Bounded Progress Navigation (Dashes in the center showing position from 01 to 10) */}
-      <div className="flex items-center gap-2 pt-4 pb-2 z-10">
+      <div className="flex items-center justify-center gap-2 pt-4 pb-1 z-10">
         {LATEST_NEWS_DATA.map((item, idx) => (
           <button
             key={item.id}

@@ -10,12 +10,14 @@ export const metadata: Metadata = {
 
 export default function NewsPage() {
   return (
-    <main className="w-full h-screen overflow-hidden bg-white flex flex-col justify-between pt-24 md:pt-28 pb-4 sm:pb-6">
+    <main className="relative w-full h-screen overflow-hidden bg-white flex flex-col justify-center items-center">
       {/* Pristine Header with Active NEWS Label */}
       <Header alwaysTransparent={true} />
 
       {/* 3D Curved Horizontal News Reel with Bounded Scroll & Centered Info */}
-      <HorizontalNewsReel />
+      <div className="w-full flex-1 flex flex-col items-center justify-center pt-20 md:pt-24 pb-4 sm:pb-6 overflow-hidden">
+        <HorizontalNewsReel />
+      </div>
     </main>
   );
 }

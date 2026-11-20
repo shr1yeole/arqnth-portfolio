@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
+import { flushSync } from "react-dom";
 import Image from "next/image";
 import { ArrowUpRight, X, Share2, Images } from "lucide-react";
 import gsap from "gsap";
@@ -138,6 +139,7 @@ export default function HorizontalProjectsGallery() {
   const [displayedProject, setDisplayedProject] = useState(PROJECTS_DATA[0]);
   const [displayedNumber, setDisplayedNumber] = useState(PROJECTS_DATA[0].indexStr);
   const [isAnimating, setIsAnimating] = useState(false);
+  const isAnimatingRef = useRef(false);
   const [modalOpen, setModalOpen] = useState(false);
 
   // Initial queue of 8 cards with stable sequential uids
@@ -165,12 +167,13 @@ export default function HorizontalProjectsGallery() {
 
   // Advance smoothly to next project
   const advanceToNext = useCallback(() => {
-    if (isAnimating || modalOpen) return;
+    if (isAnimatingRef.current || modalOpen) return;
     const currentIdx = activeIndex;
     const nextIdx = (currentIdx + 1) % PROJECTS_DATA.length;
     const nextProject = PROJECTS_DATA[nextIdx];
 
     setIsAnimating(true);
+    isAnimatingRef.current = true;
 
     const track = cardsTrackRef.current;
     if (!track || track.children.length === 0) {
@@ -178,6 +181,7 @@ export default function HorizontalProjectsGallery() {
       setDisplayedProject(nextProject);
       setDisplayedNumber(nextProject.indexStr);
       setIsAnimating(false);
+      isAnimatingRef.current = false;
       return;
     }
 
@@ -192,42 +196,44 @@ export default function HorizontalProjectsGallery() {
 
     const tl = gsap.timeline({
       onComplete: () => {
-        // Update active index
-        setActiveIndex(nextIdx);
-        setDisplayedProject(nextProject);
-        setDisplayedNumber(nextProject.indexStr);
+        // Synchronously update React state and reset transforms to avoid 1-frame snap
+        flushSync(() => {
+          setActiveIndex(nextIdx);
+          setDisplayedProject(nextProject);
+          setDisplayedNumber(nextProject.indexStr);
 
-        // Reset all card transforms synchronously before state re-render
-        gsap.set(card0, { x: 0, scale: 1, opacity: 1, filter: "none" });
-        gsap.set(otherCards, { x: 0 });
-
-        // Update cardQueue: drop first card, push next wrapped project to the end
-        setCardQueue((prev) => {
-          const nextQueueProjectIdx =
-            (prev[prev.length - 1].projectIndex + 1) % PROJECTS_DATA.length;
-          uidCounter.current += 1;
-          const newCard: QueueCard = {
-            uid: uidCounter.current,
-            projectIndex: nextQueueProjectIdx,
-            project: PROJECTS_DATA[nextQueueProjectIdx],
-          };
-          return [...prev.slice(1), newCard];
+          // Update cardQueue: drop first card, push next wrapped project to the end
+          setCardQueue((prev) => {
+            const nextQueueProjectIdx =
+              (prev[prev.length - 1].projectIndex + 1) % PROJECTS_DATA.length;
+            uidCounter.current += 1;
+            const newCard: QueueCard = {
+              uid: uidCounter.current,
+              projectIndex: nextQueueProjectIdx,
+              project: PROJECTS_DATA[nextQueueProjectIdx],
+            };
+            return [...prev.slice(1), newCard];
+          });
         });
 
+        // Reset card transforms cleanly once new queue items are in the DOM
+        gsap.set(card0, { clearProps: "all" });
+        gsap.set(otherCards, { clearProps: "transform" });
+
         setIsAnimating(false);
+        isAnimatingRef.current = false;
       },
     });
 
-    // 1. Left card slides to the left, slightly scales, and blurs/fades out
+    // 1. Left card slides to the left, slightly scales, and fades out cleanly (GPU accelerated)
     tl.to(
       card0,
       {
-        x: -170,
-        scale: 1.1,
+        x: -160,
+        scale: 1.05,
         opacity: 0,
-        filter: "blur(20px)",
-        duration: 0.8,
-        ease: "power3.out",
+        duration: 0.65,
+        ease: "power2.out",
       },
       0
     );
@@ -237,26 +243,24 @@ export default function HorizontalProjectsGallery() {
       otherCards,
       {
         x: shiftDistance,
-        duration: 0.8,
-        ease: "power3.out",
+        duration: 0.65,
+        ease: "power2.out",
       },
       0
     );
 
-    // 3. Incoming background layer smoothly takes over the screen (ZERO reloads)
+    // 3. Incoming background layer smoothly takes over the screen (pure opacity + scale, ZERO expensive GPU blur recalculations)
     if (incomingBg) {
       tl.fromTo(
         incomingBg,
         {
           opacity: 0,
-          scale: 1.06,
-          filter: "blur(12px) brightness(0.85)",
+          scale: 1.05,
         },
         {
           opacity: 1,
           scale: 1.02,
-          filter: "blur(0px) brightness(0.85)",
-          duration: 0.85,
+          duration: 0.7,
           ease: "power2.out",
         },
         0
@@ -269,10 +273,11 @@ export default function HorizontalProjectsGallery() {
         currentBg,
         {
           opacity: 0,
-          duration: 0.7,
+          scale: 1.0,
+          duration: 0.6,
           ease: "power2.inOut",
         },
-        0.15
+        0.08
       );
     }
 
@@ -354,18 +359,18 @@ export default function HorizontalProjectsGallery() {
     let lastWheelTime = 0;
     const handleWheel = (e: WheelEvent) => {
       const now = Date.now();
-      if (now - lastWheelTime < 650 || isAnimating || modalOpen) return;
+      if (now - lastWheelTime < 700 || isAnimatingRef.current || modalOpen) return;
 
       const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      if (Math.abs(delta) > 25) {
+      if (Math.abs(delta) > 20) {
         lastWheelTime = now;
         advanceToNext();
       }
     };
 
-    window.addEventListener("wheel", handleWheel, { passive: true });
+    window.addEventListener("wheel", handleWheel, { passive: false });
     return () => window.removeEventListener("wheel", handleWheel);
-  }, [advanceToNext, isAnimating, modalOpen]);
+  }, [advanceToNext, modalOpen]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -460,39 +465,43 @@ export default function HorizontalProjectsGallery() {
             <div
               key={uid}
               onClick={() => handleCardClick(queueIdx)}
-              className="group relative flex-shrink-0 w-52 sm:w-60 md:w-64 lg:w-72 h-80 sm:h-96 md:h-[400px] rounded-3xl overflow-hidden cursor-pointer shadow-2xl transition-transform duration-300 ease-out hover:scale-[1.04] hover:-translate-y-2 border border-white/15 hover:border-white/40"
+              className="group relative flex-shrink-0 w-52 sm:w-60 md:w-64 lg:w-72 h-80 sm:h-96 md:h-[400px] rounded-3xl overflow-hidden cursor-pointer shadow-2xl border border-white/15 hover:border-white/40"
               style={{
                 boxShadow: "0 20px 40px rgba(0,0,0,0.6)",
+                willChange: "transform",
               }}
             >
-              {/* Card Image */}
-              <Image
-                src={project.image}
-                alt={project.title}
-                fill
-                sizes="(max-width: 768px) 240px, 300px"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-              />
+              {/* Inner wrapper for hover lift that never fights GSAP transform */}
+              <div className="w-full h-full relative transition-transform duration-300 ease-out group-hover:scale-[1.03] group-hover:-translate-y-1">
+                {/* Card Image */}
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  fill
+                  sizes="(max-width: 768px) 240px, 300px"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
 
-              {/* Bottom Card Vignette */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+                {/* Bottom Card Vignette */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
 
-              {/* Card Details Overlay */}
-              <div className="absolute bottom-6 left-6 right-6 text-white pointer-events-none">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="w-4 h-[1.5px] bg-white/70" />
-                  <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-white/80 line-clamp-1">
-                    {project.location}
-                  </p>
+                {/* Card Details Overlay */}
+                <div className="absolute bottom-6 left-6 right-6 text-white pointer-events-none">
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="w-4 h-[1.5px] bg-white/70" />
+                    <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-white/80 line-clamp-1">
+                      {project.location}
+                    </p>
+                  </div>
+                  <h3 className="text-lg md:text-xl font-bold uppercase tracking-tight leading-snug line-clamp-2 font-display">
+                    {project.title}
+                  </h3>
                 </div>
-                <h3 className="text-lg md:text-xl font-bold uppercase tracking-tight leading-snug line-clamp-2 font-display">
-                  {project.title}
-                </h3>
-              </div>
 
-              {/* Hover Badge */}
-              <div className="absolute top-5 right-5 w-8 h-8 rounded-full bg-black/40 backdrop-blur-md border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <ArrowUpRight className="w-4 h-4 text-white" />
+                {/* Hover Badge */}
+                <div className="absolute top-5 right-5 w-8 h-8 rounded-full bg-black/40 backdrop-blur-md border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <ArrowUpRight className="w-4 h-4 text-white" />
+                </div>
               </div>
             </div>
           ))}

@@ -100,36 +100,27 @@ export default function StudioContent() {
 
   return (
     <div ref={containerRef} className="relative w-full min-h-screen bg-white">
-      {/* Stationary Header (Transparent at top, soft backdrop when scrolled) */}
+      {/* Stationary Header (Transparent at top, subtle backdrop on scroll) */}
       <Header transparentInitially={true} />
 
       <main className="w-full max-w-7xl mx-auto px-5 sm:px-8 md:px-16">
         {/* SECTION 01: First Screen — Single Portrait Left + About Text Right */}
         <section className="relative min-h-screen flex flex-col justify-center pt-24 sm:pt-28 md:pt-32 pb-16">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 md:gap-12 lg:gap-16 items-center">
-            {/* LEFT: Only One Image + Founder Name & Designation */}
+            {/* LEFT: Clean Founder Portrait Only (No text around photo, no border effects) */}
             <div
               ref={heroImageRef}
               className="md:col-span-5 flex flex-col items-center md:items-start"
             >
-              <div className="relative w-52 sm:w-64 md:w-full max-w-[330px] aspect-[902/1024] bg-white rounded-[28px] sm:rounded-[34px] overflow-hidden">
+              <div className="relative w-52 sm:w-64 md:w-full max-w-[330px] aspect-[902/1024] overflow-hidden">
                 <Image
-                  src="/images/founder-feathered.png"
+                  src="/images/founder.jpg"
                   alt="Nirupam Kadam — Founder & Principal Architect, ArqNTH Designs"
                   fill
                   priority
-                  className="object-contain filter drop-shadow-[0_16px_40px_rgba(0,0,0,0.08)]"
+                  className="object-cover"
                   sizes="(max-width: 768px) 256px, 330px"
                 />
-              </div>
-
-              <div className="mt-4 text-center md:text-left w-full max-w-[330px]">
-                <h1 className="font-headline text-base sm:text-lg tracking-wide text-neutral-900 font-medium">
-                  Nirupam Kadam
-                </h1>
-                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-neutral-500 mt-1">
-                  Founder &bull; Principal Architect
-                </p>
               </div>
             </div>
 

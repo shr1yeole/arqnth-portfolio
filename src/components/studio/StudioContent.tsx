@@ -103,23 +103,23 @@ export default function StudioContent() {
       {/* Stationary Header (Transparent at top, subtle backdrop on scroll) */}
       <Header transparentInitially={true} />
 
-      <main className="w-full max-w-7xl mx-auto px-5 sm:px-8 md:px-16">
-        {/* SECTION 01: First Screen — Single Portrait Left + About Text Right */}
+      <main className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 md:px-10 lg:px-14">
+        {/* SECTION 01: First Screen — Portrait Left + About Text Right */}
         <section className="relative min-h-screen flex flex-col justify-center pt-24 sm:pt-28 md:pt-32 pb-16">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 md:gap-12 lg:gap-16 items-center">
-            {/* LEFT: Clean Founder Portrait Only (No text around photo, no border effects) */}
+            {/* LEFT: Clean Portrait (Larger & shifted slightly left, no text or border effects) */}
             <div
               ref={heroImageRef}
               className="md:col-span-5 flex flex-col items-center md:items-start"
             >
-              <div className="relative w-52 sm:w-64 md:w-full max-w-[330px] aspect-[902/1024] overflow-hidden">
+              <div className="relative w-64 sm:w-72 md:w-full max-w-[400px] aspect-[902/1024] overflow-hidden">
                 <Image
                   src="/images/founder.jpg"
                   alt="Nirupam Kadam — Founder & Principal Architect, ArqNTH Designs"
                   fill
                   priority
                   className="object-cover"
-                  sizes="(max-width: 768px) 256px, 330px"
+                  sizes="(max-width: 768px) 288px, 400px"
                 />
               </div>
             </div>
@@ -153,7 +153,7 @@ export default function StudioContent() {
           </div>
         </section>
 
-        {/* SECTIONS 02, 03, 04: Vertical Scroll Exploration (Pure Editorial Text) */}
+        {/* SECTIONS 02, 03, 04: Vertical Scroll Exploration (Same Image Left + Chapter Text Right) */}
         <div className="divide-y divide-black/[0.07] pb-20 md:pb-28">
           {EXTRA_CHAPTERS.map((chapter, idx) => (
             <section
@@ -161,15 +161,24 @@ export default function StudioContent() {
               ref={(el) => {
                 sectionRefs.current[idx] = el;
               }}
-              className="py-16 sm:py-20 md:py-24 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-12 lg:gap-16 items-baseline"
+              className="py-16 sm:py-20 md:py-24 grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 md:gap-12 lg:gap-16 items-center"
             >
-              <div className="md:col-span-5">
-                <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] font-medium text-neutral-500 block">
-                  {chapter.number}. {chapter.label}
-                </span>
+              <div className="md:col-span-5 flex flex-col items-center md:items-start">
+                <div className="relative w-64 sm:w-72 md:w-full max-w-[400px] aspect-[902/1024] overflow-hidden">
+                  <Image
+                    src="/images/founder.jpg"
+                    alt={`ArqNTH Designs — ${chapter.label}`}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 288px, 400px"
+                  />
+                </div>
               </div>
 
               <div className="md:col-span-7">
+                <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] font-medium text-neutral-500 block mb-3">
+                  {chapter.number}. {chapter.label}
+                </span>
                 <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-normal text-charcoal tracking-tight mb-4">
                   {chapter.title}
                 </h2>

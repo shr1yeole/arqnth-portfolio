@@ -4,7 +4,7 @@ import { useState, useEffect, useRef, useCallback, memo } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { gsap } from "gsap";
-import Logo3D from "@/components/home/Logo3D";
+import ArqnthLogo from "@/components/ui/ArqnthLogo";
 import StudioContent from "@/components/studio/StudioContent";
 
 interface SlideData {
@@ -143,12 +143,22 @@ export default function HomeExperience() {
           {/* Isolated Background Slideshow (prevents re-rendering the 3D logo on slide transition) */}
           <SplashBackground />
 
-          {/* Centered Interactive 3D Brand Logo Monolith (Persistent Three.js WebGL canvas) */}
-          <div className="absolute inset-0 z-20 flex items-center justify-center select-none pointer-events-auto">
-            <Logo3D
-              className="w-full h-full"
-              onEnterStudio={handleOpenStudio}
-            />
+          {/* Centered Original Brand Logo */}
+          <div className="absolute inset-0 z-20 flex items-center justify-center p-6 select-none pointer-events-none">
+            <div className="drop-shadow-[0_12px_36px_rgba(0,0,0,0.45)] transition-transform duration-700">
+              <ArqnthLogo
+                className="h-44 sm:h-56 md:h-64 lg:h-72 w-auto max-h-[60vh]"
+                invert={false}
+              />
+            </div>
+          </div>
+
+          {/* Interactive Guidance Micro-badge */}
+          <div className="absolute bottom-8 sm:bottom-12 left-1/2 -translate-x-1/2 z-30 pointer-events-none whitespace-nowrap text-center">
+            <div className="inline-flex items-center gap-2 font-mono text-[9px] md:text-[11px] uppercase tracking-[0.24em] text-white/90 bg-black/60 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/15 shadow-xl">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span>Click to enter</span>
+            </div>
           </div>
         </div>
       </div>

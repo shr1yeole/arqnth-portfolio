@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import ArqnthLogo from "@/components/ui/ArqnthLogo";
-import Logo3D from "@/components/home/Logo3D";
 
 interface SlideData {
   title: string;
@@ -88,13 +87,21 @@ export default function SplashScreen() {
           </div>
         ))}
 
-        {/* Centered Interactive 3D Brand Logo Monolith */}
-        <div className="absolute inset-0 z-20 flex items-center justify-center p-4 select-none pointer-events-none">
-          <div className="pointer-events-auto w-full max-w-[24rem] sm:max-w-[28rem] md:max-w-[32rem] lg:max-w-[36rem] h-[65vh] sm:h-[70vh] md:h-[75vh] flex items-center justify-center">
-            <Logo3D
-              className="w-full h-full"
-              onEnterStudio={handleScreenClick}
+        {/* Centered Original Brand Logo */}
+        <div className="absolute inset-0 z-20 flex items-center justify-center p-6 select-none pointer-events-none">
+          <div className="drop-shadow-[0_12px_36px_rgba(0,0,0,0.45)]">
+            <ArqnthLogo
+              className="h-44 sm:h-56 md:h-64 lg:h-72 w-auto max-h-[60vh]"
+              invert={false}
             />
+          </div>
+        </div>
+
+        {/* Interactive Guidance Micro-badge */}
+        <div className="absolute bottom-8 sm:bottom-12 left-1/2 -translate-x-1/2 z-30 pointer-events-none whitespace-nowrap text-center">
+          <div className="inline-flex items-center gap-2 font-mono text-[9px] md:text-[11px] uppercase tracking-[0.24em] text-white/90 bg-black/60 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/15 shadow-xl">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span>Click to enter</span>
           </div>
         </div>
       </div>

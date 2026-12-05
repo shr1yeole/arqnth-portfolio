@@ -99,10 +99,9 @@ export default function SplashScreen() {
 
         {/* Interactive Guidance Micro-prompt */}
         <div className="absolute bottom-8 sm:bottom-12 left-1/2 -translate-x-1/2 z-30 pointer-events-none whitespace-nowrap text-center">
-          <div className="inline-flex items-center gap-2 font-mono text-[10px] md:text-xs uppercase tracking-[0.26em] text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span>Click to enter</span>
-          </div>
+          <span className="font-mono text-sm sm:text-base md:text-lg font-medium uppercase tracking-[0.26em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
+            Click to enter
+          </span>
         </div>
       </div>
     </div>

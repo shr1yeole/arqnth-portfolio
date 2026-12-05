@@ -279,15 +279,14 @@ export default function HomeExperience() {
             </div>
           </div>
 
-          {/* Interactive Guidance Micro-badge */}
+          {/* Interactive Guidance Micro-prompt */}
           <div
             ref={enterBadgeRef}
             className="absolute bottom-8 sm:bottom-12 left-1/2 -translate-x-1/2 z-30 pointer-events-none whitespace-nowrap text-center opacity-0"
           >
-            <div className="inline-flex items-center gap-2 font-mono text-[9px] md:text-[11px] uppercase tracking-[0.24em] text-white/90 bg-black/60 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/15 shadow-xl">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Click to enter</span>
-            </div>
+            <span className="font-mono text-sm sm:text-base md:text-lg font-medium uppercase tracking-[0.26em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
+              Click to enter
+            </span>
           </div>
         </div>
       </div>

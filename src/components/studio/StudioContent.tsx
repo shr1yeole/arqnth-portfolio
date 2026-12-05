@@ -93,7 +93,7 @@ export default function StudioContent() {
       {/* Stationary Header (Transparent at top, subtle backdrop on scroll) */}
       <Header transparentInitially={true} />
 
-      <main className="w-full px-4 sm:px-6 md:px-6 lg:px-8 pt-24 sm:pt-28 md:pt-32 pb-12 md:pb-16">
+      <main className="w-full px-4 sm:px-6 md:px-6 lg:px-8 pt-28 sm:pt-32 md:pt-40 lg:pt-44 pb-12 md:pb-16">
         <div className="space-y-10 sm:space-y-12 md:space-y-14">
           {/* SECTION 01: Portrait Left + About Text Top-Aligned Right */}
           <section>
@@ -103,7 +103,7 @@ export default function StudioContent() {
                 ref={heroImageRef}
                 className="md:col-span-5 flex flex-col items-center md:items-start"
               >
-                <div className="relative w-64 sm:w-72 md:w-full max-w-[400px] aspect-[902/1024] overflow-hidden">
+                <div className="relative w-64 sm:w-72 md:w-full max-w-[400px] aspect-[902/1024] overflow-hidden md:ml-[20px]">
                   <Image
                     src="/images/founder.jpg"
                     alt="Nirupam Kadam — Founder & Principal Architect, ArqNTH Designs"
@@ -143,7 +143,7 @@ export default function StudioContent() {
               className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 md:gap-12 lg:gap-16 items-start"
             >
               <div className="md:col-span-5 flex flex-col items-center md:items-start">
-                <div className="relative w-64 sm:w-72 md:w-full max-w-[400px] aspect-[902/1024] overflow-hidden">
+                <div className="relative w-64 sm:w-72 md:w-full max-w-[400px] aspect-[902/1024] overflow-hidden md:ml-[20px]">
                   <Image
                     src="/images/founder.jpg"
                     alt={`ArqNTH Designs — ${chapter.label}`}

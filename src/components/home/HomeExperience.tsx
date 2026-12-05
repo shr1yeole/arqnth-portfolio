@@ -116,10 +116,10 @@ export default function HomeExperience() {
 
       const introTl = gsap.timeline();
 
-      // Subtle welcome settle on the white canvas before transitioning
+      // Subtle welcome settle on the white canvas, then hold briefly before transitioning
       introTl.to(centerLogo, {
         scale: 1,
-        duration: 0.65,
+        duration: 0.75,
         ease: "power2.out",
       });
 
@@ -134,7 +134,7 @@ export default function HomeExperience() {
             duration: 1.35,
             ease: "power3.inOut",
           },
-          "+=0.25"
+          "+=1.35"
         )
         .to(
           whiteBg,

@@ -78,6 +78,109 @@ export default function HomeExperience() {
 
   const splashRef = useRef<HTMLDivElement>(null);
   const splashInnerRef = useRef<HTMLDivElement>(null);
+  const slideshowWrapRef = useRef<HTMLDivElement>(null);
+  const whiteBgRef = useRef<HTMLDivElement>(null);
+  const centerLogoRef = useRef<HTMLDivElement>(null);
+  const targetLogoRef = useRef<HTMLDivElement>(null);
+  const enterBadgeRef = useRef<HTMLDivElement>(null);
+
+  // Automatic opening welcome sequence (no scroll or click required):
+  // 1. Display ArqNTH logo centered on pure white background
+  // 2. Simultaneously glide logo smoothly to top-left corner & dissolve white background into project slideshow
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const centerLogo = centerLogoRef.current;
+      const targetLogo = targetLogoRef.current;
+      const whiteBg = whiteBgRef.current;
+      const slideshowWrap = slideshowWrapRef.current;
+      const enterBadge = enterBadgeRef.current;
+
+      if (!centerLogo || !targetLogo || !whiteBg) return;
+
+      // Measure exact positions so the centered logo lands pixel-perfectly in the top-left corner
+      const startRect = centerLogo.getBoundingClientRect();
+      const targetRect = targetLogo.getBoundingClientRect();
+
+      const deltaX =
+        targetRect.left + targetRect.width / 2 - (startRect.left + startRect.width / 2);
+      const deltaY =
+        targetRect.top + targetRect.height / 2 - (startRect.top + startRect.height / 2);
+      const targetScale = startRect.height > 0 ? targetRect.height / startRect.height : 0.35;
+
+      // Initial state: logo gently settled on pure white background, badge hidden
+      gsap.set(centerLogo, { opacity: 1, scale: 0.95, x: 0, y: 0 });
+      gsap.set(targetLogo, { opacity: 0 });
+      gsap.set(whiteBg, { opacity: 1 });
+      if (slideshowWrap) gsap.set(slideshowWrap, { scale: 1.06 });
+      if (enterBadge) gsap.set(enterBadge, { opacity: 0, y: 10 });
+
+      const introTl = gsap.timeline();
+
+      // Subtle welcome settle on the white canvas before transitioning
+      introTl.to(centerLogo, {
+        scale: 1,
+        duration: 0.65,
+        ease: "power2.out",
+      });
+
+      // Synchronized transition: logo shifts to top-left + white background reveals slideshow together
+      introTl
+        .to(
+          centerLogo,
+          {
+            x: deltaX,
+            y: deltaY,
+            scale: targetScale,
+            duration: 1.35,
+            ease: "power3.inOut",
+          },
+          "+=0.25"
+        )
+        .to(
+          whiteBg,
+          {
+            opacity: 0,
+            duration: 1.35,
+            ease: "power2.inOut",
+          },
+          "<"
+        );
+
+      if (slideshowWrap) {
+        introTl.to(
+          slideshowWrap,
+          {
+            scale: 1,
+            duration: 1.5,
+            ease: "power2.out",
+          },
+          "<"
+        );
+      }
+
+      // Seamlessly hand off to the responsive top-left layout slot once landed
+      introTl.call(() => {
+        gsap.set(targetLogo, { opacity: 1 });
+        gsap.set(centerLogo, { opacity: 0 });
+      });
+
+      // Gentle fade-in of the "Click to enter" prompt
+      if (enterBadge) {
+        introTl.to(
+          enterBadge,
+          {
+            opacity: 0.9,
+            y: 0,
+            duration: 0.6,
+            ease: "power2.out",
+          },
+          "-=0.35"
+        );
+      }
+    }, splashRef);
+
+    return () => ctx.revert();
+  }, []);
 
   // When splash is clicked, slide up curtain smoothly to reveal the pure white Studio page
   const handleOpenStudio = useCallback(() => {
@@ -140,12 +243,35 @@ export default function HomeExperience() {
         }}
       >
         <div ref={splashInnerRef} className="absolute inset-0 w-full h-full will-change-transform">
-          {/* Isolated Background Slideshow (prevents re-rendering the 3D logo on slide transition) */}
-          <SplashBackground />
+          {/* Isolated Background Slideshow */}
+          <div ref={slideshowWrapRef} className="absolute inset-0 w-full h-full will-change-transform">
+            <SplashBackground />
+          </div>
 
-          {/* Centered Original Brand Logo */}
+          {/* Initial Pure White Opening Backdrop (Fades out automatically to reveal slideshow) */}
+          <div
+            ref={whiteBgRef}
+            className="absolute inset-0 z-10 bg-white pointer-events-none will-change-[opacity]"
+          />
+
+          {/* Top-Left Target Anchor (Matches Header logo slot pixel-for-pixel) */}
+          <div className="absolute top-0 left-0 right-0 z-20 pointer-events-none select-none">
+            <div className="min-h-[64px] sm:min-h-[80px] md:min-h-[112px] py-1.5 sm:py-2.5 md:py-3 w-full px-4 sm:px-6 md:px-16 flex items-center">
+              <div
+                ref={targetLogoRef}
+                className="py-0.5 sm:py-1 opacity-0 drop-shadow-[0_2px_12px_rgba(255,255,255,0.65)]"
+              >
+                <ArqnthLogo className="h-10 sm:h-14 md:h-24 lg:h-28 w-auto" invert={false} />
+              </div>
+            </div>
+          </div>
+
+          {/* Centered Original Brand Logo (Glides smoothly to top-left corner on load) */}
           <div className="absolute inset-0 z-20 flex items-center justify-center p-6 select-none pointer-events-none">
-            <div className="drop-shadow-[0_12px_36px_rgba(0,0,0,0.45)] transition-transform duration-700">
+            <div
+              ref={centerLogoRef}
+              className="will-change-transform drop-shadow-[0_10px_28px_rgba(0,0,0,0.08)]"
+            >
               <ArqnthLogo
                 className="h-44 sm:h-56 md:h-64 lg:h-72 w-auto max-h-[60vh]"
                 invert={false}
@@ -154,7 +280,10 @@ export default function HomeExperience() {
           </div>
 
           {/* Interactive Guidance Micro-badge */}
-          <div className="absolute bottom-8 sm:bottom-12 left-1/2 -translate-x-1/2 z-30 pointer-events-none whitespace-nowrap text-center">
+          <div
+            ref={enterBadgeRef}
+            className="absolute bottom-8 sm:bottom-12 left-1/2 -translate-x-1/2 z-30 pointer-events-none whitespace-nowrap text-center opacity-0"
+          >
             <div className="inline-flex items-center gap-2 font-mono text-[9px] md:text-[11px] uppercase tracking-[0.24em] text-white/90 bg-black/60 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/15 shadow-xl">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span>Click to enter</span>

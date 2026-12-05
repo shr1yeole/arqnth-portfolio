@@ -226,7 +226,7 @@ export default function HomeExperience() {
   }, [isAnimating, router]);
 
   return (
-    <div className="relative w-full min-h-screen bg-white overflow-hidden">
+    <div className="relative w-full min-h-screen bg-white overflow-x-hidden">
       {/* 1. CINEMATIC FULL-SCREEN SPLASH CURTAIN (WITH 4 PROJECT RENDERS & INTERACTIVE 3D LOGO) */}
       <div
         ref={splashRef}

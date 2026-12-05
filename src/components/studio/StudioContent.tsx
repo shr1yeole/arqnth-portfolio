@@ -101,9 +101,9 @@ export default function StudioContent() {
               {/* LEFT: Clean Portrait */}
               <div
                 ref={heroImageRef}
-                className="md:col-span-5 flex flex-col items-center md:items-start"
+                className="md:col-span-5 flex flex-col items-center md:items-start md:pl-[40px] lg:pl-[100px]"
               >
-                <div className="relative w-64 sm:w-72 md:w-full max-w-[400px] aspect-[902/1024] overflow-hidden md:ml-[20px]">
+                <div className="relative w-64 sm:w-72 md:w-full max-w-[400px] aspect-[902/1024] overflow-hidden">
                   <Image
                     src="/images/founder.jpg"
                     alt="Nirupam Kadam — Founder & Principal Architect, ArqNTH Designs"
@@ -142,8 +142,8 @@ export default function StudioContent() {
               }}
               className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 md:gap-12 lg:gap-16 items-start"
             >
-              <div className="md:col-span-5 flex flex-col items-center md:items-start">
-                <div className="relative w-64 sm:w-72 md:w-full max-w-[400px] aspect-[902/1024] overflow-hidden md:ml-[20px]">
+              <div className="md:col-span-5 flex flex-col items-center md:items-start md:pl-[40px] lg:pl-[100px]">
+                <div className="relative w-64 sm:w-72 md:w-full max-w-[400px] aspect-[902/1024] overflow-hidden">
                   <Image
                     src="/images/founder.jpg"
                     alt={`ArqNTH Designs — ${chapter.label}`}

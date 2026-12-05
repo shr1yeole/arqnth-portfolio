@@ -93,11 +93,11 @@ export default function StudioContent() {
       {/* Stationary Header (Transparent at top, subtle backdrop on scroll) */}
       <Header transparentInitially={true} />
 
-      <main className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 md:px-10 lg:px-14 pt-24 sm:pt-28 md:pt-32 pb-12 md:pb-16">
-        <div className="divide-y divide-black/[0.07]">
-          {/* SECTION 01: Portrait Left + About Text Right */}
-          <section className="pb-8 sm:pb-10 md:pb-12">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 md:gap-12 lg:gap-16 items-center">
+      <main className="w-full px-4 sm:px-6 md:px-6 lg:px-8 pt-24 sm:pt-28 md:pt-32 pb-12 md:pb-16">
+        <div className="space-y-10 sm:space-y-12 md:space-y-14">
+          {/* SECTION 01: Portrait Left + About Text Top-Aligned Right */}
+          <section>
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 md:gap-12 lg:gap-16 items-start">
               {/* LEFT: Clean Portrait */}
               <div
                 ref={heroImageRef}
@@ -120,7 +120,7 @@ export default function StudioContent() {
                 <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] font-medium text-neutral-500 block mb-3">
                   01. About the Studio
                 </span>
-                <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-normal text-charcoal tracking-tight mb-4">
+                <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-normal text-charcoal tracking-tight mb-6 sm:mb-7 md:mb-8">
                   Architecture Beyond Boundaries
                 </h2>
                 <p className="font-body text-sm sm:text-base md:text-[17px] text-on-surface-variant font-light leading-relaxed max-w-2xl">
@@ -133,14 +133,14 @@ export default function StudioContent() {
             </div>
           </section>
 
-          {/* SECTIONS 02, 03, 04: Compact Vertical Rhythm */}
+          {/* SECTIONS 02, 03, 04: Compact Vertical Rhythm Without Hairlines */}
           {EXTRA_CHAPTERS.map((chapter, idx) => (
             <section
               key={chapter.number}
               ref={(el) => {
                 sectionRefs.current[idx] = el;
               }}
-              className="py-8 sm:py-10 md:py-12 grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 md:gap-12 lg:gap-16 items-center"
+              className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 md:gap-12 lg:gap-16 items-start"
             >
               <div className="md:col-span-5 flex flex-col items-center md:items-start">
                 <div className="relative w-64 sm:w-72 md:w-full max-w-[400px] aspect-[902/1024] overflow-hidden">
@@ -158,7 +158,7 @@ export default function StudioContent() {
                 <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] font-medium text-neutral-500 block mb-3">
                   {chapter.number}. {chapter.label}
                 </span>
-                <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-normal text-charcoal tracking-tight mb-4">
+                <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-normal text-charcoal tracking-tight mb-6 sm:mb-7 md:mb-8">
                   {chapter.title}
                 </h2>
                 <p className="font-body text-sm sm:text-base md:text-[17px] text-on-surface-variant font-light leading-relaxed max-w-2xl">

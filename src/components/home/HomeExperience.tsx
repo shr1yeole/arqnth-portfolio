@@ -53,8 +53,8 @@ const SplashBackground = memo(function SplashBackground() {
         <div
           key={slide.image}
           className={`absolute inset-0 w-full h-full transition-all duration-[1200ms] ease-out ${idx === currentSlide
-              ? "opacity-100 scale-105 z-10"
-              : "opacity-0 scale-100 z-0 pointer-events-none"
+            ? "opacity-100 scale-105 z-10"
+            : "opacity-0 scale-100 z-0 pointer-events-none"
             }`}
         >
           <Image

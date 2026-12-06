@@ -73,7 +73,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
           {/* LEFT (A): Project Name, Category, Date & Short Description */}
-          <div className="md:col-span-7 flex flex-col">
+          <div className="md:col-span-6 flex flex-col">
             <span className="font-label-caps text-label-caps uppercase tracking-[0.22em] text-muted block mb-2">
               {project.project_type} &bull; {project.year}
             </span>
@@ -96,16 +96,16 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </p>
           </div>
 
-          {/* RIGHT (B): Compact Featured Project Image */}
-          <div className="md:col-span-5 flex md:justify-end">
-            <div className="relative w-full max-w-sm md:max-w-md aspect-[16/10] bg-neutral-100 overflow-hidden">
+          {/* RIGHT (B): Featured Project Image */}
+          <div className="md:col-span-6 flex md:justify-end">
+            <div className="relative w-full max-w-xl aspect-[16/10] bg-neutral-100 overflow-hidden">
               <Image
                 src={project.cover_image}
                 alt={project.title}
                 fill
                 priority
                 className="object-cover"
-                sizes="(max-width: 768px) 100vw, 448px"
+                sizes="(max-width: 768px) 100vw, 576px"
               />
             </div>
           </div>

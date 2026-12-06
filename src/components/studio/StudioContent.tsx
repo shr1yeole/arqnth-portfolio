@@ -117,13 +117,13 @@ export default function StudioContent() {
 
               {/* RIGHT: First Text Set (01. About the Studio) */}
               <div ref={heroTextRef} className="md:col-span-7">
-                <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] font-medium text-neutral-500 block mb-3">
+                <span className="font-mono italic text-[11px] sm:text-xs uppercase tracking-[0.22em] font-normal text-neutral-500 block mb-3">
                   01. About the Studio
                 </span>
-                <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-normal text-charcoal tracking-tight mb-8 sm:mb-10 md:mb-12">
+                <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-8 sm:mb-10 md:mb-12">
                   Architecture Beyond Boundaries
                 </h2>
-                <p className="font-body text-sm sm:text-base md:text-[17px] text-on-surface-variant font-light leading-relaxed max-w-2xl">
+                <p className="font-body text-sm sm:text-base md:text-[17px] text-on-surface-variant font-normal leading-relaxed max-w-2xl">
                   ArqNTH Designs is an architecture and urban design practice founded by Nirupam Kadam.
                   The studio explores the relationship between the built environment, architecture,
                   landscape, infrastructure, and the city, creating thoughtful spaces that respond to
@@ -157,13 +157,13 @@ export default function StudioContent() {
               </div>
 
               <div className="md:col-span-7">
-                <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] font-medium text-neutral-500 block mb-3">
+                <span className="font-mono italic text-[11px] sm:text-xs uppercase tracking-[0.22em] font-normal text-neutral-500 block mb-3">
                   {chapter.number}. {chapter.label}
                 </span>
-                <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-normal text-charcoal tracking-tight mb-8 sm:mb-10 md:mb-12">
+                <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-bold text-charcoal tracking-tight mb-8 sm:mb-10 md:mb-12">
                   {chapter.title}
                 </h2>
-                <p className="font-body text-sm sm:text-base md:text-[17px] text-on-surface-variant font-light leading-relaxed max-w-2xl">
+                <p className="font-body text-sm sm:text-base md:text-[17px] text-on-surface-variant font-normal leading-relaxed max-w-2xl">
                   {chapter.body}
                 </p>
               </div>

@@ -18,10 +18,15 @@
     padding: 0;
     background-color: #f9f9f7;
     color: #1a1c1b;
-    font-family: var(--font-inter), sans-serif;
-    font-weight: 300;
+    font-family: var(--font-montserrat), sans-serif;
+    font-weight: 400;
     selection-background-color: #111111;
     selection-color: #ffffff;
+  }
+
+  h1, h2 {
+    font-family: var(--font-montserrat), sans-serif;
+    font-weight: 700;
   }
 
   ::selection {
@@ -94,7 +99,7 @@
   border-bottom: 1px solid #E5E5E5;
   border-radius: 0;
   padding: 0.75rem 0;
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-montserrat), sans-serif;
   font-size: 0.9375rem;
   color: #1a1c1b;
   transition: border-color 0.2s ease;

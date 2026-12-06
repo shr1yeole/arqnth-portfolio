@@ -403,7 +403,7 @@ export default function HorizontalProjectsGallery() {
       {/* 4. Bottom-Left Minimal Project Identity & Direct Detail Page Link */}
       <div className="absolute left-4 sm:left-8 md:left-16 bottom-16 sm:bottom-24 z-20 max-w-[calc(100vw-2rem)] sm:max-w-xl md:max-w-2xl pointer-events-auto">
         <div ref={textContentRef} className="flex flex-col">
-          <span className="text-[10px] sm:text-xs font-mono uppercase tracking-[0.18em] sm:tracking-[0.22em] text-white/85 mb-1.5 sm:mb-2">
+          <span className="text-[10px] sm:text-xs font-mono italic uppercase tracking-[0.18em] sm:tracking-[0.22em] text-white/85 mb-1.5 sm:mb-2">
             {displayedProject.location} &bull; {displayedProject.typology} &bull; {displayedProject.year}
           </span>
 

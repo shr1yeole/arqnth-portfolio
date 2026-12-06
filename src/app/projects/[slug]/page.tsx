@@ -74,15 +74,15 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
           {/* LEFT (A): Project Name, Category, Date & Short Description */}
           <div className="md:col-span-6 flex flex-col">
-            <span className="font-label-caps text-label-caps uppercase tracking-[0.22em] text-muted block mb-2">
+            <span className="font-label-caps italic text-label-caps uppercase tracking-[0.22em] text-muted block mb-2">
               {project.project_type} &bull; {project.year}
             </span>
 
-            <h1 className="font-headline text-3xl sm:text-4xl md:text-5xl font-normal text-charcoal tracking-tight mb-4">
+            <h1 className="font-headline text-3xl sm:text-4xl md:text-5xl font-bold text-charcoal tracking-tight mb-4">
               {project.title}
             </h1>
 
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-[0.18em] text-neutral-500 mb-6 pb-4 border-b border-border-hairline">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono italic text-[11px] uppercase tracking-[0.18em] text-neutral-500 mb-6 pb-4 border-b border-border-hairline">
               <span>{project.location}</span>
               {project.area && <span>&bull; {project.area}</span>}
             </div>
@@ -91,7 +91,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               {project.short_description}
             </p>
 
-            <p className="font-body text-xs sm:text-sm text-on-surface-variant font-light leading-relaxed">
+            <p className="font-body text-xs sm:text-sm text-on-surface-variant font-normal leading-relaxed">
               {project.description}
             </p>
           </div>
@@ -115,10 +115,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       {/* C: DRAWINGS & IMAGES SECTION */}
       <section className="w-full px-4 sm:px-6 md:px-16 py-10 sm:py-12 md:py-16 bg-white border-b border-border-hairline">
         <div className="mb-6 sm:mb-8">
-          <span className="font-label-caps text-label-caps uppercase tracking-[0.22em] text-muted block mb-1.5">
+          <span className="font-label-caps italic text-label-caps uppercase tracking-[0.22em] text-muted block mb-1.5">
             Drawings &amp; Images
           </span>
-          <h2 className="font-headline text-2xl sm:text-3xl text-charcoal">
+          <h2 className="font-headline font-bold text-2xl sm:text-3xl text-charcoal">
             Architectural Drawing &amp; Visual Plates
           </h2>
         </div>

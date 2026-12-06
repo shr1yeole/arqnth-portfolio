@@ -116,7 +116,7 @@ Portfolio Link: ${careerForm.portfolioUrl}
             }`}
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-400">
+              <span className="font-mono italic text-[11px] font-normal uppercase tracking-[0.2em] text-neutral-400">
                 01 // Contact the Studio
               </span>
               <Building2 className="w-4 h-4 text-neutral-400" />
@@ -126,7 +126,7 @@ Portfolio Link: ${careerForm.portfolioUrl}
               Let&apos;s Start a Conversation
             </h2>
 
-            <p className="font-body text-xs sm:text-sm text-neutral-600 leading-relaxed font-light mb-4">
+            <p className="font-body text-xs sm:text-sm text-neutral-600 leading-relaxed font-normal mb-4">
               Whether you have a project in mind or simply want to connect with our practice, we&apos;d be glad to hear from you.
             </p>
 
@@ -202,7 +202,7 @@ Portfolio Link: ${careerForm.portfolioUrl}
             }`}
           >
             <div className="flex items-center justify-between mb-2">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-400">
+              <span className="font-mono italic text-[11px] font-normal uppercase tracking-[0.2em] text-neutral-400">
                 02 // Principal Contact
               </span>
               <User className="w-4 h-4 text-neutral-400" />
@@ -212,7 +212,7 @@ Portfolio Link: ${careerForm.portfolioUrl}
               <h2 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-tight text-black">
                 Nirupam Kadam
               </h2>
-              <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-400 font-semibold">
+              <span className="font-mono italic text-[10px] uppercase tracking-widest text-neutral-400 font-normal">
                 Principal Architect &amp; Founder
               </span>
             </div>
@@ -264,7 +264,7 @@ Portfolio Link: ${careerForm.portfolioUrl}
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div>
-              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-400 block mb-1">
+              <span className="font-mono italic text-[11px] font-normal uppercase tracking-[0.2em] text-neutral-400 block mb-1">
                 Google Location // Pune Atelier
               </span>
               <h2 className="font-display text-lg sm:text-xl font-bold uppercase tracking-tight text-black">
@@ -306,14 +306,14 @@ Portfolio Link: ${careerForm.portfolioUrl}
         <div className="bg-white rounded-3xl p-8 sm:p-12 md:p-14 border border-neutral-200/90 shadow-sm w-full">
           <div className="w-full mb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-neutral-100">
             <div>
-              <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-neutral-400 block mb-2">
+              <span className="font-mono italic text-xs font-normal uppercase tracking-[0.2em] text-neutral-400 block mb-2">
                 Careers // Join Our Team
               </span>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-black">
                 Grow With Us
               </h2>
             </div>
-            <p className="font-body text-sm sm:text-base text-neutral-600 leading-relaxed font-light max-w-xl">
+            <p className="font-body text-sm sm:text-base text-neutral-600 leading-relaxed font-normal max-w-xl">
               We welcome architects, urban designers, and researchers passionate about thoughtful spatial design. Share your details and portfolio link below to apply.
             </p>
           </div>

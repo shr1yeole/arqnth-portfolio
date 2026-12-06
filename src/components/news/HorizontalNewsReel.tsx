@@ -412,7 +412,7 @@ export default function HorizontalNewsReel() {
                 </div>
 
                 {/* Bottom Overlay Category */}
-                <div className="absolute bottom-2.5 left-3.5 right-3.5 text-white text-[10px] sm:text-[11px] font-mono uppercase tracking-wider opacity-90 truncate">
+                <div className="absolute bottom-2.5 left-3.5 right-3.5 text-white text-[10px] sm:text-[11px] font-mono italic uppercase tracking-wider opacity-90 truncate">
                   {item.category}
                 </div>
               </div>
@@ -421,7 +421,7 @@ export default function HorizontalNewsReel() {
               <div className="flex-1 p-3.5 sm:p-5 md:p-6 flex flex-col justify-between bg-white min-h-0">
                 <div>
                   {/* Date & Domain Citation */}
-                  <div className="flex items-center justify-between font-mono text-[10px] sm:text-[11px] text-neutral-400 uppercase tracking-widest mb-1.5">
+                  <div className="flex items-center justify-between font-mono italic text-[10px] sm:text-[11px] text-neutral-400 uppercase tracking-widest mb-1.5">
                     <span>{item.date}</span>
                     <span className="text-neutral-500 font-medium">{item.sourceUrlName}</span>
                   </div>
@@ -432,7 +432,7 @@ export default function HorizontalNewsReel() {
                   </h2>
 
                   {/* Architectural Narrative Excerpt */}
-                  <p className="font-body text-xs md:text-[13px] text-neutral-600 line-clamp-2 md:line-clamp-3 leading-relaxed mt-1.5">
+                  <p className="font-body text-xs md:text-[13px] font-normal text-neutral-600 line-clamp-2 md:line-clamp-3 leading-relaxed mt-1.5">
                     {item.excerpt}
                   </p>
                 </div>

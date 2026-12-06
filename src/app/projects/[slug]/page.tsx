@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
 import { getProjectBySlug, getProjects } from "@/lib/supabase/db";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 
@@ -74,7 +73,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
           {/* LEFT (A): Project Name, Category, Date & Short Description */}
-          <div className="md:col-span-5 flex flex-col">
+          <div className="md:col-span-7 flex flex-col">
             <span className="font-label-caps text-label-caps uppercase tracking-[0.22em] text-muted block mb-2">
               {project.project_type} &bull; {project.year}
             </span>
@@ -97,16 +96,16 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </p>
           </div>
 
-          {/* RIGHT (B): Featured Project Image */}
-          <div className="md:col-span-7">
-            <div className="relative w-full aspect-[16/10] bg-neutral-100 overflow-hidden">
+          {/* RIGHT (B): Compact Featured Project Image */}
+          <div className="md:col-span-5 flex md:justify-end">
+            <div className="relative w-full max-w-sm md:max-w-md aspect-[16/10] bg-neutral-100 overflow-hidden">
               <Image
                 src={project.cover_image}
                 alt={project.title}
                 fill
                 priority
                 className="object-cover"
-                sizes="(max-width: 768px) 100vw, 58vw"
+                sizes="(max-width: 768px) 100vw, 448px"
               />
             </div>
           </div>
@@ -352,8 +351,6 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </div>
         </section>
       )}
-
-      <Footer />
     </main>
   );
 }

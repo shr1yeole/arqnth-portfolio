@@ -60,7 +60,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       <Header transparentInitially={true} />
 
       {/* A & B: TOP SPLIT HERO — Left: Name, Category, Date & Short Description | Right: Main Project Image */}
-      <section className="w-full px-4 sm:px-6 md:px-16 pt-24 sm:pt-28 md:pt-36 pb-10 sm:pb-12 border-b border-border-hairline">
+      <section className="w-full px-4 sm:px-6 md:px-16 pt-28 sm:pt-32 md:pt-44 lg:pt-48 pb-10 sm:pb-12 border-b border-border-hairline">
         <div className="mb-6">
           <Link
             href="/projects"

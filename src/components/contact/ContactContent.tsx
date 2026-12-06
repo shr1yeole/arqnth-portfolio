@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import { 
   Building2, 
   Mail, 
@@ -9,32 +9,15 @@ import {
   Globe, 
   Linkedin, 
   ArrowUpRight, 
-  Send, 
   CheckCircle2, 
   AlertCircle,
-  User,
-  Briefcase,
-  Layers
+  User
 } from "lucide-react";
 
 export default function ContactContent() {
   const [mounted, setMounted] = useState(false);
-  const [activeFormTab, setActiveFormTab] = useState<"enquiry" | "career">("enquiry");
 
-  // Form 03: General Enquiries State
-  const [enquiryForm, setEnquiryForm] = useState({
-    fullName: "",
-    email: "",
-    phone: "",
-    enquiryType: "Private Residential Commission",
-    projectLocation: "",
-    message: "",
-  });
-  const [enquiryLoading, setEnquiryLoading] = useState(false);
-  const [enquirySuccess, setEnquirySuccess] = useState(false);
-  const [enquiryError, setEnquiryError] = useState("");
-
-  // Form 04: Join Our Team (Simple & Minimal Application State)
+  // Join Our Team / Grow With Us (Simple & Minimal Application State)
   const [careerForm, setCareerForm] = useState({
     fullName: "",
     email: "",
@@ -49,58 +32,6 @@ export default function ContactContent() {
     const timer = setTimeout(() => setMounted(true), 60);
     return () => clearTimeout(timer);
   }, []);
-
-  // Handle Enquiry Form Submit
-  const handleEnquirySubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setEnquiryLoading(true);
-    setEnquiryError("");
-
-    try {
-      const subject = `Project Inquiry: ${enquiryForm.enquiryType} — ${enquiryForm.projectLocation || "Location Unspecified"}`;
-      const fullMessage = `
-Full Name: ${enquiryForm.fullName}
-Email Address: ${enquiryForm.email}
-Phone Number: ${enquiryForm.phone || "Not provided"}
-Enquiry Type: ${enquiryForm.enquiryType}
-Project Location: ${enquiryForm.projectLocation || "Not provided"}
-
-Message / Vision:
-${enquiryForm.message}
-      `.trim();
-
-      const res = await fetch("/api/enquiries", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: enquiryForm.fullName,
-          email: enquiryForm.email,
-          subject,
-          message: fullMessage,
-          enquiry_type: enquiryForm.enquiryType,
-        }),
-      });
-
-      if (res.ok) {
-        setEnquirySuccess(true);
-        setEnquiryForm({
-          fullName: "",
-          email: "",
-          phone: "",
-          enquiryType: "Private Residential Commission",
-          projectLocation: "",
-          message: "",
-        });
-      } else {
-        const data = await res.json().catch(() => null);
-        setEnquiryError(data?.error || "Failed to transmit inquiry. Please email us directly at arqnthdesigns@gmail.com.");
-      }
-    } catch {
-      setEnquiryError("Network connection interrupted. Please try again or reach out directly via email.");
-    } finally {
-      setEnquiryLoading(false);
-    }
-  };
 
   // Handle Career Application Submit
   const handleCareerSubmit = async (e: React.FormEvent) => {
@@ -418,223 +349,26 @@ Portfolio Link: ${careerForm.portfolioUrl}
         </div>
       </section>
 
-      {/* BOTTOM SECTION: 03. General Enquiries & 04. Careers & Collaborations */}
-      <div 
+      {/* GROW WITH US / JOIN OUR TEAM SECTION */}
+      <div
         className={`transition-all duration-1000 delay-500 ease-out transform ${
           mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
         }`}
       >
-        {/* Interactive Tab Switcher between 03 and 04 */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-4 border-b border-neutral-200">
-          <div>
-            <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-neutral-400 block mb-1">
-              Select Intake Dossier
-            </span>
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={() => setActiveFormTab("enquiry")}
-                className={`font-display text-lg sm:text-xl font-bold uppercase tracking-tight pb-1 border-b-2 transition-all ${
-                  activeFormTab === "enquiry"
-                    ? "text-black border-black"
-                    : "text-neutral-400 border-transparent hover:text-neutral-700"
-                }`}
-              >
-                03 // Tell Us About Your Project
-              </button>
-              <span className="text-neutral-300 font-mono">|</span>
-              <button
-                type="button"
-                onClick={() => setActiveFormTab("career")}
-                className={`font-display text-lg sm:text-xl font-bold uppercase tracking-tight pb-1 border-b-2 transition-all ${
-                  activeFormTab === "career"
-                    ? "text-black border-black"
-                    : "text-neutral-400 border-transparent hover:text-neutral-700"
-                }`}
-              >
-                04 // Grow With Us
-              </button>
+        <div className="bg-white rounded-3xl p-8 sm:p-12 md:p-14 border border-neutral-200/90 shadow-sm w-full">
+          <div className="w-full mb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-neutral-100">
+            <div>
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-neutral-400 block mb-2">
+                Careers // Join Our Team
+              </span>
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-black">
+                Grow With Us
+              </h2>
             </div>
+            <p className="font-body text-sm sm:text-base text-neutral-600 leading-relaxed font-light max-w-xl">
+              We welcome architects, urban designers, and researchers passionate about thoughtful spatial design. Share your details and portfolio link below to apply.
+            </p>
           </div>
-
-          <div className="font-mono text-xs text-neutral-400 uppercase tracking-widest">
-            {activeFormTab === "enquiry" ? "General Commissions Dossier" : "Curated Careers & Applications"}
-          </div>
-        </div>
-
-        {/* 03. General Enquiries Content Block */}
-        {activeFormTab === "enquiry" && (
-          <div className="bg-white rounded-3xl p-8 sm:p-12 md:p-14 border border-neutral-200/90 shadow-sm animate-in fade-in duration-300 w-full">
-            <div className="w-full mb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-neutral-100">
-              <div>
-                <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-neutral-400 block mb-2">
-                  03 // General Enquiries
-                </span>
-                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-black">
-                  Tell Us About Your Project
-                </h2>
-              </div>
-              <p className="font-body text-sm sm:text-base text-neutral-600 leading-relaxed font-light max-w-xl">
-                For project enquiries, collaborations, consultations, or general questions, reach out to our studio. Share a little about your vision, and let&apos;s explore the possibilities together.
-              </p>
-            </div>
-
-            {enquirySuccess ? (
-              <div className="p-8 sm:p-12 bg-neutral-50 rounded-2xl border border-neutral-200 text-center space-y-4 max-w-xl mx-auto animate-in zoom-in-95 duration-400">
-                <CheckCircle2 className="w-12 h-12 text-black mx-auto stroke-1" />
-                <h3 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-tight text-black">
-                  Project Dossier Received
-                </h3>
-                <p className="font-body text-sm text-neutral-600 leading-relaxed font-light">
-                  Thank you for introducing your vision. Our principal directors will review your program details and follow up within two business days.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setEnquirySuccess(false)}
-                  className="mt-4 px-6 py-2.5 rounded-full bg-black text-white font-mono text-xs uppercase tracking-wider hover:bg-neutral-800 transition-colors"
-                >
-                  Send Another Inquiry
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleEnquirySubmit} className="space-y-8 w-full">
-                {enquiryError && (
-                  <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 flex items-center gap-2.5 text-xs font-mono">
-                    <AlertCircle className="w-4 h-4 flex-shrink-0" />
-                    <span>{enquiryError}</span>
-                  </div>
-                )}
-
-                {/* 4-column wide grid for input fields across screen */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 w-full">
-                  {/* Full Name */}
-                  <div className="space-y-2">
-                    <label className="block font-mono text-xs uppercase tracking-wider font-semibold text-neutral-600">
-                      Full Name <span className="text-red-500">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. Advait Singhania"
-                      value={enquiryForm.fullName}
-                      onChange={(e) => setEnquiryForm({ ...enquiryForm, fullName: e.target.value })}
-                      className="w-full px-4 py-3.5 rounded-xl border border-neutral-200 bg-neutral-50/50 text-black text-sm focus:bg-white focus:border-black focus:outline-none transition-colors"
-                    />
-                  </div>
-
-                  {/* Email Address */}
-                  <div className="space-y-2">
-                    <label className="block font-mono text-xs uppercase tracking-wider font-semibold text-neutral-600">
-                      Email Address <span className="text-red-500">*</span>
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      placeholder="e.g. advait@domain.com"
-                      value={enquiryForm.email}
-                      onChange={(e) => setEnquiryForm({ ...enquiryForm, email: e.target.value })}
-                      className="w-full px-4 py-3.5 rounded-xl border border-neutral-200 bg-neutral-50/50 text-black text-sm focus:bg-white focus:border-black focus:outline-none transition-colors"
-                    />
-                  </div>
-
-                  {/* Phone Number */}
-                  <div className="space-y-2">
-                    <label className="block font-mono text-xs uppercase tracking-wider font-semibold text-neutral-600">
-                      Phone Number
-                    </label>
-                    <input
-                      type="tel"
-                      placeholder="e.g. +91 98200 00000"
-                      value={enquiryForm.phone}
-                      onChange={(e) => setEnquiryForm({ ...enquiryForm, phone: e.target.value })}
-                      className="w-full px-4 py-3.5 rounded-xl border border-neutral-200 bg-neutral-50/50 text-black text-sm focus:bg-white focus:border-black focus:outline-none transition-colors"
-                    />
-                  </div>
-
-                  {/* Project Location */}
-                  <div className="space-y-2">
-                    <label className="block font-mono text-xs uppercase tracking-wider font-semibold text-neutral-600">
-                      Project Location
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="e.g. Pune, Rajasthan, Bangalore"
-                      value={enquiryForm.projectLocation}
-                      onChange={(e) => setEnquiryForm({ ...enquiryForm, projectLocation: e.target.value })}
-                      className="w-full px-4 py-3.5 rounded-xl border border-neutral-200 bg-neutral-50/50 text-black text-sm focus:bg-white focus:border-black focus:outline-none transition-colors"
-                    />
-                  </div>
-                </div>
-
-                {/* Enquiry Type dropdown spanning full width */}
-                <div className="space-y-2 w-full">
-                  <label className="block font-mono text-xs uppercase tracking-wider font-semibold text-neutral-600">
-                    Enquiry Type
-                  </label>
-                  <select
-                    value={enquiryForm.enquiryType}
-                    onChange={(e) => setEnquiryForm({ ...enquiryForm, enquiryType: e.target.value })}
-                    className="w-full px-4 py-3.5 rounded-xl border border-neutral-200 bg-neutral-50/50 text-black text-sm focus:bg-white focus:border-black focus:outline-none transition-colors"
-                  >
-                    <option value="Private Residential Commission">Private Residential Commission</option>
-                    <option value="Heritage Adaptation & Restoration">Heritage Adaptation &amp; Restoration</option>
-                    <option value="Civic, Cultural & Institutional">Civic, Cultural &amp; Institutional</option>
-                    <option value="Commercial & Masterplanning">Commercial &amp; Masterplanning</option>
-                    <option value="Design Consultation & Dialogue">Design Consultation &amp; Dialogue</option>
-                    <option value="General Studio Question">General Studio Question</option>
-                  </select>
-                </div>
-
-                {/* Message spanning full width */}
-                <div className="space-y-2 w-full">
-                  <label className="block font-mono text-xs uppercase tracking-wider font-semibold text-neutral-600">
-                    Message / Vision Brief <span className="text-red-500">*</span>
-                  </label>
-                  <textarea
-                    rows={5}
-                    required
-                    placeholder="Describe your site parameters, approximate scale, intended programmatic aspirations, or key questions..."
-                    value={enquiryForm.message}
-                    onChange={(e) => setEnquiryForm({ ...enquiryForm, message: e.target.value })}
-                    className="w-full px-4 py-3.5 rounded-xl border border-neutral-200 bg-neutral-50/50 text-black text-sm focus:bg-white focus:border-black focus:outline-none transition-colors resize-y leading-relaxed font-body"
-                  />
-                </div>
-
-                {/* Submit CTA */}
-                <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <p className="font-mono text-xs text-neutral-400">
-                    All client disclosures are maintained under strict atelier confidentiality.
-                  </p>
-                  <button
-                    type="submit"
-                    disabled={enquiryLoading}
-                    className="px-8 py-3.5 rounded-xl bg-black text-white hover:bg-neutral-800 disabled:bg-neutral-400 transition-all duration-200 font-mono text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2 group shadow-sm"
-                  >
-                    <span>{enquiryLoading ? "Transmitting..." : "Send Project Inquiry"}</span>
-                    <Send className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </button>
-                </div>
-              </form>
-            )}
-          </div>
-        )}
-
-        {/* 04. Join Our Team (Simple & Minimal Application) */}
-        {activeFormTab === "career" && (
-          <div className="bg-white rounded-3xl p-8 sm:p-12 md:p-14 border border-neutral-200/90 shadow-sm animate-in fade-in duration-300 w-full">
-            <div className="w-full mb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-neutral-100">
-              <div>
-                <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-neutral-400 block mb-2">
-                  04 // Careers
-                </span>
-                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-black">
-                  Join Our Team
-                </h2>
-              </div>
-              <p className="font-body text-sm sm:text-base text-neutral-600 leading-relaxed font-light max-w-xl">
-                We welcome architects, urban designers, and researchers passionate about thoughtful spatial design. Share your details and portfolio link below to apply.
-              </p>
-            </div>
 
             {careerSuccess ? (
               <div className="p-8 sm:p-12 bg-neutral-50 rounded-2xl border border-neutral-200 text-center space-y-4 max-w-xl mx-auto animate-in zoom-in-95 duration-400">
@@ -723,8 +457,7 @@ Portfolio Link: ${careerForm.portfolioUrl}
                 </div>
               </form>
             )}
-          </div>
-        )}
+        </div>
       </div>
     </div>
   );

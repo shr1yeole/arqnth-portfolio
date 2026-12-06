@@ -49,7 +49,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   }
 
   const allProjects = await getProjects();
-  const relatedProjects = allProjects.filter((p) => p.slug !== project.slug).slice(0, 3);
+  const relatedProjects = allProjects.filter((p) => p.slug !== project.slug).slice(0, 4);
 
   // Fallback gallery images if project has only cover image
   const galleryPlates =
@@ -62,7 +62,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       <Header transparentInitially={false} />
 
       {/* Top Breadcrumb & Project Header */}
-      <div className="w-full px-6 md:px-16 pt-28 pb-8 border-b border-border-hairline">
+      <div className="w-full px-4 sm:px-6 md:px-16 pt-20 sm:pt-24 md:pt-28 pb-6 border-b border-border-hairline">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
           <Link
             href="/projects"
@@ -100,10 +100,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       <DepthRunway plates={galleryPlates} projectTitle={project.title} />
 
       {/* PHASE 9.3: ARCHITECTURAL DOSSIER & SPECIFICATIONS */}
-      <section className="w-full px-6 md:px-16 py-20 md:py-28 bg-canvas border-b border-border-hairline">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-gutter">
+      <section className="w-full px-4 sm:px-6 md:px-16 py-10 sm:py-14 md:py-20 bg-canvas border-b border-border-hairline">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-gutter">
           {/* Left Column: Project Narrative & Concept */}
-          <div className="md:col-span-8 space-y-10">
+          <div className="md:col-span-8 space-y-8">
             <div>
               <span className="font-label-caps text-label-caps uppercase tracking-[0.25em] text-muted block mb-3">
                 01 / Curatorial Brief
@@ -201,30 +201,30 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </div>
 
           {/* Right Column: Credits & Technical Register Panel */}
-          <div className="md:col-span-4 bg-surface-alt p-8 md:p-10 border border-border-hairline space-y-8">
+          <div className="md:col-span-4 bg-surface-alt p-5 sm:p-8 md:p-10 border border-border-hairline space-y-6">
             <div>
-              <span className="font-label-caps text-label-caps uppercase tracking-[0.2em] text-muted block mb-2">
+              <span className="font-label-caps text-label-caps uppercase tracking-[0.2em] text-muted block mb-1.5">
                 Monograph Index
               </span>
               <h3 className="font-headline text-xl text-charcoal">Architectural Credits</h3>
             </div>
 
-            <div className="space-y-4 font-body text-xs">
+            <div className="grid grid-cols-2 md:grid-cols-1 gap-4 font-body text-xs">
               <div className="pb-3 border-b border-border-hairline">
                 <span className="font-label-caps text-label-caps uppercase tracking-widest text-muted block mb-1">
                   Principal Architect
                 </span>
                 <span className="font-medium text-charcoal">
-                  {project.credits?.principal_architect || "Nitin Nathani, AIA, IIA"}
+                  {project.credits?.principal_architect || "Nirupam Kadam"}
                 </span>
               </div>
 
               <div className="pb-3 border-b border-border-hairline">
                 <span className="font-label-caps text-label-caps uppercase tracking-widest text-muted block mb-1">
-                  Lead Designer &amp; Details
+                  Lead Designer
                 </span>
                 <span className="font-medium text-charcoal">
-                  {project.credits?.lead_designer || "Aarohi Tandon, IIA"}
+                  {project.credits?.lead_designer || "ArqNTH Studio Team"}
                 </span>
               </div>
 
@@ -246,7 +246,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 </span>
               </div>
 
-              <div>
+              <div className="col-span-2 md:col-span-1">
                 <span className="font-label-caps text-label-caps uppercase tracking-widest text-muted block mb-1">
                   Photography
                 </span>
@@ -271,35 +271,35 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
       {/* PHASE 9.4: TACTILE MATERIALITY & SPECIMEN REGISTER */}
       {project.additional_content?.materials && (
-        <section className="w-full px-6 md:px-16 py-20 md:py-28 bg-surface-alt border-b border-border-hairline">
-          <div className="max-w-3xl mb-16">
+        <section className="w-full px-4 sm:px-6 md:px-16 py-10 sm:py-14 md:py-20 bg-surface-alt border-b border-border-hairline">
+          <div className="max-w-3xl mb-8 sm:mb-12">
             <span className="font-label-caps text-label-caps uppercase tracking-[0.25em] text-muted block mb-2">
               Tectonic Materiality
             </span>
-            <h2 className="font-headline text-3xl md:text-5xl text-charcoal mb-4">
+            <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl text-charcoal mb-3">
               Tactile Materiality &amp; Specimen Register
             </h2>
-            <p className="font-body text-sm text-on-surface-variant font-light leading-relaxed">
+            <p className="font-body text-xs sm:text-sm text-on-surface-variant font-light leading-relaxed">
               Every material utilized in {project.title} is specified according to strict mineral provenance, structural load capacity, and natural weathering characteristics.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {project.additional_content.materials.map((mat) => (
               <div
                 key={mat.name}
-                className="bg-canvas p-6 border border-border-hairline flex flex-col justify-between"
+                className="bg-canvas p-3.5 sm:p-5 border border-border-hairline flex flex-col justify-between"
               >
                 <div>
-                  <span className="font-label-caps text-label-caps uppercase tracking-widest text-muted block mb-4">
+                  <span className="font-label-caps text-[10px] sm:text-label-caps uppercase tracking-widest text-muted block mb-2 sm:mb-3 line-clamp-1">
                     {mat.origin}
                   </span>
-                  <h3 className="font-headline text-xl text-charcoal mb-2">{mat.name}</h3>
-                  <div className="text-xs text-muted font-label-caps uppercase tracking-wide mb-4">
+                  <h3 className="font-headline text-base sm:text-xl text-charcoal mb-1.5">{mat.name}</h3>
+                  <div className="text-[10px] sm:text-xs text-muted font-label-caps uppercase tracking-wide mb-3">
                     Finish: {mat.finish}
                   </div>
                 </div>
-                <p className="font-body text-xs text-on-surface-variant font-light leading-relaxed pt-4 border-t border-border-hairline">
+                <p className="font-body text-[11px] sm:text-xs text-on-surface-variant font-light leading-relaxed pt-3 border-t border-border-hairline">
                   {mat.spec}
                 </p>
               </div>
@@ -308,15 +308,15 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </section>
       )}
 
-      {/* PHASE 9.5: RELATED MONOGRAPHS IN REGISTER */}
+      {/* PHASE 9.5: RELATED MONOGRAPHS IN REGISTER (2x2 Grid) */}
       {relatedProjects.length > 0 && (
-        <section className="w-full px-6 md:px-16 py-24 md:py-32 bg-canvas">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-16 gap-6">
+        <section className="w-full px-4 sm:px-6 md:px-16 py-12 sm:py-16 md:py-20 bg-canvas">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 sm:mb-12 gap-4">
             <div>
               <span className="font-label-caps text-label-caps uppercase tracking-[0.25em] text-muted block mb-2">
                 Comparative Studies
               </span>
-              <h2 className="font-headline text-3xl md:text-4xl text-charcoal">
+              <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl text-charcoal">
                 Related Monographs in the Register
               </h2>
             </div>
@@ -329,29 +329,29 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {relatedProjects.map((rel) => (
               <Link
                 key={rel.id}
                 href={`/projects/${rel.slug}`}
-                className="group flex flex-col space-y-4"
+                className="group flex flex-col space-y-2 sm:space-y-3"
               >
-                <div className="relative w-full aspect-[16/10] bg-surface-container overflow-hidden border border-border-hairline">
+                <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] bg-surface-container overflow-hidden border border-border-hairline">
                   <Image
                     src={rel.cover_image}
                     alt={rel.title}
                     fill
-                    className="object-cover grayscale contrast-125 group-hover:scale-105 transition-transform duration-700"
-                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                    sizes="(max-width: 768px) 50vw, 25vw"
                   />
                 </div>
-                <div className="flex justify-between items-baseline pt-1">
-                  <h3 className="font-headline text-xl text-charcoal group-hover:text-muted transition-colors">
+                <div className="flex justify-between items-baseline gap-2 pt-0.5">
+                  <h3 className="font-headline text-sm sm:text-lg text-charcoal group-hover:text-muted transition-colors line-clamp-1">
                     {rel.title}
                   </h3>
-                  <span className="font-label-caps text-label-caps text-muted">{rel.year}</span>
+                  <span className="font-label-caps text-[10px] sm:text-label-caps text-muted shrink-0">{rel.year}</span>
                 </div>
-                <p className="font-label-caps text-label-caps text-muted uppercase tracking-wider">
+                <p className="font-label-caps text-[10px] sm:text-label-caps text-muted uppercase tracking-wider line-clamp-1">
                   {rel.location} • {rel.project_type}
                 </p>
               </Link>

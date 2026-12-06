@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <main className="relative w-full h-screen overflow-hidden bg-black">
+    <main className="relative w-full h-[100dvh] overflow-hidden bg-black">
       {/* Transparent Header with Active PROJECTS Label */}
       <Header alwaysTransparent={true} />
 

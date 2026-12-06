@@ -185,10 +185,10 @@ export default function DepthRunway({ plates, projectTitle }: DepthRunwayProps) 
     <div
       ref={containerRef}
       onWheel={handleWheel}
-      className="relative w-full bg-charcoal text-canvas overflow-hidden py-12 md:py-20 select-none"
+      className="relative w-full bg-charcoal text-canvas overflow-hidden py-8 sm:py-10 md:py-14 select-none"
     >
       {/* Top Controls: Audio Atmosphere & Plate Coordinates */}
-      <div className="w-full px-6 md:px-16 flex items-center justify-between mb-8">
+      <div className="w-full px-4 sm:px-6 md:px-16 flex items-center justify-between mb-4 sm:mb-6">
         <button
           onClick={toggleAudio}
           className="flex items-center gap-2 font-label-caps text-label-caps uppercase tracking-[0.18em] text-canvas/75 hover:text-canvas transition-colors focus:outline-none cursor-pointer"
@@ -217,7 +217,7 @@ export default function DepthRunway({ plates, projectTitle }: DepthRunwayProps) 
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
-        className="perspective-stage relative w-full h-[460px] sm:h-[580px] md:h-[680px] flex items-center justify-center cursor-grab active:cursor-grabbing overflow-hidden"
+        className="perspective-stage relative w-full h-[250px] sm:h-[420px] md:h-[580px] flex items-center justify-center cursor-grab active:cursor-grabbing overflow-hidden"
       >
         {plates.map((plate, idx) => {
           const delta = idx - currentIndex;
@@ -294,7 +294,7 @@ export default function DepthRunway({ plates, projectTitle }: DepthRunwayProps) 
       </div>
 
       {/* Runway Navigation Bar: Caption, Counter & Scrub Bar */}
-      <div className="w-full px-6 md:px-16 mt-8">
+      <div className="w-full px-4 sm:px-6 md:px-16 mt-5 sm:mt-8">
         {/* Caption & Counter Row */}
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 pb-4 border-b border-border-hairline/30">
           <div>

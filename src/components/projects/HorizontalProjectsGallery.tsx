@@ -338,7 +338,7 @@ export default function HorizontalProjectsGallery() {
   const progressPercent = ((activeIndex + 1) / PROJECTS_DATA.length) * 100;
 
   return (
-    <div className="relative w-full h-screen overflow-hidden bg-black select-none text-white font-sans">
+    <div className="relative w-full h-[100dvh] overflow-hidden bg-black select-none text-white font-sans">
       {/* 1. Dedicated Full-Screen Large Architectural Images (Clickable to open Project Detail Page) */}
       <div
         onClick={() => router.push(`/projects/${displayedProject.id}`)}
@@ -383,9 +383,9 @@ export default function HorizontalProjectsGallery() {
           prevSlide();
         }}
         aria-label="Previous project"
-        className="hidden sm:flex absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-black/35 hover:bg-black/65 backdrop-blur-md border border-white/25 items-center justify-center text-white transition-all cursor-pointer"
+        className="flex absolute left-3 sm:left-4 md:left-8 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-black/40 hover:bg-black/65 backdrop-blur-md border border-white/25 items-center justify-center text-white transition-all cursor-pointer"
       >
-        <ChevronLeft className="w-5 h-5" />
+        <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
       </button>
 
       <button
@@ -395,19 +395,19 @@ export default function HorizontalProjectsGallery() {
           nextSlide();
         }}
         aria-label="Next project"
-        className="hidden sm:flex absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-black/35 hover:bg-black/65 backdrop-blur-md border border-white/25 items-center justify-center text-white transition-all cursor-pointer"
+        className="flex absolute right-3 sm:right-4 md:right-8 top-1/2 -translate-y-1/2 z-30 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-black/40 hover:bg-black/65 backdrop-blur-md border border-white/25 items-center justify-center text-white transition-all cursor-pointer"
       >
-        <ChevronRight className="w-5 h-5" />
+        <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
       </button>
 
       {/* 4. Bottom-Left Minimal Project Identity & Direct Detail Page Link */}
-      <div className="absolute left-4 sm:left-8 md:left-16 bottom-20 sm:bottom-24 z-20 max-w-[calc(100vw-2rem)] sm:max-w-xl md:max-w-2xl pointer-events-auto">
+      <div className="absolute left-4 sm:left-8 md:left-16 bottom-16 sm:bottom-24 z-20 max-w-[calc(100vw-2rem)] sm:max-w-xl md:max-w-2xl pointer-events-auto">
         <div ref={textContentRef} className="flex flex-col">
-          <span className="text-[10px] sm:text-xs font-mono uppercase tracking-[0.22em] text-white/85 mb-2">
+          <span className="text-[10px] sm:text-xs font-mono uppercase tracking-[0.18em] sm:tracking-[0.22em] text-white/85 mb-1.5 sm:mb-2">
             {displayedProject.location} &bull; {displayedProject.typology} &bull; {displayedProject.year}
           </span>
 
-          <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-white leading-[1.02] drop-shadow-lg mb-4 sm:mb-5 font-display">
+          <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-white leading-[1.04] drop-shadow-lg mb-3 sm:mb-5 font-display">
             {displayedProject.title}
           </h1>
 
@@ -415,10 +415,10 @@ export default function HorizontalProjectsGallery() {
             <Link
               href={`/projects/${displayedProject.id}`}
               onClick={(e) => e.stopPropagation()}
-              className="group inline-flex items-center gap-2.5 px-5 py-2.5 sm:px-7 sm:py-3 rounded-full bg-white text-black hover:bg-neutral-200 transition-colors text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em]"
+              className="group inline-flex items-center gap-2 sm:gap-2.5 px-4 py-2 sm:px-7 sm:py-3 rounded-full bg-white text-black hover:bg-neutral-200 transition-colors text-[10px] sm:text-xs font-semibold uppercase tracking-[0.16em] sm:tracking-[0.18em]"
             >
               <span>View Project</span>
-              <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>
         </div>

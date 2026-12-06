@@ -27,11 +27,9 @@ export default function DepthRunway({ plates, projectTitle }: DepthRunwayProps) 
     (index: number) => {
       const clamped = Math.max(0, Math.min(totalPlates - 1, index));
       setCurrentIndex(clamped);
-      const card = cardRefs.current[clamped];
-      if (card && trackRef.current) {
+      if (trackRef.current) {
         const track = trackRef.current;
-        const targetLeft = card.offsetLeft - track.offsetLeft;
-        track.scrollTo({ left: targetLeft, behavior: "smooth" });
+        track.scrollTo({ left: clamped * track.clientWidth, behavior: "smooth" });
       }
     },
     [totalPlates]
@@ -67,15 +65,13 @@ export default function DepthRunway({ plates, projectTitle }: DepthRunwayProps) 
     }
   };
 
-  const progressPercent = totalPlates > 0 ? ((currentIndex + 1) / totalPlates) * 100 : 0;
-
   return (
-    <div className="relative w-full bg-charcoal text-canvas overflow-hidden py-8 sm:py-10 md:py-14 select-none">
-      {/* Manual Horizontal Image Scroll Track (Images Only, No Text) */}
+    <div className="relative w-full bg-white text-charcoal overflow-hidden py-6 sm:py-10 md:py-12 select-none border-b border-border-hairline">
+      {/* Manual Horizontal Image Scroll Track (White BG, Image Fit to Screen with Border on All Sides) */}
       <div
         ref={trackRef}
         onScroll={handleTrackScroll}
-        className="w-full flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory px-4 sm:px-6 md:px-16 no-scrollbar"
+        className="w-full flex overflow-x-auto snap-x snap-mandatory no-scrollbar"
       >
         {plates.map((plate, idx) => (
           <div
@@ -83,48 +79,40 @@ export default function DepthRunway({ plates, projectTitle }: DepthRunwayProps) 
             ref={(el) => {
               cardRefs.current[idx] = el;
             }}
-            onClick={() => scrollToPlate(idx)}
-            className="relative flex-shrink-0 w-[88vw] sm:w-[75vw] md:w-[820px] aspect-[16/10] snap-center bg-surface-container-highest overflow-hidden cursor-pointer"
+            className="w-full flex-shrink-0 snap-center px-5 sm:px-10 md:px-16"
           >
-            <Image
-              src={plate.url}
-              alt={plate.title || `${projectTitle} plate 0${idx + 1}`}
-              fill
-              priority={idx === 0}
-              className="object-cover"
-              sizes="(max-width: 768px) 88vw, 820px"
-            />
+            <div className="relative w-full h-[46vh] sm:h-[60vh] md:h-[70vh] overflow-hidden bg-neutral-100">
+              <Image
+                src={plate.url}
+                alt={plate.title || `${projectTitle} plate 0${idx + 1}`}
+                fill
+                priority={idx === 0}
+                className="object-cover"
+                sizes="100vw"
+              />
+            </div>
           </div>
         ))}
       </div>
 
-      {/* Minimal Prev/Next & Progress Bar (No Text) */}
-      <div className="w-full px-4 sm:px-6 md:px-16 mt-4 sm:mt-6 flex items-center gap-4">
-        <div className="flex-1 h-[2px] bg-canvas/15 overflow-hidden">
-          <div
-            className="h-full bg-canvas transition-all duration-300 ease-out"
-            style={{ width: `${progressPercent}%` }}
-          />
-        </div>
-
-        <div className="flex items-center gap-1 shrink-0">
-          <button
-            type="button"
-            onClick={prevPlate}
-            className="w-9 h-9 bg-canvas/10 hover:bg-canvas hover:text-charcoal flex items-center justify-center transition-colors focus:outline-none cursor-pointer"
-            aria-label="Previous image"
-          >
-            <ChevronLeft size={16} />
-          </button>
-          <button
-            type="button"
-            onClick={nextPlate}
-            className="w-9 h-9 bg-canvas/10 hover:bg-canvas hover:text-charcoal flex items-center justify-center transition-colors focus:outline-none cursor-pointer"
-            aria-label="Next image"
-          >
-            <ChevronRight size={16} />
-          </button>
-        </div>
+      {/* Centered Left & Right Scrolling Buttons Below Images */}
+      <div className="w-full flex items-center justify-center gap-3 mt-5 sm:mt-7">
+        <button
+          type="button"
+          onClick={prevPlate}
+          className="w-10 h-10 rounded-full border border-neutral-300 bg-white text-charcoal hover:bg-charcoal hover:text-white hover:border-charcoal flex items-center justify-center transition-colors focus:outline-none cursor-pointer"
+          aria-label="Previous image"
+        >
+          <ChevronLeft size={18} />
+        </button>
+        <button
+          type="button"
+          onClick={nextPlate}
+          className="w-10 h-10 rounded-full border border-neutral-300 bg-white text-charcoal hover:bg-charcoal hover:text-white hover:border-charcoal flex items-center justify-center transition-colors focus:outline-none cursor-pointer"
+          aria-label="Next image"
+        >
+          <ChevronRight size={18} />
+        </button>
       </div>
     </div>
   );

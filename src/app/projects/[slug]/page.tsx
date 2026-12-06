@@ -146,17 +146,17 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               <line x1="60" y1="20" x2="740" y2="20" stroke="#777777" strokeWidth="0.6" />
               <line x1="60" y1="15" x2="60" y2="25" stroke="#777777" strokeWidth="0.6" />
               <line x1="740" y1="15" x2="740" y2="25" stroke="#777777" strokeWidth="0.6" />
-              <text x="400" y="15" fill="#777777" fontSize="9" fontFamily="Inter" letterSpacing="2" textAnchor="middle">
+              <text x="400" y="15" fill="#777777" fontSize="9" fontFamily="var(--font-montserrat), sans-serif" letterSpacing="2" textAnchor="middle">
                 34.00 METERS EAST-WEST FACING
               </text>
               <line x1="400" y1="40" x2="400" y2="410" stroke="#ba1a1a" strokeWidth="0.75" strokeDasharray="6 4" />
-              <text x="150" y="225" fill="#111111" fontSize="10" fontFamily="Inter" textAnchor="middle">
+              <text x="150" y="225" fill="#111111" fontSize="10" fontFamily="var(--font-montserrat), sans-serif" textAnchor="middle">
                 THERMAL VAULT
               </text>
-              <text x="650" y="225" fill="#111111" fontSize="10" fontFamily="Inter" textAnchor="middle">
+              <text x="650" y="225" fill="#111111" fontSize="10" fontFamily="var(--font-montserrat), sans-serif" textAnchor="middle">
                 ATELIER CORE
               </text>
-              <text x="400" y="230" fill="#111111" fontSize="9" fontFamily="Inter" textAnchor="middle">
+              <text x="400" y="230" fill="#111111" fontSize="9" fontFamily="var(--font-montserrat), sans-serif" textAnchor="middle">
                 CISTERN
               </text>
             </svg>

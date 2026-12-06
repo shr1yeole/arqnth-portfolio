@@ -128,7 +128,7 @@ export default function Footer() {
             © 2025. All Architectural Rights Reserved.
           </div>
           <div className="font-label-caps text-label-caps text-muted uppercase tracking-[0.15em]">
-            Typographic System: Playfair × Inter Grotesque
+            Typographic System: Montserrat
           </div>
         </div>
       </div>

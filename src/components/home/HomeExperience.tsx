@@ -284,7 +284,7 @@ export default function HomeExperience() {
             ref={enterBadgeRef}
             className="absolute bottom-8 sm:bottom-12 left-1/2 -translate-x-1/2 z-30 pointer-events-none whitespace-nowrap text-center opacity-0"
           >
-            <span className="font-mono text-sm sm:text-base md:text-lg font-medium uppercase tracking-[0.26em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
+            <span className="font-mono text-sm sm:text-base md:text-lg font-medium uppercase tracking-[0.06em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
               Click to enter
             </span>
           </div>

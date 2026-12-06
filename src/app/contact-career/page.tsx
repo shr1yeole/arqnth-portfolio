@@ -12,7 +12,7 @@ export default function ContactCareerPage() {
   return (
     <main className="relative w-full min-h-screen bg-white">
       {/* Pristine Header with Active CONTACT + CAREER Label */}
-      <Header alwaysTransparent={true} />
+      <Header transparentInitially={true} />
 
       {/* Structured Editorial Contact & Career Dossier with Subtle Reveal Animation */}
       <ContactContent />

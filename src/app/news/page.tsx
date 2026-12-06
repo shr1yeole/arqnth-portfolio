@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function NewsPage() {
   return (
-    <main className="relative w-full h-[100dvh] overflow-hidden bg-white flex flex-col justify-between pt-24 md:pt-28 pb-3 sm:pb-4">
+    <main className="relative w-full h-[100dvh] overflow-hidden bg-white flex flex-col justify-between pt-28 sm:pt-32 md:pt-40 lg:pt-44 pb-3 sm:pb-4">
       {/* Pristine Header with Active NEWS Label */}
       <Header alwaysTransparent={true} />
 

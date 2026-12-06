@@ -356,7 +356,7 @@ export default function HorizontalNewsReel() {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        className="relative w-full h-[calc(100dvh-160px)] sm:h-[calc(100dvh-170px)] min-h-[370px] sm:min-h-[420px] max-h-[740px] overflow-visible cursor-grab active:cursor-grabbing flex items-center justify-center"
+        className="relative w-full h-[calc(100dvh-205px)] sm:h-[calc(100dvh-230px)] min-h-[340px] sm:min-h-[400px] max-h-[680px] overflow-visible cursor-grab active:cursor-grabbing flex items-center justify-center"
         style={{
           perspective: "1400px",
           perspectiveOrigin: "50% 50%",
@@ -380,7 +380,7 @@ export default function HorizontalNewsReel() {
                 transformStyle: "preserve-3d",
                 willChange: "transform, opacity",
               }}
-              className={`group absolute flex flex-col justify-between h-[calc(100dvh-170px)] sm:h-[calc(100dvh-180px)] min-h-[360px] sm:min-h-[410px] max-h-[720px] rounded-2xl md:rounded-3xl bg-white border border-neutral-200/90 shadow-md hover:shadow-2xl transition-[border-color,box-shadow] duration-300 overflow-hidden pointer-events-auto cursor-pointer ${
+              className={`group absolute flex flex-col justify-between h-[calc(100dvh-215px)] sm:h-[calc(100dvh-240px)] min-h-[330px] sm:min-h-[390px] max-h-[660px] rounded-2xl md:rounded-3xl bg-white border border-neutral-200/90 shadow-md hover:shadow-2xl transition-[border-color,box-shadow] duration-300 overflow-hidden pointer-events-auto cursor-pointer ${
                 i === activeIndex
                   ? "border-black/40 shadow-2xl ring-1 ring-black/10"
                   : "opacity-90 hover:opacity-100"

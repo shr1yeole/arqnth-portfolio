@@ -78,7 +78,7 @@ Portfolio Link: ${careerForm.portfolioUrl}
   };
 
   return (
-    <div className="w-full px-6 sm:px-10 md:px-16 lg:px-20 pt-28 md:pt-36 pb-24 text-neutral-900 select-text">
+    <div className="w-full px-6 sm:px-10 md:px-16 lg:px-20 pt-28 sm:pt-32 md:pt-44 lg:pt-48 pb-24 text-neutral-900 select-text">
       {/* Page Header Dossier */}
       <div 
         className={`transition-all duration-1000 ease-out transform ${

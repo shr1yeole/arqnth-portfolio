@@ -143,14 +143,16 @@ export default function StudioContent() {
               className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 md:gap-12 lg:gap-16 items-start"
             >
               <div className="md:col-span-5 flex flex-col items-center md:items-start md:pl-[40px] lg:pl-[100px]">
-                <div className="relative w-64 sm:w-72 md:w-full max-w-[400px] aspect-[902/1024] overflow-hidden">
-                  <Image
-                    src="/images/founder.jpg"
-                    alt={`ArqNTH Designs — ${chapter.label}`}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 288px, 400px"
-                  />
+                <div className="relative w-64 sm:w-72 md:w-full max-w-[400px] aspect-[902/1024] bg-neutral-100 border border-dashed border-neutral-300 flex flex-col items-center justify-center text-center p-6 select-none">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-neutral-500 font-medium">
+                    Image {chapter.number}
+                  </span>
+                  <span className="font-mono text-sm sm:text-base font-semibold text-neutral-800 mt-1.5">
+                    902 &times; 1024 px
+                  </span>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-neutral-400 mt-1">
+                    Ratio 902 : 1024
+                  </span>
                 </div>
               </div>
 

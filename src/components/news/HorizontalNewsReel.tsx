@@ -195,17 +195,17 @@ export default function HorizontalNewsReel() {
   // Bounded scroll: start card (01) comes till center, and end card (10) comes till center
   const maxOffset = (totalCards - 1) * currentStride;
 
-  // Animation Loop: 3D curved arc & calculates active centered card
+  // Animation Loop: Normal flat horizontal glide & calculates active centered card
   useEffect(() => {
     let animId: number;
 
     const render = () => {
-      // Snappy, silky lerp that settles quickly without trailing drift
+      // Smooth, natural glide when switching cards
       const diff = targetOffsetRef.current - offsetRef.current;
-      if (Math.abs(diff) < 0.6) {
+      if (Math.abs(diff) < 0.4) {
         offsetRef.current = targetOffsetRef.current;
       } else {
-        offsetRef.current += diff * 0.26;
+        offsetRef.current += diff * 0.12;
       }
 
       const currentOffset = offsetRef.current;
@@ -222,24 +222,14 @@ export default function HorizontalNewsReel() {
       cardElementsRef.current.forEach((el, i) => {
         if (!el) return;
 
-        // Position:
-        // At offset = 0: Card 0 is in the EXACT center (distFromCenter = 0)
-        // At offset = maxOffset: Card (totalCards - 1) is in the EXACT center (distFromCenter = 0)
         const distFromCenter = i * stride - currentOffset;
-        const normDist = distFromCenter / (containerWidth / 2); // -1 (left edge) to +1 (right edge)
+        const normDist = distFromCenter / (containerWidth / 2);
 
-        // 3D Bending towards the screen:
-        // Left cards tilt inward right, right cards tilt inward left
-        const rotateY = -normDist * 14;
-        const translateZ = -Math.pow(Math.abs(normDist), 1.6) * 80;
-        const scale = Math.max(0.88, 1.02 - Math.abs(normDist) * 0.1);
-
-        // Fully visible across the screen; disappears smoothly ONLY when reaching the end of the screen
+        // Clean, normal flat card presentation (no 3D tilt or Z warping)
         const absDist = Math.abs(normDist);
         let opacity = 1;
         if (absDist > 1.0) {
           const fade = Math.min(1, Math.max(0, (absDist - 1.0) / 0.35));
-          // Smooth cubic ease: 1 - (3*fade^2 - 2*fade^3)
           opacity = Math.max(0, 1 - (fade * fade * (3 - 2 * fade)));
         }
 
@@ -252,9 +242,8 @@ export default function HorizontalNewsReel() {
         }
 
         el.style.opacity = opacity.toFixed(3);
-        // Apply 3D matrix transform with vertical centering (-50%) preserved
-        el.style.transform = `translate3d(${distFromCenter}px, -50%, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
-        el.style.zIndex = `${Math.round(100 - Math.abs(normDist) * 50)}`;
+        el.style.transform = `translate3d(${distFromCenter}px, -50%, 0)`;
+        el.style.zIndex = `${Math.round(100 - absDist * 50)}`;
       });
 
       animId = requestAnimationFrame(render);
@@ -280,19 +269,12 @@ export default function HorizontalNewsReel() {
 
   return (
     <div className="w-full flex flex-col justify-center items-center select-none">
-      {/* 1. 3D BENT HORIZONTAL CARDS TRACK (Manual Button Navigation Only) */}
+      {/* 1. HORIZONTAL CARDS TRACK (Normal Smooth Slide via Manual Buttons) */}
       <div
         ref={containerRef}
         className="relative w-full h-[calc(100dvh-160px)] sm:h-[calc(100dvh-170px)] min-h-[370px] sm:min-h-[420px] max-h-[740px] overflow-visible flex items-center justify-center"
-        style={{
-          perspective: "1400px",
-          perspectiveOrigin: "50% 50%",
-        }}
       >
-        <div
-          className="absolute inset-0 w-full h-full pointer-events-none"
-          style={{ transformStyle: "preserve-3d" }}
-        >
+        <div className="absolute inset-0 w-full h-full pointer-events-none">
           {LATEST_NEWS_DATA.map((item, i) => (
             <article
               key={item.id}
@@ -304,10 +286,9 @@ export default function HorizontalNewsReel() {
                 width: `${metrics.cardWidth}px`,
                 left: `calc(50% - ${metrics.cardWidth / 2}px)`,
                 top: "50%",
-                transformStyle: "preserve-3d",
-                willChange: "transform",
+                willChange: "transform, opacity",
               }}
-              className={`group absolute flex flex-col justify-between h-[calc(100dvh-170px)] sm:h-[calc(100dvh-180px)] min-h-[360px] sm:min-h-[410px] max-h-[720px] rounded-2xl md:rounded-3xl bg-white border border-neutral-200/90 shadow-md hover:shadow-2xl transition-all duration-300 overflow-hidden pointer-events-auto cursor-pointer ${
+              className={`group absolute flex flex-col justify-between h-[calc(100dvh-170px)] sm:h-[calc(100dvh-180px)] min-h-[360px] sm:min-h-[410px] max-h-[720px] rounded-2xl md:rounded-3xl bg-white border border-neutral-200/90 shadow-md hover:shadow-2xl transition-[border-color,box-shadow] duration-300 overflow-hidden pointer-events-auto cursor-pointer ${
                 i === activeIndex
                   ? "border-black/40 shadow-2xl ring-1 ring-black/10"
                   : "opacity-90 hover:opacity-100"

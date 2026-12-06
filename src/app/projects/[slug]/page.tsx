@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/layout/Header";
 import { getProjectBySlug, getProjects } from "@/lib/supabase/db";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -177,87 +177,6 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               />
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* COMPACT TECTONIC APPROACH & CREDITS */}
-      <section className="w-full px-4 sm:px-6 md:px-16 py-10 sm:py-12 md:py-16 bg-canvas border-b border-border-hairline">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
-          <div className="md:col-span-7 space-y-4">
-            <span className="font-label-caps text-label-caps uppercase tracking-[0.25em] text-muted block">
-              Tectonic Approach &amp; Strategy
-            </span>
-            <p className="font-body text-sm sm:text-base text-on-surface-variant font-light leading-relaxed">
-              {project.design_approach || project.description}
-            </p>
-          </div>
-
-          {/* Right Column: Credits & Technical Register Panel */}
-          <div className="md:col-span-5 bg-surface-alt p-5 sm:p-8 md:p-10 border border-border-hairline space-y-6">
-            <div>
-              <span className="font-label-caps text-label-caps uppercase tracking-[0.2em] text-muted block mb-1.5">
-                Monograph Index
-              </span>
-              <h3 className="font-headline text-xl text-charcoal">Architectural Credits</h3>
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-1 gap-4 font-body text-xs">
-              <div className="pb-3 border-b border-border-hairline">
-                <span className="font-label-caps text-label-caps uppercase tracking-widest text-muted block mb-1">
-                  Principal Architect
-                </span>
-                <span className="font-medium text-charcoal">
-                  {project.credits?.principal_architect || "Nirupam Kadam"}
-                </span>
-              </div>
-
-              <div className="pb-3 border-b border-border-hairline">
-                <span className="font-label-caps text-label-caps uppercase tracking-widest text-muted block mb-1">
-                  Lead Designer
-                </span>
-                <span className="font-medium text-charcoal">
-                  {project.credits?.lead_designer || "ArqNTH Studio Team"}
-                </span>
-              </div>
-
-              <div className="pb-3 border-b border-border-hairline">
-                <span className="font-label-caps text-label-caps uppercase tracking-widest text-muted block mb-1">
-                  Structural Engineering
-                </span>
-                <span className="font-medium text-charcoal">
-                  {project.credits?.structural_engineer || "Er. Vikramaditya Shah & Partners"}
-                </span>
-              </div>
-
-              <div className="pb-3 border-b border-border-hairline">
-                <span className="font-label-caps text-label-caps uppercase tracking-widest text-muted block mb-1">
-                  Landscape Collaborator
-                </span>
-                <span className="font-medium text-charcoal">
-                  {project.credits?.landscape_collaborator || "Studio Vana"}
-                </span>
-              </div>
-
-              <div className="col-span-2 md:col-span-1">
-                <span className="font-label-caps text-label-caps uppercase tracking-widest text-muted block mb-1">
-                  Photography
-                </span>
-                <span className="font-medium text-charcoal">
-                  {project.credits?.photography || "Studio Archive"}
-                </span>
-              </div>
-            </div>
-
-            <div className="pt-6 border-t border-border-hairline">
-              <Link
-                href="/contact-career"
-                className="w-full inline-flex items-center justify-center gap-2 py-3 bg-charcoal text-canvas hover:bg-graphite transition-colors font-label-caps text-label-caps uppercase tracking-[0.2em]"
-              >
-                <span>Commission Inquiry</span>
-                <ArrowUpRight size={13} />
-              </Link>
-            </div>
-          </div>
         </div>
       </section>
 

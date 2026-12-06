@@ -2,7 +2,7 @@
 
 import React, { useRef, useState, useEffect, useCallback } from "react";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 export interface NewsItem {
   id: string;
@@ -154,12 +154,9 @@ export default function HorizontalNewsReel() {
   const containerRef = useRef<HTMLDivElement>(null);
   const cardElementsRef = useRef<(HTMLElement | null)[]>([]);
 
-  // Bounded scroll offset (Strictly bounded from 0 to maxScroll, NO unlimited scroll)
+  // Bounded offset (Strictly bounded from 0 to maxScroll, controlled via manual buttons)
   const offsetRef = useRef(0);
   const targetOffsetRef = useRef(0);
-  const isDraggingRef = useRef(false);
-  const dragStartPosRef = useRef(0);
-  const dragStartOffsetRef = useRef(0);
 
   // Active card index currently in the center of the screen
   const [activeIndex, setActiveIndex] = useState(0);
@@ -267,108 +264,26 @@ export default function HorizontalNewsReel() {
     return () => cancelAnimationFrame(animId);
   }, [metrics, maxOffset, totalCards]);
 
-  // Wheel listener: cleanly switches to next/previous card with debounce, no endless scrolling drift
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    let lastScrollTime = 0;
-    let accumulatedDelta = 0;
-    let resetTimer: ReturnType<typeof setTimeout> | null = null;
-
-    const handleWheel = (e: WheelEvent) => {
-      e.preventDefault();
-      const now = Date.now();
-      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-
-      // Ignore micro noise
-      if (Math.abs(delta) < 2) return;
-
-      accumulatedDelta += delta;
-
-      // Debounce window to ignore trailing inertial momentum ticks
-      if (now - lastScrollTime < 190) {
-        return;
-      }
-
-      const threshold = 12;
-      if (Math.abs(accumulatedDelta) >= threshold) {
-        lastScrollTime = now;
-        const stride = metrics.cardWidth + metrics.gap;
-
-        // Current base card index from current position
-        const currentBase = Math.round(offsetRef.current / stride);
-        let nextTarget = currentBase;
-
-        if (accumulatedDelta > 0) {
-          nextTarget = Math.min(totalCards - 1, currentBase + 1);
-        } else {
-          nextTarget = Math.max(0, currentBase - 1);
-        }
-
-        accumulatedDelta = 0;
-        targetOffsetRef.current = nextTarget * stride;
-      }
-
-      if (resetTimer) clearTimeout(resetTimer);
-      resetTimer = setTimeout(() => {
-        accumulatedDelta = 0;
-      }, 150);
-    };
-
-    container.addEventListener("wheel", handleWheel, { passive: false });
-    return () => {
-      container.removeEventListener("wheel", handleWheel);
-      if (resetTimer) clearTimeout(resetTimer);
-    };
-  }, [metrics, totalCards]);
-
-  // Pointer drag listeners (fast & responsive)
-  const onPointerDown = (e: React.PointerEvent) => {
-    isDraggingRef.current = true;
-    dragStartPosRef.current = e.clientX;
-    dragStartOffsetRef.current = targetOffsetRef.current;
-  };
-
-  const onPointerMove = (e: React.PointerEvent) => {
-    if (!isDraggingRef.current) return;
-    const diff = e.clientX - dragStartPosRef.current;
-    const stride = metrics.cardWidth + metrics.gap;
-    const limit = (totalCards - 1) * stride;
-    // Direct 1:1 tactile drag tracking
-    targetOffsetRef.current = Math.max(
-      0,
-      Math.min(limit, dragStartOffsetRef.current - diff)
-    );
-  };
-
-  const onPointerUp = () => {
-    if (!isDraggingRef.current) return;
-    isDraggingRef.current = false;
-    const stride = metrics.cardWidth + metrics.gap;
-    // Snap cleanly to nearest card upon drag release
-    const nearestIndex = Math.max(
-      0,
-      Math.min(totalCards - 1, Math.round(targetOffsetRef.current / stride))
-    );
-    targetOffsetRef.current = nearestIndex * stride;
-  };
-
   const scrollToCard = (index: number) => {
+    const clamped = Math.max(0, Math.min(totalCards - 1, index));
     const stride = metrics.cardWidth + metrics.gap;
-    targetOffsetRef.current = index * stride;
+    targetOffsetRef.current = clamped * stride;
+  };
+
+  const prevCard = () => {
+    scrollToCard(activeIndex - 1);
+  };
+
+  const nextCard = () => {
+    scrollToCard(activeIndex + 1);
   };
 
   return (
     <div className="w-full flex flex-col justify-center items-center select-none">
-      {/* 1. 3D BENT HORIZONTAL CARDS TRACK (Vertically fitted to screen height) */}
+      {/* 1. 3D BENT HORIZONTAL CARDS TRACK (Manual Button Navigation Only) */}
       <div
         ref={containerRef}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
-        className="relative w-full h-[calc(100dvh-160px)] sm:h-[calc(100dvh-170px)] min-h-[370px] sm:min-h-[420px] max-h-[740px] overflow-visible cursor-grab active:cursor-grabbing flex items-center justify-center"
+        className="relative w-full h-[calc(100dvh-160px)] sm:h-[calc(100dvh-170px)] min-h-[370px] sm:min-h-[420px] max-h-[740px] overflow-visible flex items-center justify-center"
         style={{
           perspective: "1400px",
           perspectiveOrigin: "50% 50%",
@@ -468,20 +383,51 @@ export default function HorizontalNewsReel() {
         </div>
       </div>
 
-      {/* 2. Bounded Progress Navigation (Dashes in the center showing position from 01 to 10) */}
-      <div className="flex items-center justify-center gap-2 pt-4 pb-1 z-10">
-        {LATEST_NEWS_DATA.map((item, idx) => (
-          <button
-            key={item.id}
-            onClick={() => scrollToCard(idx)}
-            aria-label={`Jump to article ${item.indexStr}`}
-            className={`h-1.5 transition-all duration-300 rounded-full ${
-              idx === activeIndex
-                ? "w-8 bg-black"
-                : "w-2.5 bg-neutral-300 hover:bg-neutral-500"
-            }`}
-          />
-        ))}
+      {/* 2. Manual Previous / Next Buttons & Progress Navigation */}
+      <div className="flex items-center justify-center gap-4 pt-4 pb-1 z-10">
+        <button
+          type="button"
+          onClick={prevCard}
+          disabled={activeIndex === 0}
+          aria-label="Previous news card"
+          className={`w-9 h-9 rounded-full border border-black/20 bg-white text-black flex items-center justify-center transition-all ${
+            activeIndex === 0
+              ? "opacity-30 cursor-not-allowed"
+              : "hover:bg-black hover:text-white cursor-pointer"
+          }`}
+        >
+          <ChevronLeft className="w-4 h-4" />
+        </button>
+
+        <div className="flex items-center justify-center gap-2">
+          {LATEST_NEWS_DATA.map((item, idx) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => scrollToCard(idx)}
+              aria-label={`Jump to article ${item.indexStr}`}
+              className={`h-1.5 transition-all duration-300 rounded-full cursor-pointer ${
+                idx === activeIndex
+                  ? "w-8 bg-black"
+                  : "w-2.5 bg-neutral-300 hover:bg-neutral-500"
+              }`}
+            />
+          ))}
+        </div>
+
+        <button
+          type="button"
+          onClick={nextCard}
+          disabled={activeIndex === totalCards - 1}
+          aria-label="Next news card"
+          className={`w-9 h-9 rounded-full border border-black/20 bg-white text-black flex items-center justify-center transition-all ${
+            activeIndex === totalCards - 1
+              ? "opacity-30 cursor-not-allowed"
+              : "hover:bg-black hover:text-white cursor-pointer"
+          }`}
+        >
+          <ChevronRight className="w-4 h-4" />
+        </button>
       </div>
     </div>
   );

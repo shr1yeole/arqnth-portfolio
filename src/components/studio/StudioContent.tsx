@@ -120,7 +120,7 @@ export default function StudioContent() {
                 <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] font-medium text-neutral-500 block mb-3">
                   01. About the Studio
                 </span>
-                <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-normal text-charcoal tracking-tight mb-6 sm:mb-7 md:mb-8">
+                <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-normal text-charcoal tracking-tight mb-8 sm:mb-10 md:mb-12">
                   Architecture Beyond Boundaries
                 </h2>
                 <p className="font-body text-sm sm:text-base md:text-[17px] text-on-surface-variant font-light leading-relaxed max-w-2xl">
@@ -158,7 +158,7 @@ export default function StudioContent() {
                 <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] font-medium text-neutral-500 block mb-3">
                   {chapter.number}. {chapter.label}
                 </span>
-                <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-normal text-charcoal tracking-tight mb-6 sm:mb-7 md:mb-8">
+                <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl font-normal text-charcoal tracking-tight mb-8 sm:mb-10 md:mb-12">
                   {chapter.title}
                 </h2>
                 <p className="font-body text-sm sm:text-base md:text-[17px] text-on-surface-variant font-light leading-relaxed max-w-2xl">

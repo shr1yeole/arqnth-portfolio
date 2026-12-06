@@ -57,7 +57,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
   return (
     <main className="min-h-screen bg-white text-on-surface">
-      <Header transparentInitially={false} />
+      <Header transparentInitially={true} />
 
       {/* A & B: TOP SPLIT HERO — Left: Name, Category, Date & Short Description | Right: Main Project Image */}
       <section className="w-full px-4 sm:px-6 md:px-16 pt-24 sm:pt-28 md:pt-36 pb-10 sm:pb-12 border-b border-border-hairline">
@@ -73,7 +73,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
           {/* LEFT (A): Project Name, Category, Date & Short Description */}
-          <div className="md:col-span-5 flex flex-col">
+          <div className="md:col-span-6 flex flex-col">
             <span className="font-label-caps text-label-caps uppercase tracking-[0.22em] text-muted block mb-2">
               {project.project_type} &bull; {project.year}
             </span>
@@ -96,16 +96,16 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </p>
           </div>
 
-          {/* RIGHT (B): Large Featured Project Image */}
-          <div className="md:col-span-7">
-            <div className="relative w-full aspect-[16/10] bg-neutral-100 overflow-hidden">
+          {/* RIGHT (B): Featured Project Image */}
+          <div className="md:col-span-6 flex md:justify-end">
+            <div className="relative w-full max-w-2xl aspect-[16/10] bg-neutral-100 overflow-hidden">
               <Image
                 src={project.cover_image}
                 alt={project.title}
                 fill
                 priority
                 className="object-cover"
-                sizes="(max-width: 768px) 100vw, 58vw"
+                sizes="(max-width: 768px) 100vw, 672px"
               />
             </div>
           </div>

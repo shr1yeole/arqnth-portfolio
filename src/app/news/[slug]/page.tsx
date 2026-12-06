@@ -52,7 +52,7 @@ export default async function NewsArticlePage({ params }: PageProps) {
 
   return (
     <main className="min-h-screen bg-background text-on-surface">
-      <Header transparentInitially={false} />
+      <Header transparentInitially={true} />
 
       {/* Top Header & Breadcrumb */}
       <article className="w-full pt-32 pb-24">

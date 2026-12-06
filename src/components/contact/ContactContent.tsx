@@ -12,8 +12,6 @@ import {
   Send, 
   CheckCircle2, 
   AlertCircle,
-  Upload,
-  FileText,
   User,
   Briefcase,
   Layers
@@ -36,21 +34,15 @@ export default function ContactContent() {
   const [enquirySuccess, setEnquirySuccess] = useState(false);
   const [enquiryError, setEnquiryError] = useState("");
 
-  // Form 04: Careers & Collaborations State
+  // Form 04: Join Our Team (Simple & Minimal Application State)
   const [careerForm, setCareerForm] = useState({
     fullName: "",
     email: "",
-    phone: "",
-    areaOfInterest: "Architectural Design & Tectonics",
     portfolioUrl: "",
-    shortIntro: "",
   });
-  const [careerFile, setCareerFile] = useState<File | null>(null);
   const [careerLoading, setCareerLoading] = useState(false);
   const [careerSuccess, setCareerSuccess] = useState(false);
   const [careerError, setCareerError] = useState("");
-
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     // Trigger smooth entrance animation on mount
@@ -117,17 +109,11 @@ ${enquiryForm.message}
     setCareerError("");
 
     try {
-      const subject = `Career Dossier: ${careerForm.areaOfInterest} — ${careerForm.fullName}`;
+      const subject = `Join Our Team Application — ${careerForm.fullName}`;
       const fullMessage = `
-Candidate Name: ${careerForm.fullName}
-Email: ${careerForm.email}
-Phone: ${careerForm.phone || "Not provided"}
-Area of Interest: ${careerForm.areaOfInterest}
-Portfolio URL: ${careerForm.portfolioUrl || "Not provided"}
-Resume File Attached: ${careerFile ? careerFile.name : "None uploaded directly"}
-
-Short Introduction:
-${careerForm.shortIntro}
+Applicant Name: ${careerForm.fullName}
+Email ID: ${careerForm.email}
+Portfolio Link: ${careerForm.portfolioUrl}
       `.trim();
 
       const res = await fetch("/api/enquiries", {
@@ -147,12 +133,8 @@ ${careerForm.shortIntro}
         setCareerForm({
           fullName: "",
           email: "",
-          phone: "",
-          areaOfInterest: "Architectural Design & Tectonics",
           portfolioUrl: "",
-          shortIntro: "",
         });
-        setCareerFile(null);
       } else {
         const data = await res.json().catch(() => null);
         setCareerError(data?.error || "Failed to submit dossier. Please email your CV directly to arqnthdesigns@gmail.com.");
@@ -252,10 +234,24 @@ ${careerForm.shortIntro}
               </div>
             </div>
 
-            {/* Studio Email */}
+            {/* Contact Number */}
             <div className="grid grid-cols-1 sm:grid-cols-12 p-4 sm:p-5 bg-neutral-50/70 items-baseline gap-2">
               <span className="sm:col-span-3 font-mono text-xs font-semibold uppercase tracking-wider text-neutral-500">
-                Studio Email
+                Contact No.
+              </span>
+              <a 
+                href="tel:+917350260200"
+                className="sm:col-span-9 font-mono text-sm font-semibold text-black hover:text-neutral-600 transition-colors inline-flex items-center gap-1.5"
+              >
+                <Phone className="w-3.5 h-3.5 text-neutral-400" />
+                <span>+91 7350260200</span>
+              </a>
+            </div>
+
+            {/* Studio Email */}
+            <div className="grid grid-cols-1 sm:grid-cols-12 p-4 sm:p-5 bg-white items-baseline gap-2">
+              <span className="sm:col-span-3 font-mono text-xs font-semibold uppercase tracking-wider text-neutral-500">
+                Email ID
               </span>
               <a 
                 href="mailto:arqnthdesigns@gmail.com"
@@ -268,7 +264,7 @@ ${careerForm.shortIntro}
             </div>
 
             {/* Website */}
-            <div className="grid grid-cols-1 sm:grid-cols-12 p-4 sm:p-5 bg-white items-baseline gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-12 p-4 sm:p-5 bg-neutral-50/70 items-baseline gap-2">
               <span className="sm:col-span-3 font-mono text-xs font-semibold uppercase tracking-wider text-neutral-500">
                 Website
               </span>
@@ -623,43 +619,38 @@ ${careerForm.shortIntro}
           </div>
         )}
 
-        {/* 04. Careers & Collaborations Content Block */}
+        {/* 04. Join Our Team (Simple & Minimal Application) */}
         {activeFormTab === "career" && (
           <div className="bg-white rounded-3xl p-8 sm:p-12 md:p-14 border border-neutral-200/90 shadow-sm animate-in fade-in duration-300 w-full">
             <div className="w-full mb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-neutral-100">
               <div>
                 <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-neutral-400 block mb-2">
-                  04 // Careers &amp; Collaborations
+                  04 // Careers
                 </span>
                 <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-black">
-                  Grow With Us
+                  Join Our Team
                 </h2>
               </div>
-              <div className="space-y-2 font-body text-sm sm:text-base text-neutral-600 leading-relaxed font-light max-w-xl">
-                <p>
-                  We are always interested in connecting with curious minds, creative thinkers, and individuals passionate about architecture, urban design, and the built environment.
-                </p>
-                <p>
-                  If you share our interest in thoughtful design, research, and meaningful spatial experiences, we welcome you to introduce yourself and share your portfolio.
-                </p>
-              </div>
+              <p className="font-body text-sm sm:text-base text-neutral-600 leading-relaxed font-light max-w-xl">
+                We welcome architects, urban designers, and researchers passionate about thoughtful spatial design. Share your details and portfolio link below to apply.
+              </p>
             </div>
 
             {careerSuccess ? (
               <div className="p-8 sm:p-12 bg-neutral-50 rounded-2xl border border-neutral-200 text-center space-y-4 max-w-xl mx-auto animate-in zoom-in-95 duration-400">
                 <CheckCircle2 className="w-12 h-12 text-black mx-auto stroke-1" />
                 <h3 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-tight text-black">
-                  Dossier Logged Successfully
+                  Application Received
                 </h3>
                 <p className="font-body text-sm text-neutral-600 leading-relaxed font-light">
-                  Thank you for sharing your portfolio and credentials with ArqNTH. When relevant fellowship, apprenticeship, or project associate positions open, our studio will reach out.
+                  Thank you for sharing your portfolio with ArqNTH. Our studio team will review your work and reach out when relevant roles open.
                 </p>
                 <button
                   type="button"
                   onClick={() => setCareerSuccess(false)}
-                  className="mt-4 px-6 py-2.5 rounded-full bg-black text-white font-mono text-xs uppercase tracking-wider hover:bg-neutral-800 transition-colors"
+                  className="mt-4 px-6 py-2.5 rounded-full bg-black text-white font-mono text-xs uppercase tracking-wider hover:bg-neutral-800 transition-colors cursor-pointer"
                 >
-                  Submit Another Profile
+                  Submit Another Application
                 </button>
               </div>
             ) : (
@@ -671,12 +662,11 @@ ${careerForm.shortIntro}
                   </div>
                 )}
 
-                {/* 4-column wide grid for applicant basic details */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 w-full">
-                  {/* Full Name */}
+                {/* Minimal 3-Field Grid: Applicant Name, Email ID, Portfolio Link */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 w-full">
                   <div className="space-y-2">
                     <label className="block font-mono text-xs uppercase tracking-wider font-semibold text-neutral-600">
-                      Full Name <span className="text-red-500">*</span>
+                      Applicant Name <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="text"
@@ -688,10 +678,9 @@ ${careerForm.shortIntro}
                     />
                   </div>
 
-                  {/* Email Address */}
                   <div className="space-y-2">
                     <label className="block font-mono text-xs uppercase tracking-wider font-semibold text-neutral-600">
-                      Email Address <span className="text-red-500">*</span>
+                      Email ID <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="email"
@@ -703,27 +692,13 @@ ${careerForm.shortIntro}
                     />
                   </div>
 
-                  {/* Phone Number */}
                   <div className="space-y-2">
                     <label className="block font-mono text-xs uppercase tracking-wider font-semibold text-neutral-600">
-                      Phone Number
-                    </label>
-                    <input
-                      type="tel"
-                      placeholder="e.g. +91 97000 00000"
-                      value={careerForm.phone}
-                      onChange={(e) => setCareerForm({ ...careerForm, phone: e.target.value })}
-                      className="w-full px-4 py-3.5 rounded-xl border border-neutral-200 bg-neutral-50/50 text-black text-sm focus:bg-white focus:border-black focus:outline-none transition-colors"
-                    />
-                  </div>
-
-                  {/* Portfolio URL */}
-                  <div className="space-y-2">
-                    <label className="block font-mono text-xs uppercase tracking-wider font-semibold text-neutral-600">
-                      Portfolio URL (Website / Drive / Behance)
+                      Portfolio Link <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="url"
+                      required
                       placeholder="https://..."
                       value={careerForm.portfolioUrl}
                       onChange={(e) => setCareerForm({ ...careerForm, portfolioUrl: e.target.value })}
@@ -732,106 +707,17 @@ ${careerForm.shortIntro}
                   </div>
                 </div>
 
-                {/* Area of Interest and Resume Upload in balanced 2-column or 12-column layout */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 w-full items-start">
-                  {/* Area of Interest */}
-                  <div className="lg:col-span-5 space-y-2">
-                    <label className="block font-mono text-xs uppercase tracking-wider font-semibold text-neutral-600">
-                      Area of Interest
-                    </label>
-                    <select
-                      value={careerForm.areaOfInterest}
-                      onChange={(e) => setCareerForm({ ...careerForm, areaOfInterest: e.target.value })}
-                      className="w-full px-4 py-3.5 rounded-xl border border-neutral-200 bg-neutral-50/50 text-black text-sm focus:bg-white focus:border-black focus:outline-none transition-colors"
-                    >
-                      <option value="Architectural Design & Tectonics">Architectural Design &amp; Tectonics</option>
-                      <option value="Interior Architecture & Joinery">Interior Architecture &amp; Joinery</option>
-                      <option value="Urban Design & Environmental Research">Urban Design &amp; Environmental Research</option>
-                      <option value="3D Visualization & Computational Craft">3D Visualization &amp; Computational Craft</option>
-                      <option value="Graduate Fellowship / Apprenticeship">Graduate Fellowship / Apprenticeship</option>
-                      <option value="Interdisciplinary Collaboration">Interdisciplinary Collaboration</option>
-                    </select>
-                  </div>
-
-                  {/* Resume Upload Dropzone */}
-                  <div className="lg:col-span-7 space-y-2">
-                    <label className="block font-mono text-xs uppercase tracking-wider font-semibold text-neutral-600">
-                      Resume Upload (PDF preferred, max 15MB)
-                    </label>
-                    <input
-                      ref={fileInputRef}
-                      type="file"
-                      accept=".pdf,.doc,.docx"
-                      onChange={(e) => {
-                        if (e.target.files && e.target.files[0]) {
-                          setCareerFile(e.target.files[0]);
-                        }
-                      }}
-                      className="hidden"
-                    />
-                    <div
-                      onClick={() => fileInputRef.current?.click()}
-                      className="w-full p-6 sm:p-7 rounded-2xl border-2 border-dashed border-neutral-200 bg-neutral-50/60 hover:bg-neutral-50 hover:border-black cursor-pointer transition-colors flex flex-col items-center justify-center text-center gap-2 group"
-                    >
-                      {careerFile ? (
-                        <div className="flex items-center gap-3 text-black">
-                          <FileText className="w-5 h-5 text-black" />
-                          <span className="font-mono text-sm font-semibold">{careerFile.name}</span>
-                          <span className="font-mono text-xs text-neutral-400">({(careerFile.size / 1024 / 1024).toFixed(1)} MB)</span>
-                          <button
-                            type="button"
-                            onClick={(ev) => {
-                              ev.stopPropagation();
-                              setCareerFile(null);
-                            }}
-                            className="text-xs text-red-500 underline ml-2"
-                          >
-                            Remove
-                          </button>
-                        </div>
-                      ) : (
-                        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 text-center sm:text-left">
-                          <Upload className="w-5 h-5 text-neutral-400 group-hover:text-black transition-colors flex-shrink-0" />
-                          <div>
-                            <span className="font-mono text-xs uppercase tracking-wider font-semibold text-neutral-700 block">
-                              Click to browse and upload resume / CV
-                            </span>
-                            <span className="font-mono text-[11px] text-neutral-400 block">
-                              Single document under 15MB (.pdf, .docx)
-                            </span>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Short Introduction */}
-                <div className="space-y-2 w-full">
-                  <label className="block font-mono text-xs uppercase tracking-wider font-semibold text-neutral-600">
-                    Short Introduction <span className="text-red-500">*</span>
-                  </label>
-                  <textarea
-                    rows={4}
-                    required
-                    placeholder="Briefly introduce your background, design philosophy, and what draws you to ArqNTH's tectonic practice..."
-                    value={careerForm.shortIntro}
-                    onChange={(e) => setCareerForm({ ...careerForm, shortIntro: e.target.value })}
-                    className="w-full px-4 py-3.5 rounded-xl border border-neutral-200 bg-neutral-50/50 text-black text-sm focus:bg-white focus:border-black focus:outline-none transition-colors resize-y leading-relaxed font-body"
-                  />
-                </div>
-
                 {/* Submit CTA */}
                 <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <p className="font-mono text-xs text-neutral-400">
-                    Speculative applications are maintained in our active recruiting register.
+                    Simple &amp; minimal application — share your portfolio URL directly.
                   </p>
                   <button
                     type="submit"
                     disabled={careerLoading}
-                    className="px-8 py-3.5 rounded-xl bg-black text-white hover:bg-neutral-800 disabled:bg-neutral-400 transition-all duration-200 font-mono text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2 group shadow-sm"
+                    className="px-8 py-3.5 rounded-xl bg-black text-white hover:bg-neutral-800 disabled:bg-neutral-400 transition-all duration-200 font-mono text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2 group shadow-sm cursor-pointer"
                   >
-                    <span>{careerLoading ? "Uploading..." : "Submit Application"}</span>
+                    <span>{careerLoading ? "Submitting..." : "Submit Application"}</span>
                     <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </button>
                 </div>

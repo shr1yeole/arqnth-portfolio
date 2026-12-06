@@ -368,6 +368,46 @@ ${careerForm.shortIntro}
         </section>
       </div>
 
+      {/* STUDIO LOCATION: EMBEDDED GOOGLE MAP */}
+      <section
+        className={`bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-neutral-200/90 shadow-sm mb-14 md:mb-18 transition-all duration-1000 delay-300 ease-out transform ${
+          mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+        }`}
+      >
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-neutral-400 block mb-1.5">
+              Studio Location // Balewadi High Street, Pune
+            </span>
+            <h2 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-tight text-black">
+              312A, Solitaire Business Hub, Baner
+            </h2>
+          </div>
+
+          <a
+            href="https://maps.google.com/?q=Solitaire+Business+Hub+Balewadi+High+Street+Pune"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-neutral-300 bg-neutral-50 hover:bg-black hover:text-white hover:border-black transition-colors font-mono text-[11px] font-semibold uppercase tracking-wider text-black self-start sm:self-auto"
+          >
+            <MapPin className="w-3.5 h-3.5" />
+            <span>Open in Google Maps</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
+        </div>
+
+        <div className="relative w-full h-[260px] sm:h-[340px] md:h-[400px] rounded-2xl overflow-hidden border border-neutral-200/80 bg-neutral-100">
+          <iframe
+            title="ArqNTH Designs Studio — Solitaire Business Hub, Balewadi High Street, Pune"
+            src="https://maps.google.com/maps?q=Solitaire%20Business%20Hub%2C%20Balewadi%20High%20Street%2C%20Baner%2C%20Pune%20411045&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            className="w-full h-full border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+        </div>
+      </section>
+
       {/* BOTTOM SECTION: 03. General Enquiries & 04. Careers & Collaborations */}
       <div 
         className={`transition-all duration-1000 delay-500 ease-out transform ${

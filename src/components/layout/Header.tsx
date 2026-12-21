@@ -23,12 +23,13 @@ export default function Header({
   useEffect(() => {
     const handleScroll = () => {
       const currentY = window.scrollY;
+      const topThreshold = pathname === "/" ? Math.max(80, window.innerHeight * 0.9) : 80;
 
-      if (currentY <= 40) {
+      if (currentY <= topThreshold) {
         setHidden(false);
       } else if (currentY > lastScrollYRef.current + 6) {
         setHidden(true);
-      } else if (currentY < lastScrollYRef.current - 6) {
+      } else if (currentY < lastScrollYRef.current - 2) {
         setHidden(false);
       }
 
@@ -38,7 +39,7 @@ export default function Header({
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [transparentInitially, alwaysTransparent]);
+  }, [transparentInitially, alwaysTransparent, pathname]);
 
   const navLinks = [
     { name: "STUDIO", href: "/studio" },

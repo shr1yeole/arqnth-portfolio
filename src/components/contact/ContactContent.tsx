@@ -258,7 +258,7 @@ Portfolio Link: ${careerForm.portfolioUrl}
         }`}
       >
         <div className="bg-white rounded-3xl p-8 sm:p-12 md:p-14 border border-neutral-200/90 shadow-sm w-full">
-          <div className="w-full mb-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-neutral-100">
+          <div className="w-full mb-10 pb-6 border-b border-neutral-100">
             <div>
               <span className="font-mono italic text-xs font-normal uppercase tracking-[0.2em] text-neutral-400 block mb-2">
                 Careers // Join Our Team
@@ -267,9 +267,6 @@ Portfolio Link: ${careerForm.portfolioUrl}
                 Grow With Us
               </h2>
             </div>
-            <p className="font-body text-sm sm:text-base text-neutral-600 leading-relaxed font-normal max-w-xl">
-              We welcome architects, urban designers, and researchers passionate about thoughtful spatial design. Share your details and portfolio link below to apply.
-            </p>
           </div>
 
             {careerSuccess ? (

@@ -23,11 +23,10 @@ export default function Header({
   useEffect(() => {
     const handleScroll = () => {
       const currentY = window.scrollY;
-      const topThreshold = pathname === "/" ? Math.max(80, window.innerHeight * 0.9) : 80;
 
-      if (currentY <= topThreshold) {
+      if (currentY <= 10) {
         setHidden(false);
-      } else if (currentY > lastScrollYRef.current + 6) {
+      } else if (currentY > lastScrollYRef.current + 2) {
         setHidden(true);
       } else if (currentY < lastScrollYRef.current - 2) {
         setHidden(false);

@@ -7,18 +7,26 @@ const STUDIO_GRID_IMAGES = [
   {
     src: "/images/arqnth-render-2.jpg",
     alt: "ArqNTH Designs — Brick Masonry Arch Courtyard",
+    gridClass: "col-start-1 col-span-7 row-start-1 row-span-4",
+    sizes: "58vw",
   },
   {
     src: "/images/arqnth-render-3.jpg",
     alt: "ArqNTH Designs — Solar Monograph Tower",
+    gridClass: "col-start-8 col-span-5 row-start-1 row-span-2",
+    sizes: "42vw",
   },
   {
     src: "/images/arqnth-render-4.jpg",
     alt: "ArqNTH Designs — Travertine Grand Atrium",
+    gridClass: "col-start-1 col-span-7 row-start-5 row-span-2",
+    sizes: "58vw",
   },
   {
     src: "/images/arqnth-render-5.jpg",
     alt: "ArqNTH Designs — Terrace of Quiet Inscription",
+    gridClass: "col-start-8 col-span-5 row-start-3 row-span-4",
+    sizes: "42vw",
   },
 ];
 
@@ -58,16 +66,19 @@ export default function StudioContent() {
         </p>
       </section>
 
-      {/* 3. Full-Screen 2x2 Image Grid */}
-      <section className="w-full h-[100dvh] grid grid-cols-2 grid-rows-2 gap-1.5 sm:gap-2 p-1.5 sm:p-2 bg-white">
+      {/* 3. Full-Screen Asymmetrical Image Grid */}
+      <section className="w-full h-[100dvh] grid grid-cols-12 grid-rows-6 gap-1.5 sm:gap-2 p-1.5 sm:p-2 bg-white">
         {STUDIO_GRID_IMAGES.map((img) => (
-          <div key={img.src} className="relative w-full h-full overflow-hidden bg-neutral-100">
+          <div
+            key={img.src}
+            className={`relative w-full h-full overflow-hidden bg-neutral-100 ${img.gridClass}`}
+          >
             <Image
               src={img.src}
               alt={img.alt}
               fill
               className="object-cover"
-              sizes="50vw"
+              sizes={img.sizes}
             />
           </div>
         ))}

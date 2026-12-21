@@ -167,14 +167,9 @@ Portfolio Link: ${careerForm.portfolioUrl}
             }`}
           >
             <div className="flex items-center justify-between mb-3">
-              <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
-                <h2 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-tight text-black">
-                  Nirupam Kadam
-                </h2>
-                <span className="font-mono italic text-[10px] uppercase tracking-widest text-neutral-400 font-normal">
-                  Principal Architect &amp; Founder
-                </span>
-              </div>
+              <h2 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-tight text-black">
+                Nirupam Kadam
+              </h2>
               <User className="w-4 h-4 text-neutral-400" />
             </div>
 

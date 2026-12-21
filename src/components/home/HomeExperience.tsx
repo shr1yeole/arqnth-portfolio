@@ -1,191 +1,139 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import { useRouter } from "next/navigation";
 import { gsap } from "gsap";
 import { ChevronDown } from "lucide-react";
 import ArqnthLogo from "@/components/ui/ArqnthLogo";
 import StudioContent from "@/components/studio/StudioContent";
 
 export default function HomeExperience() {
-  const router = useRouter();
-  const [splashDone, setSplashDone] = useState(false);
-  const isAnimatingRef = useRef(false);
+  const [studioPinned, setStudioPinned] = useState(true);
 
   const splashRef = useRef<HTMLDivElement>(null);
-  const splashInnerRef = useRef<HTMLDivElement>(null);
   const floatingLogoRef = useRef<HTMLDivElement>(null);
   const enterBadgeRef = useRef<HTMLDivElement>(null);
   const studioWrapperRef = useRef<HTMLDivElement>(null);
 
-  // Hide the underlying Studio header logo initially so the centered floating logo
-  // can glide directly into its exact slot during the shutter-up transition.
+  // Scroll-scrubbed splash shutter-up & logo-to-header transition:
+  // Progress tracks user's actual scroll position smoothly (0 -> 1 over 85vh),
+  // rather than snapping immediately on the first scroll tick.
   useEffect(() => {
-    const headerLogo = studioWrapperRef.current?.querySelector(
-      'header a[aria-label="Home"]'
-    ) as HTMLElement | null;
-    if (headerLogo && !splashDone) {
-      headerLogo.style.opacity = "0";
-    }
-  }, [splashDone]);
+    let animId: number;
+    let currentProgress = 0;
+    let targetProgress = 0;
+    let cachedDeltaX = 0;
+    let cachedDeltaY = 0;
+    let cachedScale = 0.35;
 
-  // When user scrolls or clicks:
-  // 1. Splash screen shutters UP smoothly to reveal Studio
-  // 2. Centered logo glides smoothly to the Studio Header's top-left logo position
-  const handleOpenStudio = useCallback(() => {
-    if (isAnimatingRef.current || splashDone) return;
-    isAnimatingRef.current = true;
+    const measurePositions = () => {
+      const floatingLogo = floatingLogoRef.current;
+      const headerLogo = studioWrapperRef.current?.querySelector(
+        'header a[aria-label="Home"]'
+      ) as HTMLElement | null;
+      const headerImg = headerLogo?.querySelector("img") as HTMLElement | null;
+      const floatingImg = floatingLogo?.querySelector("img") as HTMLElement | null;
 
-    const splash = splashRef.current;
-    const splashInner = splashInnerRef.current;
-    const floatingLogo = floatingLogoRef.current;
-    const enterBadge = enterBadgeRef.current;
-    const headerLogo = studioWrapperRef.current?.querySelector(
-      'header a[aria-label="Home"]'
-    ) as HTMLElement | null;
-    const headerImg = headerLogo?.querySelector("img") as HTMLElement | null;
-    const floatingImg = floatingLogo?.querySelector("img") as HTMLElement | null;
+      if (floatingLogo && (headerImg || headerLogo)) {
+        // Temporarily reset transform to measure clean resting center rect
+        const prevTransform = floatingLogo.style.transform;
+        gsap.set(floatingLogo, { x: 0, y: 0, scale: 1 });
 
-    if (!splash) {
-      router.push("/studio");
-      return;
-    }
+        const startEl = floatingImg || floatingLogo;
+        const targetEl = headerImg || headerLogo!;
+        const startRect = startEl.getBoundingClientRect();
+        const targetRect = targetEl.getBoundingClientRect();
 
-    const tl = gsap.timeline({
-      onComplete: () => {
-        if (headerLogo) headerLogo.style.opacity = "1";
-        if (floatingLogo) floatingLogo.style.display = "none";
-        splash.style.display = "none";
-        setSplashDone(true);
-        window.history.replaceState(null, "", "/studio");
-      },
-    });
+        cachedDeltaX =
+          targetRect.left + targetRect.width / 2 - (startRect.left + startRect.width / 2);
+        cachedDeltaY =
+          targetRect.top + targetRect.height / 2 - (startRect.top + startRect.height / 2);
+        cachedScale = startRect.height > 0 ? targetRect.height / startRect.height : 0.35;
 
-    // 1. Splash curtain shutters UP smoothly
-    tl.to(
-      splash,
-      {
-        yPercent: -100,
-        duration: 1.15,
-        ease: "power4.inOut",
-      },
-      0
-    );
-
-    // 2. Optical counter-parallax on interior splash photography
-    if (splashInner) {
-      tl.to(
-        splashInner,
-        {
-          yPercent: 20,
-          scale: 1.0,
-          duration: 1.15,
-          ease: "power4.inOut",
-        },
-        0
-      );
-    }
-
-    // 3. Fade out bottom prompt quickly
-    if (enterBadge) {
-      tl.to(
-        enterBadge,
-        {
-          opacity: 0,
-          duration: 0.3,
-          ease: "power2.out",
-        },
-        0
-      );
-    }
-
-    // 4. Logo transitions smoothly from center to the Studio Header logo slot
-    if (floatingLogo && (headerImg || headerLogo)) {
-      const startEl = floatingImg || floatingLogo;
-      const targetEl = headerImg || headerLogo!;
-      const startRect = startEl.getBoundingClientRect();
-      const targetRect = targetEl.getBoundingClientRect();
-
-      const deltaX =
-        targetRect.left + targetRect.width / 2 - (startRect.left + startRect.width / 2);
-      const deltaY =
-        targetRect.top + targetRect.height / 2 - (startRect.top + startRect.height / 2);
-      const targetScale = startRect.height > 0 ? targetRect.height / startRect.height : 0.35;
-
-      tl.to(
-        floatingLogo,
-        {
-          x: deltaX,
-          y: deltaY,
-          scale: targetScale,
-          duration: 1.15,
-          ease: "power4.inOut",
-        },
-        0
-      );
-    }
-  }, [router, splashDone]);
-
-  // Listen for user scroll (wheel / touch swipe / keyboard) to trigger splash shutter-up
-  useEffect(() => {
-    if (splashDone) return;
-
-    let touchStartY = 0;
-
-    const onWheel = (e: WheelEvent) => {
-      if (isAnimatingRef.current) return;
-      e.preventDefault();
-      if (e.deltaY > 4) {
-        handleOpenStudio();
+        floatingLogo.style.transform = prevTransform;
       }
     };
 
-    const onTouchStart = (e: TouchEvent) => {
-      touchStartY = e.touches[0].clientY;
+    measurePositions();
+    window.addEventListener("resize", measurePositions);
+
+    const updateTarget = () => {
+      const transitionDist = Math.max(window.innerHeight * 0.85, 320);
+      targetProgress = Math.max(0, Math.min(1, window.scrollY / transitionDist));
     };
 
-    const onTouchEnd = (e: TouchEvent) => {
-      if (isAnimatingRef.current) return;
-      const deltaY = touchStartY - e.changedTouches[0].clientY;
-      if (deltaY > 24) {
-        handleOpenStudio();
+    window.addEventListener("scroll", updateTarget, { passive: true });
+    updateTarget();
+
+    const tick = () => {
+      const diff = targetProgress - currentProgress;
+      if (Math.abs(diff) < 0.001) {
+        currentProgress = targetProgress;
+      } else {
+        currentProgress += diff * 0.14;
       }
-    };
 
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (isAnimatingRef.current) return;
-      if (
-        e.key === "ArrowDown" ||
-        e.key === "PageDown" ||
-        e.key === "Enter" ||
-        e.key === " "
-      ) {
-        e.preventDefault();
-        handleOpenStudio();
+      // Smooth cubic ease for the visual motion
+      const p = currentProgress;
+      const eased = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+
+      const splash = splashRef.current;
+      const floatingLogo = floatingLogoRef.current;
+      const enterBadge = enterBadgeRef.current;
+      const headerLogo = studioWrapperRef.current?.querySelector(
+        'header a[aria-label="Home"]'
+      ) as HTMLElement | null;
+
+      if (splash) {
+        splash.style.transform = `translate3d(0, ${-eased * 100}%, 0)`;
+        splash.style.pointerEvents = p >= 0.98 ? "none" : "auto";
       }
+
+      if (enterBadge) {
+        enterBadge.style.opacity = `${Math.max(0, 1 - p * 3)}`;
+      }
+
+      const landed = p >= 0.995;
+      setStudioPinned((prev) => (prev !== !landed ? !landed : prev));
+
+      if (floatingLogo) {
+        if (landed) {
+          floatingLogo.style.opacity = "0";
+          if (headerLogo) headerLogo.style.opacity = "1";
+        } else {
+          floatingLogo.style.opacity = "1";
+          if (headerLogo) headerLogo.style.opacity = "0";
+          const scale = 1 + (cachedScale - 1) * eased;
+          floatingLogo.style.transform = `translate3d(${cachedDeltaX * eased}px, ${
+            cachedDeltaY * eased
+          }px, 0) scale(${scale})`;
+        }
+      }
+
+      animId = requestAnimationFrame(tick);
     };
 
-    window.addEventListener("wheel", onWheel, { passive: false });
-    window.addEventListener("touchstart", onTouchStart, { passive: true });
-    window.addEventListener("touchend", onTouchEnd, { passive: true });
-    window.addEventListener("keydown", onKeyDown);
+    animId = requestAnimationFrame(tick);
 
     return () => {
-      window.removeEventListener("wheel", onWheel);
-      window.removeEventListener("touchstart", onTouchStart);
-      window.removeEventListener("touchend", onTouchEnd);
-      window.removeEventListener("keydown", onKeyDown);
+      cancelAnimationFrame(animId);
+      window.removeEventListener("scroll", updateTarget);
+      window.removeEventListener("resize", measurePositions);
     };
-  }, [handleOpenStudio, splashDone]);
+  }, []);
+
+  const handleArrowClick = useCallback(() => {
+    const transitionDist = Math.max(window.innerHeight * 0.85, 320);
+    window.scrollTo({ top: transitionDist, behavior: "smooth" });
+  }, []);
 
   return (
     <div className="relative w-full min-h-screen bg-white overflow-x-hidden">
-      {/* 1. FLOATING BRAND LOGO: Stays centered on pure white splash, then glides to Studio Header on scroll */}
+      {/* Scroll runway for the splash-to-header transition */}
+      <div className="h-[85vh] w-full pointer-events-none" aria-hidden="true" />
+
+      {/* 1. FLOATING BRAND LOGO: Centered on white splash, smoothly scrubbed to Studio Header */}
       <div className="fixed inset-0 z-[60] flex items-center justify-center p-6 pointer-events-none select-none">
-        <div
-          ref={floatingLogoRef}
-          className="will-change-transform"
-        >
+        <div ref={floatingLogoRef} className="will-change-transform">
           <ArqnthLogo
             className="h-44 sm:h-56 md:h-64 lg:h-72 w-auto max-h-[60vh]"
             invert={false}
@@ -193,29 +141,40 @@ export default function HomeExperience() {
         </div>
       </div>
 
-      {/* 2. PURE WHITE FULL-SCREEN SPLASH CURTAIN (SHUTTERS UP ON SCROLL OR CLICK) */}
+      {/* 2. PURE WHITE FULL-SCREEN SPLASH CURTAIN (Scroll-scrubbed shutter up) */}
       <div
         ref={splashRef}
         id="intro-viewport"
-        onClick={handleOpenStudio}
+        onClick={handleArrowClick}
         className="fixed inset-0 z-50 w-full h-screen overflow-hidden bg-white select-none cursor-pointer will-change-transform"
         role="button"
         tabIndex={0}
-        aria-label="Scroll or click anywhere to enter studio"
+        aria-label="Scroll down to enter studio"
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " " || e.key === "ArrowDown") {
+            e.preventDefault();
+            handleArrowClick();
+          }
+        }}
       >
-        <div ref={splashInnerRef} className="relative w-full h-full will-change-transform">
-          {/* Small Down Arrow Only (No Text) */}
-          <div
-            ref={enterBadgeRef}
-            className="absolute bottom-8 sm:bottom-12 left-1/2 -translate-x-1/2 z-30 pointer-events-none"
-          >
-            <ChevronDown className="w-5 h-5 text-neutral-700 animate-bounce" strokeWidth={1.75} />
-          </div>
+        {/* Small Down Arrow Only */}
+        <div
+          ref={enterBadgeRef}
+          className="absolute bottom-8 sm:bottom-12 left-1/2 -translate-x-1/2 z-30 pointer-events-none"
+        >
+          <ChevronDown className="w-5 h-5 text-neutral-700 animate-bounce" strokeWidth={1.75} />
         </div>
       </div>
 
-      {/* 3. PURE WHITE STUDIO CANVAS WITH STATIONARY HEADER */}
-      <div ref={studioWrapperRef} className="relative z-30 w-full min-h-screen bg-white">
+      {/* 3. PURE WHITE STUDIO CANVAS (Pinned behind splash during scroll transition, then scrolls naturally) */}
+      <div
+        ref={studioWrapperRef}
+        className={
+          studioPinned
+            ? "fixed inset-x-0 top-0 z-30 w-full bg-white"
+            : "relative z-30 w-full min-h-screen bg-white"
+        }
+      >
         <StudioContent />
       </div>
     </div>

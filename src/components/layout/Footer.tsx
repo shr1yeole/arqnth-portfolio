@@ -45,14 +45,6 @@ export default function Footer() {
               </li>
               <li className="leading-none">
                 <Link
-                  href="/news"
-                  className="font-label-caps text-label-caps uppercase text-on-surface-variant hover:text-charcoal transition-colors"
-                >
-                  Archive &amp; News
-                </Link>
-              </li>
-              <li className="leading-none">
-                <Link
                   href="/contact-career"
                   className="font-label-caps text-label-caps uppercase text-on-surface-variant hover:text-charcoal transition-colors"
                 >

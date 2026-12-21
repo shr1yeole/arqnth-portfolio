@@ -1,22 +1,41 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import Header from "@/components/layout/Header";
-import HorizontalNewsReel from "@/components/news/HorizontalNewsReel";
 
 export const metadata: Metadata = {
-  title: "News & Chronicles | ArqNTH Designs",
-  description:
-    "Curated architectural dispatches, peer-reviewed monographs, international press features, and competition awards.",
+  title: "News (Archived) | ArqNTH Designs",
+  description: "News & Chronicles section is currently archived.",
 };
 
 export default function NewsPage() {
   return (
-    <main className="relative w-full h-[100dvh] overflow-hidden bg-white flex flex-col justify-between pt-28 sm:pt-32 md:pt-40 lg:pt-44 pb-3 sm:pb-4">
-      {/* Pristine Header with Active NEWS Label */}
-      <Header alwaysTransparent={true} />
+    <main className="relative w-full min-h-screen bg-white flex flex-col justify-center items-center px-6 pt-28 pb-16 text-center">
+      <Header transparentInitially={true} />
 
-      {/* 3D Curved Horizontal News Reel with Bounded Scroll & Centered Info */}
-      <div className="w-full flex-1 flex flex-col items-center justify-center min-h-0 overflow-visible">
-        <HorizontalNewsReel />
+      <div className="max-w-lg space-y-4">
+        <span className="font-mono italic text-xs uppercase tracking-[0.22em] text-neutral-500 block">
+          Archived Section
+        </span>
+        <h1 className="font-headline text-3xl sm:text-4xl font-bold text-charcoal tracking-tight">
+          News &amp; Chronicles
+        </h1>
+        <p className="font-body text-sm sm:text-base text-neutral-600 font-normal leading-relaxed">
+          This section is currently archived. Explore our studio practice or ongoing architectural works below.
+        </p>
+        <div className="pt-4 flex items-center justify-center gap-4">
+          <Link
+            href="/studio"
+            className="px-6 py-2.5 bg-charcoal text-white text-xs font-semibold uppercase tracking-[0.18em] hover:bg-neutral-800 transition-colors"
+          >
+            Studio
+          </Link>
+          <Link
+            href="/projects"
+            className="px-6 py-2.5 border border-neutral-300 text-charcoal text-xs font-semibold uppercase tracking-[0.18em] hover:border-black transition-colors"
+          >
+            Projects
+          </Link>
+        </div>
       </div>
     </main>
   );

@@ -13,10 +13,9 @@ interface HeaderProps {
 
 export default function Header({
   transparentInitially = true,
-  alwaysTransparent = false,
+  alwaysTransparent = true,
 }: HeaderProps) {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const lastScrollYRef = useRef(0);
@@ -24,14 +23,6 @@ export default function Header({
   useEffect(() => {
     const handleScroll = () => {
       const currentY = window.scrollY;
-
-      if (alwaysTransparent) {
-        setScrolled(false);
-      } else if (!transparentInitially) {
-        setScrolled(true);
-      } else {
-        setScrolled(currentY > 40);
-      }
 
       if (currentY <= 40) {
         setHidden(false);
@@ -58,12 +49,8 @@ export default function Header({
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 bg-transparent border-b border-transparent ${
           hidden && !drawerOpen ? "-translate-y-full" : "translate-y-0"
-        } ${
-          scrolled && !alwaysTransparent
-            ? "bg-background/95 backdrop-blur-sm border-b border-border-hairline shadow-none"
-            : "bg-transparent border-b border-transparent"
         }`}
       >
         <div className="min-h-[64px] sm:min-h-[80px] md:min-h-[112px] py-1.5 sm:py-2.5 md:py-3 w-full px-4 sm:px-6 md:px-16 flex items-center justify-between">

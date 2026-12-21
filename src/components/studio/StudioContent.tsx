@@ -47,17 +47,17 @@ export default function StudioContent() {
     <div className="relative w-full min-h-screen bg-white">
       <Header transparentInitially={true} />
 
-      {/* 1. First Screen: Hero Image Below Header */}
-      <div className="w-full h-[100dvh] flex flex-col overflow-hidden">
+      {/* 1. First Screen: Hero Image Below Header (1920x1080 / 16:9) */}
+      <div className="w-full flex flex-col">
         <div className="h-[76px] sm:h-[100px] md:h-[136px] shrink-0" aria-hidden="true" />
-        <section className="relative w-full flex-1 overflow-hidden">
+        <section className="relative w-full max-w-[1920px] mx-auto aspect-[16/9] overflow-hidden">
           <Image
             src="/images/arqnth-render-1.jpg"
             alt="ArqNTH Designs — Studio Architecture"
             fill
             priority
             className="object-cover"
-            sizes="100vw"
+            sizes="(max-width: 1920px) 100vw, 1920px"
           />
         </section>
       </div>

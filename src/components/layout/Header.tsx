@@ -84,48 +84,33 @@ export default function Header({
           />
 
           {/* Drawer Panel */}
-          <aside className="relative z-10 w-full max-w-md h-full bg-white border-l border-border-hairline flex flex-col justify-between px-6 sm:px-10 pt-28 sm:pt-32 pb-10 overflow-y-auto shadow-2xl">
-            <div className="space-y-6 pt-4">
-              <span className="font-label-caps italic text-label-caps uppercase tracking-[0.2em] text-muted block">
-                Navigation
-              </span>
-              <nav className="flex flex-col space-y-5">
-                {navLinks.map((link, idx) => {
-                  const isActive =
-                    pathname === link.href ||
-                    (link.href !== "/" && pathname?.startsWith(link.href));
+          <aside className="relative z-10 w-full max-w-md h-full bg-white border-l border-border-hairline flex flex-col px-6 sm:px-10 pt-28 sm:pt-32 pb-10 overflow-y-auto shadow-2xl">
+            <nav className="flex flex-col space-y-5 pt-4">
+              {navLinks.map((link) => {
+                const isActive =
+                  pathname === link.href ||
+                  (link.href !== "/" && pathname?.startsWith(link.href));
 
-                  return (
-                    <Link
-                      key={link.name}
-                      href={link.href}
-                      onClick={() => setDrawerOpen(false)}
-                      className="group flex items-baseline justify-between py-2.5 border-b border-border-hairline"
+                return (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    onClick={() => setDrawerOpen(false)}
+                    className="group flex items-baseline py-2.5 border-b border-border-hairline"
+                  >
+                    <span
+                      className={`font-headline text-2xl sm:text-3xl transition-colors relative inline-block ${
+                        isActive
+                          ? "text-black font-bold"
+                          : "text-neutral-600 font-bold group-hover:text-black"
+                      }`}
                     >
-                      <span
-                        className={`font-headline text-2xl sm:text-3xl transition-colors relative inline-block ${
-                          isActive
-                            ? "text-black font-bold"
-                            : "text-neutral-600 font-bold group-hover:text-black"
-                        }`}
-                      >
-                        {link.name}
-                      </span>
-                      <span className="font-label-caps text-label-caps text-muted">
-                        0{idx + 1}
-                      </span>
-                    </Link>
-                  );
-                })}
-              </nav>
-            </div>
-
-            <div className="pt-6 border-t border-border-hairline space-y-3">
-              <div className="flex justify-between items-center text-muted font-label-caps text-label-caps tracking-[0.15em] uppercase">
-                <span>Pune Atelier</span>
-                <span>18.5724° N, 73.7749° E</span>
-              </div>
-            </div>
+                      {link.name}
+                    </span>
+                  </Link>
+                );
+              })}
+            </nav>
           </aside>
         </div>
       )}

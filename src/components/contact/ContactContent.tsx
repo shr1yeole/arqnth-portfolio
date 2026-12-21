@@ -113,83 +113,50 @@ Portfolio Link: ${careerForm.portfolioUrl}
               mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
-            <div className="flex items-center justify-between mb-2">
-              <span className="font-mono italic text-[11px] font-normal uppercase tracking-[0.2em] text-neutral-400">
-                01 // Contact the Studio
-              </span>
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-tight text-black">
+                Contact the Studio
+              </h2>
               <Building2 className="w-4 h-4 text-neutral-400" />
             </div>
 
-            <h2 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-tight text-black mb-1.5">
-              Let&apos;s Start a Conversation
-            </h2>
+            {/* Clean Studio Values (No table lines or field titles) */}
+            <div className="flex flex-col space-y-3 w-full text-xs sm:text-sm">
+              <span className="font-display font-bold text-black uppercase tracking-tight">
+                ArqNTH Designs LLP
+              </span>
 
-            <p className="font-body text-xs sm:text-sm text-neutral-600 leading-relaxed font-normal mb-4">
-              Whether you have a project in mind or simply want to connect with our practice, we&apos;d be glad to hear from you.
-            </p>
+              <p className="font-body text-xs sm:text-sm text-neutral-800 leading-snug">
+                312A, Solitaire Business Hub, Balewadi High Street, Baner, Pune – 411045
+              </p>
 
-            {/* Compact Studio Details Table */}
-            <div className="border border-neutral-200/80 rounded-xl overflow-hidden divide-y divide-neutral-200/80 w-full text-xs sm:text-sm">
-              <div className="grid grid-cols-1 sm:grid-cols-12 px-3.5 py-2.5 bg-neutral-50/70 items-baseline gap-1">
-                <span className="sm:col-span-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
-                  Studio
-                </span>
-                <span className="sm:col-span-9 font-display font-bold text-black uppercase tracking-tight">
-                  ArqNTH Designs LLP
-                </span>
-              </div>
+              <a
+                href="tel:+917350260200"
+                className="font-mono text-xs sm:text-sm font-semibold text-black hover:text-neutral-600 transition-colors inline-flex items-center gap-2 w-fit"
+              >
+                <Phone className="w-3.5 h-3.5 text-neutral-400" />
+                <span>+91 7350260200</span>
+              </a>
 
-              <div className="grid grid-cols-1 sm:grid-cols-12 px-3.5 py-2.5 bg-white items-baseline gap-1">
-                <span className="sm:col-span-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
-                  Address
-                </span>
-                <p className="sm:col-span-9 font-body text-xs sm:text-sm text-neutral-800 leading-snug">
-                  312A, Solitaire Business Hub, Balewadi High Street, Baner, Pune – 411045
-                </p>
-              </div>
+              <a
+                href="mailto:arqnthdesigns@gmail.com"
+                className="font-mono text-xs sm:text-sm font-semibold text-black hover:text-neutral-600 transition-colors inline-flex items-center gap-2 w-fit"
+              >
+                <Mail className="w-3.5 h-3.5 text-neutral-400" />
+                <span>arqnthdesigns@gmail.com</span>
+                <ArrowUpRight className="w-3 h-3 text-neutral-400" />
+              </a>
 
-              <div className="grid grid-cols-1 sm:grid-cols-12 px-3.5 py-2.5 bg-neutral-50/70 items-baseline gap-1">
-                <span className="sm:col-span-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
-                  Contact No.
-                </span>
-                <a
-                  href="tel:+917350260200"
-                  className="sm:col-span-9 font-mono text-xs sm:text-sm font-semibold text-black hover:text-neutral-600 transition-colors inline-flex items-center gap-1.5"
-                >
-                  <Phone className="w-3.5 h-3.5 text-neutral-400" />
-                  <span>+91 7350260200</span>
-                </a>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-12 px-3.5 py-2.5 bg-white items-baseline gap-1">
-                <span className="sm:col-span-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
-                  Email ID
-                </span>
-                <a
-                  href="mailto:arqnthdesigns@gmail.com"
-                  className="sm:col-span-9 font-mono text-xs sm:text-sm font-semibold text-black hover:text-neutral-600 transition-colors inline-flex items-center gap-1.5"
-                >
-                  <Mail className="w-3.5 h-3.5 text-neutral-400" />
-                  <span>arqnthdesigns@gmail.com</span>
-                  <ArrowUpRight className="w-3 h-3 text-neutral-400" />
-                </a>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-12 px-3.5 py-2.5 bg-neutral-50/70 items-baseline gap-1">
-                <span className="sm:col-span-3 font-mono text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
-                  Website
-                </span>
-                <a
-                  href="https://arqnthdesigns.in"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="sm:col-span-9 font-mono text-xs sm:text-sm font-semibold text-black hover:text-neutral-600 transition-colors inline-flex items-center gap-1.5"
-                >
-                  <Globe className="w-3.5 h-3.5 text-neutral-400" />
-                  <span>arqnthdesigns.in</span>
-                  <ArrowUpRight className="w-3 h-3 text-neutral-400" />
-                </a>
-              </div>
+              <a
+                href="https://arqnthdesigns.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-xs sm:text-sm font-semibold text-black hover:text-neutral-600 transition-colors inline-flex items-center gap-2 w-fit"
+              >
+                <Globe className="w-3.5 h-3.5 text-neutral-400" />
+                <span>arqnthdesigns.in</span>
+                <ArrowUpRight className="w-3 h-3 text-neutral-400" />
+              </a>
             </div>
           </section>
 
@@ -199,57 +166,46 @@ Portfolio Link: ${careerForm.portfolioUrl}
               mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
-            <div className="flex items-center justify-between mb-2">
-              <span className="font-mono italic text-[11px] font-normal uppercase tracking-[0.2em] text-neutral-400">
-                02 // Principal Contact
-              </span>
+            <div className="flex items-center justify-between mb-3">
+              <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
+                <h2 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-tight text-black">
+                  Nirupam Kadam
+                </h2>
+                <span className="font-mono italic text-[10px] uppercase tracking-widest text-neutral-400 font-normal">
+                  Principal Architect &amp; Founder
+                </span>
+              </div>
               <User className="w-4 h-4 text-neutral-400" />
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-3">
-              <h2 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-tight text-black">
-                Nirupam Kadam
-              </h2>
-              <span className="font-mono italic text-[10px] uppercase tracking-widest text-neutral-400 font-normal">
-                Principal Architect &amp; Founder
-              </span>
-            </div>
+            <div className="flex flex-col space-y-2.5 font-mono text-xs sm:text-sm">
+              <a
+                href="mailto:nirupamkadam17@gmail.com"
+                className="font-semibold text-black hover:text-neutral-600 transition-colors inline-flex items-center gap-2 w-fit"
+              >
+                <Mail className="w-3.5 h-3.5 text-neutral-400" />
+                <span>nirupamkadam17@gmail.com</span>
+                <ArrowUpRight className="w-3 h-3 text-neutral-400" />
+              </a>
 
-            <div className="bg-neutral-50 rounded-xl p-4 border border-neutral-200/80 space-y-2 font-mono text-xs">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-neutral-400 uppercase tracking-wider">Email</span>
-                <a
-                  href="mailto:nirupamkadam17@gmail.com"
-                  className="font-semibold text-black hover:text-neutral-600 transition-colors inline-flex items-center gap-1"
-                >
-                  <span>nirupamkadam17@gmail.com</span>
-                  <ArrowUpRight className="w-3 h-3 text-neutral-400" />
-                </a>
-              </div>
+              <a
+                href="tel:+917350260200"
+                className="font-semibold text-black hover:text-neutral-600 transition-colors inline-flex items-center gap-2 w-fit"
+              >
+                <Phone className="w-3.5 h-3.5 text-neutral-400" />
+                <span>+91 7350260200</span>
+              </a>
 
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-neutral-400 uppercase tracking-wider">Direct</span>
-                <a
-                  href="tel:+917350260200"
-                  className="font-semibold text-black hover:text-neutral-600 transition-colors"
-                >
-                  +91 7350260200
-                </a>
-              </div>
-
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-neutral-400 uppercase tracking-wider">Network</span>
-                <a
-                  href="https://www.linkedin.com/search/results/all/?keywords=Nirupam%20Kadam"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-black hover:text-neutral-600 transition-colors inline-flex items-center gap-1.5"
-                >
-                  <Linkedin className="w-3.5 h-3.5 text-[#0077b5]" />
-                  <span>Nirupam Kadam</span>
-                  <ArrowUpRight className="w-3 h-3 text-neutral-400" />
-                </a>
-              </div>
+              <a
+                href="https://www.linkedin.com/search/results/all/?keywords=Nirupam%20Kadam"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-black hover:text-neutral-600 transition-colors inline-flex items-center gap-2 w-fit"
+              >
+                <Linkedin className="w-3.5 h-3.5 text-[#0077b5]" />
+                <span>Nirupam Kadam</span>
+                <ArrowUpRight className="w-3 h-3 text-neutral-400" />
+              </a>
             </div>
           </section>
         </div>

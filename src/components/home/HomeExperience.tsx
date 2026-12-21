@@ -127,7 +127,11 @@ export default function HomeExperience() {
   }, []);
 
   return (
-    <div className="relative w-full min-h-screen bg-white overflow-x-hidden">
+    <div
+      className={`relative w-full bg-white overflow-x-clip ${
+        studioPinned ? "min-h-[calc(100vh+max(85vh,320px))]" : "min-h-screen"
+      }`}
+    >
       {/* Scroll runway for the splash-to-header transition */}
       <div className="h-[85vh] w-full pointer-events-none" aria-hidden="true" />
 

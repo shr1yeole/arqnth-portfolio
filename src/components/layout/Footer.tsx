@@ -17,7 +17,7 @@ export default function Footer() {
               </p>
             </div>
             <div className="font-label-caps text-label-caps text-muted uppercase tracking-[0.15em]">
-              18.5724° N, 73.7749° E — Pune, Maharashtra
+              Pune, Maharashtra
             </div>
           </div>
 

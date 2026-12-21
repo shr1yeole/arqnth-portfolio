@@ -99,8 +99,6 @@ Portfolio Link: ${careerForm.portfolioUrl}
           </div>
           <div className="font-mono text-xs sm:text-sm text-neutral-400 uppercase tracking-widest flex items-center gap-2">
             <span>Balewadi High St, Pune</span>
-            <span>//</span>
-            <span>18.5724° N, 73.7749° E</span>
           </div>
         </div>
       </div>

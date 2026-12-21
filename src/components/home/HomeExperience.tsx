@@ -1,76 +1,11 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback, memo } from "react";
-import Image from "next/image";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { gsap } from "gsap";
+import { ChevronDown } from "lucide-react";
 import ArqnthLogo from "@/components/ui/ArqnthLogo";
 import StudioContent from "@/components/studio/StudioContent";
-
-interface SlideData {
-  title: string;
-  image: string;
-  alt: string;
-}
-
-const SLIDES: SlideData[] = [
-  {
-    title: "Gateway Waterfront Promenade & Amphitheater",
-    image: "/images/splash/arqnth-render-1.jpg",
-    alt: "Civic waterfront stepped amphitheater and monumental promenade framed by the Gateway of India harbor and sailboats",
-  },
-  {
-    title: "Brick Masonry Arch Garden Courtyard",
-    image: "/images/splash/arqnth-render-2.jpg",
-    alt: "Linear urban park courtyard articulated with exposed brick vaulted arch gateways, geometric paved plazas, and timber pergolas",
-  },
-  {
-    title: "Solar-Equipped High-Rise Monograph Tower",
-    image: "/images/splash/arqnth-render-3.jpg",
-    alt: "Aerial perspective of modern multi-story residential and commercial towers featuring terracotta and precast cladding with solar array roofscape",
-  },
-  {
-    title: "Travertine Marble Grand Atrium",
-    image: "/images/splash/arqnth-render-4.jpg",
-    alt: "Monumental luxury lobby interior with soaring travertine stone columns, cantilevered glass meeting mezzanine, and floating halo luminaires",
-  },
-];
-
-// Self-contained background slideshow: ensures image cycling NEVER triggers re-renders on the 3D logo
-const SplashBackground = memo(function SplashBackground() {
-  const [currentSlide, setCurrentSlide] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % SLIDES.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, []);
-
-  return (
-    <div className="absolute inset-0 w-full h-full pointer-events-none">
-      {SLIDES.map((slide, idx) => (
-        <div
-          key={slide.image}
-          className={`absolute inset-0 w-full h-full transition-all duration-[1200ms] ease-out ${idx === currentSlide
-            ? "opacity-100 scale-105 z-10"
-            : "opacity-0 scale-100 z-0 pointer-events-none"
-            }`}
-        >
-          <Image
-            src={slide.image}
-            alt={slide.alt}
-            fill
-            priority={idx === 0}
-            className="object-cover"
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-charcoal/40 via-transparent to-charcoal/20 pointer-events-none" />
-        </div>
-      ))}
-    </div>
-  );
-});
 
 export default function HomeExperience() {
   const router = useRouter();
@@ -245,11 +180,11 @@ export default function HomeExperience() {
 
   return (
     <div className="relative w-full min-h-screen bg-white overflow-x-hidden">
-      {/* 1. FLOATING BRAND LOGO: Stays centered on splash load, then glides to Studio Header on scroll */}
+      {/* 1. FLOATING BRAND LOGO: Stays centered on pure white splash, then glides to Studio Header on scroll */}
       <div className="fixed inset-0 z-[60] flex items-center justify-center p-6 pointer-events-none select-none">
         <div
           ref={floatingLogoRef}
-          className="will-change-transform drop-shadow-[0_12px_36px_rgba(0,0,0,0.4)]"
+          className="will-change-transform"
         >
           <ArqnthLogo
             className="h-44 sm:h-56 md:h-64 lg:h-72 w-auto max-h-[60vh]"
@@ -258,30 +193,23 @@ export default function HomeExperience() {
         </div>
       </div>
 
-      {/* 2. CINEMATIC FULL-SCREEN SPLASH CURTAIN (SHUTTERS UP ON SCROLL OR CLICK) */}
+      {/* 2. PURE WHITE FULL-SCREEN SPLASH CURTAIN (SHUTTERS UP ON SCROLL OR CLICK) */}
       <div
         ref={splashRef}
         id="intro-viewport"
         onClick={handleOpenStudio}
-        className="fixed inset-0 z-50 w-full h-screen overflow-hidden bg-charcoal select-none cursor-pointer will-change-transform"
+        className="fixed inset-0 z-50 w-full h-screen overflow-hidden bg-white select-none cursor-pointer will-change-transform"
         role="button"
         tabIndex={0}
         aria-label="Scroll or click anywhere to enter studio"
       >
-        <div ref={splashInnerRef} className="absolute inset-0 w-full h-full will-change-transform">
-          {/* Isolated Background Slideshow */}
-          <div className="absolute inset-0 w-full h-full">
-            <SplashBackground />
-          </div>
-
-          {/* Interactive Guidance Micro-prompt */}
+        <div ref={splashInnerRef} className="relative w-full h-full will-change-transform">
+          {/* Small Down Arrow Only (No Text) */}
           <div
             ref={enterBadgeRef}
-            className="absolute bottom-8 sm:bottom-12 left-1/2 -translate-x-1/2 z-30 pointer-events-none whitespace-nowrap text-center"
+            className="absolute bottom-8 sm:bottom-12 left-1/2 -translate-x-1/2 z-30 pointer-events-none"
           >
-            <span className="font-mono text-sm sm:text-base md:text-lg font-medium uppercase tracking-[0.06em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
-              Scroll or click to enter
-            </span>
+            <ChevronDown className="w-5 h-5 text-neutral-700 animate-bounce" strokeWidth={1.75} />
           </div>
         </div>
       </div>

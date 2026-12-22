@@ -287,6 +287,130 @@ export const INITIAL_PROJECTS: Project[] = [
     sort_order: 6,
     is_published: true,
   },
+  {
+    id: "deccan-courtyard",
+    title: "Deccan Courtyard Residence",
+    slug: "deccan-courtyard",
+    location: "Pune, Maharashtra",
+    project_type: "Private Residential",
+    year: 2024,
+    area: "960 sq.m",
+    short_description:
+      "A contemporary courtyard pavilion framed in raw concrete and warm timber, opening onto monsoon-fed landscape terraces.",
+    description:
+      "Deccan Courtyard Residence organizes living spaces around a tranquil planted court, using deep cantilevered eaves and cross-ventilated galleries to temper the seasonal climate of Pune.",
+    design_approach:
+      "Monolithic concrete planes anchor the residence into the basalt slope while timber screens soften daylight across the interior.",
+    credits: {
+      principal_architect: "Nirupam Kadam",
+      lead_designer: "ArqNTH Studio Team",
+      photography: "Unsplash Archive",
+    },
+    cover_image: "https://images.unsplash.com/photo-1747548007151-3de170657400?q=85&w=1600&auto=format&fit=crop",
+    gallery_images: [
+      {
+        url: "https://images.unsplash.com/photo-1747548007151-3de170657400?q=85&w=1600&auto=format&fit=crop",
+        title: "Plate 01: Courtyard Pavilion",
+        caption: "Minimalist concrete and timber facade framing the central garden.",
+        specimen_ref: "REF: DC-01-COURT",
+      },
+    ],
+    sort_order: 7,
+    is_published: true,
+  },
+  {
+    id: "sahyadri-pavilion",
+    title: "Sahyadri Ridge Pavilion",
+    slug: "sahyadri-pavilion",
+    location: "Lonavala, Maharashtra",
+    project_type: "Hospitality & Retreat",
+    year: 2023,
+    area: "1,850 sq.m",
+    short_description:
+      "Cantilevered living planes poised above forested valley contours, balancing deep overhangs with expansive glazing.",
+    description:
+      "Sahyadri Ridge Pavilion hovers lightly above the Western Ghats escarpment, framing panoramic mist-filled valleys through floor-to-ceiling apertures.",
+    design_approach:
+      "Horizontal concrete slabs extend outward to shelter terraces from heavy monsoon rains while maximizing natural daylight.",
+    credits: {
+      principal_architect: "Nirupam Kadam",
+      lead_designer: "ArqNTH Studio Team",
+      photography: "Unsplash Archive",
+    },
+    cover_image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=85&w=1600&auto=format&fit=crop",
+    gallery_images: [
+      {
+        url: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=85&w=1600&auto=format&fit=crop",
+        title: "Plate 01: Valley Overhang",
+        caption: "Cantilevered pavilion volume overlooking the landscaped pool deck.",
+        specimen_ref: "REF: SR-01-RIDGE",
+      },
+    ],
+    sort_order: 8,
+    is_published: true,
+  },
+  {
+    id: "kaveri-conservatory",
+    title: "Kaveri Cultural Conservatory",
+    slug: "kaveri-conservatory",
+    location: "Mysuru, Karnataka",
+    project_type: "Civic & Cultural",
+    year: 2024,
+    area: "3,100 sq.m",
+    short_description:
+      "Interlocking gallery volumes and shaded colonnades designed for craft exhibitions, chamber music, and public gathering.",
+    description:
+      "Kaveri Cultural Conservatory weaves contemporary exhibition halls with open-air performance courts, celebrating regional craft traditions and civic exchange.",
+    design_approach:
+      "Double-height clerestory galleries bring diffused northern light into flexible exhibition spaces.",
+    credits: {
+      principal_architect: "Nirupam Kadam",
+      lead_designer: "ArqNTH Studio Team",
+      photography: "Unsplash Archive",
+    },
+    cover_image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=85&w=1600&auto=format&fit=crop",
+    gallery_images: [
+      {
+        url: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=85&w=1600&auto=format&fit=crop",
+        title: "Plate 01: Exhibition Colonnade",
+        caption: "Clean architectural lines and seamless indoor-outdoor thresholds.",
+        specimen_ref: "REF: KC-01-GALLERY",
+      },
+    ],
+    sort_order: 9,
+    is_published: true,
+  },
+  {
+    id: "banyan-civic-tower",
+    title: "Banyan Civic & Research Tower",
+    slug: "banyan-civic-tower",
+    location: "Bengaluru, Karnataka",
+    project_type: "Institutional & Urban",
+    year: 2025,
+    area: "6,400 sq.m",
+    short_description:
+      "A vertical research commons with recessed sky-courts and high-performance solar shading fins.",
+    description:
+      "Banyan Civic & Research Tower reimagines the urban workplace as a stacked series of shaded botanical terraces and collaborative research studios.",
+    design_approach:
+      "Precision structural glazing paired with deep vertical mullions reduces solar heat gain while maintaining crisp urban presence.",
+    credits: {
+      principal_architect: "Nirupam Kadam",
+      lead_designer: "ArqNTH Studio Team",
+      photography: "Unsplash Archive",
+    },
+    cover_image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=85&w=1600&auto=format&fit=crop",
+    gallery_images: [
+      {
+        url: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=85&w=1600&auto=format&fit=crop",
+        title: "Plate 01: Facade Geometry",
+        caption: "Precision structural grid and rhythmic glass-and-metal envelope.",
+        specimen_ref: "REF: BC-01-TOWER",
+      },
+    ],
+    sort_order: 10,
+    is_published: true,
+  },
 ];
 
 export const INITIAL_NEWS: NewsArticle[] = [

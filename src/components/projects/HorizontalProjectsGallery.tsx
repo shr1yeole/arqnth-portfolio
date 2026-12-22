@@ -127,6 +127,74 @@ export const PROJECTS_DATA: ProjectItem[] = [
       materials: "Hydraulic Lime, Local Sandstone, Permeable Terracotta",
     },
   },
+  {
+    id: "deccan-courtyard",
+    indexStr: "07",
+    title: "DECCAN COURTYARD RESIDENCE",
+    typology: "Private Residential",
+    location: "Pune, Maharashtra",
+    year: "2024",
+    image: "https://images.unsplash.com/photo-1747548007151-3de170657400?q=85&w=1600&auto=format&fit=crop",
+    description:
+      "A contemporary courtyard pavilion framed in raw concrete and warm timber, opening onto monsoon-fed landscape terraces.",
+    specs: {
+      area: "960 sq.m",
+      typology: "Private Residential",
+      status: "Completed",
+      materials: "Exposed Concrete, Burma Teak, Deccan Basalt",
+    },
+  },
+  {
+    id: "sahyadri-pavilion",
+    indexStr: "08",
+    title: "SAHYADRI RIDGE PAVILION",
+    typology: "Hospitality & Retreat",
+    location: "Lonavala, Maharashtra",
+    year: "2023",
+    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=85&w=1600&auto=format&fit=crop",
+    description:
+      "Cantilevered living planes poised above forested valley contours, balancing deep overhangs with expansive glazing.",
+    specs: {
+      area: "1,850 sq.m",
+      typology: "Hospitality & Retreat",
+      status: "Built / Realized",
+      materials: "Board-formed Concrete, Weathering Steel, Stone",
+    },
+  },
+  {
+    id: "kaveri-conservatory",
+    indexStr: "09",
+    title: "KAVERI CULTURAL CONSERVATORY",
+    typology: "Civic & Cultural",
+    location: "Mysuru, Karnataka",
+    year: "2024",
+    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=85&w=1600&auto=format&fit=crop",
+    description:
+      "Interlocking gallery volumes and shaded colonnades designed for craft exhibitions, chamber music, and public gathering.",
+    specs: {
+      area: "3,100 sq.m",
+      typology: "Civic & Cultural",
+      status: "In Progress",
+      materials: "Honed Granite, Architectural Concrete, White Oak",
+    },
+  },
+  {
+    id: "banyan-civic-tower",
+    indexStr: "10",
+    title: "BANYAN CIVIC & RESEARCH TOWER",
+    typology: "Institutional & Urban",
+    location: "Bengaluru, Karnataka",
+    year: "2025",
+    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=85&w=1600&auto=format&fit=crop",
+    description:
+      "A vertical research commons with recessed sky-courts and high-performance solar shading fins.",
+    specs: {
+      area: "6,400 sq.m",
+      typology: "Institutional & Urban",
+      status: "Design Development",
+      materials: "Unitized Low-Iron Glass, Anodized Aluminum, Precast",
+    },
+  },
 ];
 
 export default function HorizontalProjectsGallery() {

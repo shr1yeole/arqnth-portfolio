@@ -87,12 +87,6 @@ Portfolio Link: ${careerForm.portfolioUrl}
       >
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 w-full">
           <div className="space-y-2">
-            <div className="flex items-center gap-2.5">
-              <span className="w-2 h-2 rounded-full bg-black inline-block" />
-              <span className="font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-neutral-500">
-                Atelier Communications &amp; Studio Openings
-              </span>
-            </div>
             <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tight text-black leading-none">
               Contact + Career
             </h1>
@@ -213,9 +207,6 @@ Portfolio Link: ${careerForm.portfolioUrl}
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div>
-              <span className="font-mono italic text-[11px] font-normal uppercase tracking-[0.2em] text-neutral-400 block mb-1">
-                Google Location // Pune Atelier
-              </span>
               <h2 className="font-display text-lg sm:text-xl font-bold uppercase tracking-tight text-black">
                 312A, Solitaire Business Hub, Baner
               </h2>

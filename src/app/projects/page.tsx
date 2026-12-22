@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import Header from "@/components/layout/Header";
-import HorizontalProjectsGallery from "@/components/projects/HorizontalProjectsGallery";
+import AsymmetricalProjectsGrid from "@/components/projects/AsymmetricalProjectsGrid";
 
 export const metadata: Metadata = {
   title: "Projects & Monograph Register | ArqNTH Designs",
@@ -10,12 +10,12 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <main className="relative w-full h-[100dvh] overflow-hidden bg-black">
-      {/* Transparent Header with Active PROJECTS Label */}
+    <main className="relative w-full min-h-screen bg-white">
+      {/* Transparent Header */}
       <Header alwaysTransparent={true} />
 
-      {/* Cinematic Horizontal Scrolling Cards Showcase with Expanding Zoom */}
-      <HorizontalProjectsGallery />
+      {/* HCP-Inspired Asymmetrical Project Showcase Grid */}
+      <AsymmetricalProjectsGrid />
     </main>
   );
 }

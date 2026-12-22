@@ -57,7 +57,7 @@ export default function Header({
           {/* Studio Logo */}
           <div className="flex items-center">
             <Link href="/" className="flex items-center group py-0.5 sm:py-1" aria-label="Home">
-              <ArqnthLogo className="h-10 sm:h-14 md:h-24 lg:h-28 w-auto" />
+              <ArqnthLogo className="h-9 sm:h-12 md:h-16 lg:h-20 w-auto" />
             </Link>
           </div>
 

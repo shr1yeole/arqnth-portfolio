@@ -54,9 +54,17 @@ export default async function ProjectDetailPage({ params }: PageProps) {
     <main className="min-h-screen bg-white text-on-surface">
       <Header transparentInitially={true} />
 
-      {/* 1. Primary Project Image Full-Screen Below Header (1920x1080 / 16:9) with Title & Location at Top-Left */}
+      {/* 1. Project Name (Left) & Location (Right) Above Primary Image + Full-Screen Hero (1920x1080 / 16:9) */}
       <div className="w-full flex flex-col">
         <div className="h-[76px] sm:h-[100px] md:h-[136px] shrink-0" aria-hidden="true" />
+        <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-16 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+          <h1 className="font-headline text-xl sm:text-3xl md:text-4xl font-bold uppercase tracking-tight text-charcoal leading-tight">
+            {project.title}
+          </h1>
+          <p className="font-body italic text-xs sm:text-sm md:text-base text-neutral-500 shrink-0">
+            {project.location}
+          </p>
+        </div>
         <section className="relative w-full max-w-[1920px] mx-auto aspect-[16/9] overflow-hidden bg-neutral-100">
           <Image
             src={project.cover_image}
@@ -66,15 +74,6 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             className="object-cover"
             sizes="(max-width: 1920px) 100vw, 1920px"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-transparent pointer-events-none" />
-          <div className="absolute top-5 left-5 sm:top-8 sm:left-8 md:top-12 md:left-16 z-10 max-w-2xl">
-            <h1 className="font-headline text-xl sm:text-3xl md:text-5xl font-bold uppercase tracking-tight text-white leading-tight">
-              {project.title}
-            </h1>
-            <p className="font-body italic text-xs sm:text-sm md:text-base text-white/90 mt-1">
-              {project.location}
-            </p>
-          </div>
         </section>
       </div>
 

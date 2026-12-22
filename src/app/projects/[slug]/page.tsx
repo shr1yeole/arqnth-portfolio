@@ -58,7 +58,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       <div className="w-full flex flex-col">
         <div className="h-[60px] sm:h-[74px] md:h-[86px] shrink-0" aria-hidden="true" />
         <div className="w-full max-w-[1920px] mx-auto px-3 sm:px-5 md:px-6 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-          <h1 className="font-headline text-xl sm:text-3xl md:text-4xl font-bold uppercase tracking-tight text-charcoal leading-tight">
+          <h1 className="font-headline text-lg sm:text-xl md:text-2xl font-bold uppercase tracking-tight text-charcoal leading-tight">
             {project.title}
           </h1>
           <p className="font-body italic text-xs sm:text-sm md:text-base text-neutral-500 shrink-0">

@@ -49,7 +49,7 @@ export default function Header({
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 bg-transparent border-b border-transparent ${
+        className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 bg-white border-b border-neutral-200/70 ${
           hidden && !drawerOpen ? "-translate-y-full" : "translate-y-0"
         }`}
       >

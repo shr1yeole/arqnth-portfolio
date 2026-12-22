@@ -73,6 +73,7 @@ export default function HomeExperience() {
 
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
+      e.stopImmediatePropagation();
       const delta = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
       targetProgressRef.current = clamp01(targetProgressRef.current + delta / 460);
     };
@@ -83,6 +84,7 @@ export default function HomeExperience() {
 
     const onTouchMove = (e: TouchEvent) => {
       e.preventDefault();
+      e.stopImmediatePropagation();
       const currentY = e.touches[0].clientY;
       const delta = touchLastY - currentY;
       touchLastY = currentY;
@@ -92,20 +94,23 @@ export default function HomeExperience() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "ArrowDown" || e.key === "PageDown") {
         e.preventDefault();
+        e.stopImmediatePropagation();
         targetProgressRef.current = clamp01(targetProgressRef.current + 0.25);
       } else if (e.key === "ArrowUp" || e.key === "PageUp") {
         e.preventDefault();
+        e.stopImmediatePropagation();
         targetProgressRef.current = clamp01(targetProgressRef.current - 0.25);
       } else if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
+        e.stopImmediatePropagation();
         targetProgressRef.current = 1;
       }
     };
 
-    window.addEventListener("wheel", onWheel, { passive: false });
-    window.addEventListener("touchstart", onTouchStart, { passive: true });
-    window.addEventListener("touchmove", onTouchMove, { passive: false });
-    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("wheel", onWheel, { passive: false, capture: true });
+    window.addEventListener("touchstart", onTouchStart, { passive: true, capture: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false, capture: true });
+    window.addEventListener("keydown", onKeyDown, { capture: true });
 
     const tick = () => {
       const target = targetProgressRef.current;
@@ -160,10 +165,10 @@ export default function HomeExperience() {
       document.documentElement.style.overflow = prevHtmlOverflow;
       document.body.style.overflow = prevBodyOverflow;
       window.removeEventListener("resize", measurePositions);
-      window.removeEventListener("wheel", onWheel);
-      window.removeEventListener("touchstart", onTouchStart);
-      window.removeEventListener("touchmove", onTouchMove);
-      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("wheel", onWheel, { capture: true });
+      window.removeEventListener("touchstart", onTouchStart, { capture: true });
+      window.removeEventListener("touchmove", onTouchMove, { capture: true });
+      window.removeEventListener("keydown", onKeyDown, { capture: true });
     };
   }, [splashDone]);
 
@@ -205,7 +210,14 @@ export default function HomeExperience() {
       </div>
 
       {/* 3. PURE WHITE STUDIO CANVAS WITH STATIONARY HEADER */}
-      <div ref={studioWrapperRef} className="relative z-30 w-full min-h-screen bg-white">
+      <div
+        ref={studioWrapperRef}
+        className={
+          splashDone
+            ? "relative z-30 w-full min-h-screen bg-white"
+            : "fixed inset-0 z-30 w-full h-screen overflow-hidden bg-white"
+        }
+      >
         <StudioContent />
       </div>
     </div>

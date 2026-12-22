@@ -1,10 +1,8 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import Link from "next/link";
 import Header from "@/components/layout/Header";
 import { getProjectBySlug, getProjects } from "@/lib/supabase/db";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -46,9 +44,6 @@ export default async function ProjectDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  const allProjects = await getProjects();
-  const relatedProjects = allProjects.filter((p) => p.slug !== project.slug).slice(0, 4);
-
   // Fallback gallery images if project has only cover image
   const galleryPlates =
     project.gallery_images && project.gallery_images.length > 0
@@ -59,65 +54,49 @@ export default async function ProjectDetailPage({ params }: PageProps) {
     <main className="min-h-screen bg-white text-on-surface">
       <Header transparentInitially={true} />
 
-      {/* A & B: TOP SPLIT HERO — Left: Name, Category, Date & Short Description | Right: Main Project Image */}
-      <section className="w-full px-4 sm:px-6 md:px-16 pt-28 sm:pt-32 md:pt-44 lg:pt-48 pb-10 sm:pb-12 border-b border-border-hairline">
-        <div className="mb-6">
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-2 font-label-caps text-label-caps uppercase tracking-[0.2em] text-muted hover:text-charcoal transition-colors"
-          >
-            <ArrowLeft size={13} />
-            <span>Back to Projects</span>
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
-          {/* LEFT (A): Project Name, Category, Date & Short Description */}
-          <div className="md:col-span-6 flex flex-col">
-            <span className="font-label-caps italic text-label-caps uppercase tracking-[0.22em] text-muted block mb-2">
-              {project.project_type} &bull; {project.year}
-            </span>
-
-            <h1 className="font-headline text-3xl sm:text-4xl md:text-5xl font-bold text-charcoal tracking-tight mb-4">
+      {/* 1. Primary Project Image Full-Screen Below Header (1920x1080 / 16:9) with Title & Location at Top-Left */}
+      <div className="w-full flex flex-col">
+        <div className="h-[76px] sm:h-[100px] md:h-[136px] shrink-0" aria-hidden="true" />
+        <section className="relative w-full max-w-[1920px] mx-auto aspect-[16/9] overflow-hidden bg-neutral-100">
+          <Image
+            src={project.cover_image}
+            alt={project.title}
+            fill
+            priority
+            className="object-cover"
+            sizes="(max-width: 1920px) 100vw, 1920px"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-transparent pointer-events-none" />
+          <div className="absolute top-5 left-5 sm:top-8 sm:left-8 md:top-12 md:left-16 z-10 max-w-2xl">
+            <h1 className="font-headline text-xl sm:text-3xl md:text-5xl font-bold uppercase tracking-tight text-white leading-tight">
               {project.title}
             </h1>
-
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono italic text-[11px] uppercase tracking-[0.18em] text-neutral-500 mb-6 pb-4 border-b border-border-hairline">
-              <span>{project.location}</span>
-              {project.area && <span>&bull; {project.area}</span>}
-            </div>
-
-            <p className="font-body text-sm sm:text-base text-charcoal font-normal leading-relaxed mb-4">
-              {project.short_description}
-            </p>
-
-            <p className="font-body text-xs sm:text-sm text-on-surface-variant font-normal leading-relaxed">
-              {project.description}
+            <p className="font-body italic text-xs sm:text-sm md:text-base text-white/90 mt-1">
+              {project.location}
             </p>
           </div>
+        </section>
+      </div>
 
-          {/* RIGHT (B): Featured Project Image */}
-          <div className="md:col-span-6 flex md:justify-end">
-            <div className="relative w-full max-w-2xl aspect-[16/10] bg-neutral-100 overflow-hidden">
-              <Image
-                src={project.cover_image}
-                alt={project.title}
-                fill
-                priority
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 672px"
-              />
-            </div>
-          </div>
+      {/* 2. Centered Project Details */}
+      <section className="w-full max-w-3xl mx-auto px-5 sm:px-8 md:px-12 py-14 sm:py-20 md:py-24 text-center">
+        <div className="font-body italic text-xs sm:text-sm text-neutral-500 uppercase tracking-[0.18em] mb-5">
+          {project.project_type} &bull; {project.year}
+          {project.area ? ` • ${project.area}` : ""}
         </div>
+
+        <p className="font-body text-sm sm:text-base md:text-lg text-charcoal font-normal leading-relaxed mb-4">
+          {project.short_description}
+        </p>
+
+        <p className="font-body text-xs sm:text-sm text-on-surface-variant font-normal leading-relaxed">
+          {project.description}
+        </p>
       </section>
 
-      {/* C: DRAWINGS & IMAGES SECTION */}
-      <section className="w-full px-4 sm:px-6 md:px-16 py-10 sm:py-12 md:py-16 bg-white border-b border-border-hairline">
+      {/* 3. Architectural Drawing & Visual Plates */}
+      <section className="w-full px-4 sm:px-6 md:px-16 pb-16 sm:pb-20 md:pb-24 bg-white">
         <div className="mb-6 sm:mb-8">
-          <span className="font-label-caps italic text-label-caps uppercase tracking-[0.22em] text-muted block mb-1.5">
-            Drawings &amp; Images
-          </span>
           <h2 className="font-headline font-bold text-2xl sm:text-3xl text-charcoal">
             Architectural Drawing &amp; Visual Plates
           </h2>
@@ -179,97 +158,6 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           ))}
         </div>
       </section>
-
-      {/* PHASE 9.4: TACTILE MATERIALITY & SPECIMEN REGISTER */}
-      {project.additional_content?.materials && (
-        <section className="w-full px-4 sm:px-6 md:px-16 py-10 sm:py-14 md:py-20 bg-surface-alt border-b border-border-hairline">
-          <div className="max-w-3xl mb-8 sm:mb-12">
-            <span className="font-label-caps text-label-caps uppercase tracking-[0.25em] text-muted block mb-2">
-              Tectonic Materiality
-            </span>
-            <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl text-charcoal mb-3">
-              Tactile Materiality &amp; Specimen Register
-            </h2>
-            <p className="font-body text-xs sm:text-sm text-on-surface-variant font-light leading-relaxed">
-              Every material utilized in {project.title} is specified according to strict mineral provenance, structural load capacity, and natural weathering characteristics.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-            {project.additional_content.materials.map((mat) => (
-              <div
-                key={mat.name}
-                className="bg-canvas p-3.5 sm:p-5 border border-border-hairline flex flex-col justify-between"
-              >
-                <div>
-                  <span className="font-label-caps text-[10px] sm:text-label-caps uppercase tracking-widest text-muted block mb-2 sm:mb-3 line-clamp-1">
-                    {mat.origin}
-                  </span>
-                  <h3 className="font-headline text-base sm:text-xl text-charcoal mb-1.5">{mat.name}</h3>
-                  <div className="text-[10px] sm:text-xs text-muted font-label-caps uppercase tracking-wide mb-3">
-                    Finish: {mat.finish}
-                  </div>
-                </div>
-                <p className="font-body text-[11px] sm:text-xs text-on-surface-variant font-light leading-relaxed pt-3 border-t border-border-hairline">
-                  {mat.spec}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* PHASE 9.5: RELATED MONOGRAPHS IN REGISTER (2x2 Grid) */}
-      {relatedProjects.length > 0 && (
-        <section className="w-full px-4 sm:px-6 md:px-16 py-12 sm:py-16 md:py-20 bg-canvas">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 sm:mb-12 gap-4">
-            <div>
-              <span className="font-label-caps text-label-caps uppercase tracking-[0.25em] text-muted block mb-2">
-                Comparative Studies
-              </span>
-              <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl text-charcoal">
-                Related Monographs in the Register
-              </h2>
-            </div>
-            <Link
-              href="/projects"
-              className="inline-flex items-center gap-2 font-label-caps text-label-caps uppercase tracking-[0.2em] text-charcoal hover:text-muted transition-colors group"
-            >
-              <span>Explore Complete Archive</span>
-              <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
-            {relatedProjects.map((rel) => (
-              <Link
-                key={rel.id}
-                href={`/projects/${rel.slug}`}
-                className="group flex flex-col space-y-2 sm:space-y-3"
-              >
-                <div className="relative w-full aspect-[4/3] sm:aspect-[16/10] bg-surface-container overflow-hidden border border-border-hairline">
-                  <Image
-                    src={rel.cover_image}
-                    alt={rel.title}
-                    fill
-                    className="object-cover grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
-                    sizes="(max-width: 768px) 50vw, 25vw"
-                  />
-                </div>
-                <div className="flex justify-between items-baseline gap-2 pt-0.5">
-                  <h3 className="font-headline text-sm sm:text-lg text-charcoal group-hover:text-muted transition-colors line-clamp-1">
-                    {rel.title}
-                  </h3>
-                  <span className="font-label-caps text-[10px] sm:text-label-caps text-muted shrink-0">{rel.year}</span>
-                </div>
-                <p className="font-label-caps text-[10px] sm:text-label-caps text-muted uppercase tracking-wider line-clamp-1">
-                  {rel.location} • {rel.project_type}
-                </p>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
     </main>
   );
 }

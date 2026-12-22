@@ -53,7 +53,7 @@ export default function AsymmetricalProjectsGrid() {
   return (
     <div className="w-full min-h-screen flex flex-col bg-white">
       {/* Header Spacer */}
-      <div className="h-[56px] sm:h-[68px] md:h-[76px] shrink-0" aria-hidden="true" />
+      <div className="h-[60px] sm:h-[74px] md:h-[86px] shrink-0" aria-hidden="true" />
 
       {/* Vertically Scrollable Asymmetrical Grid (10 Projects) */}
       <div className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 auto-rows-[260px] sm:auto-rows-[280px] md:auto-rows-[150px] lg:auto-rows-[185px] gap-1.5 sm:gap-2 p-1.5 sm:p-2 pb-10 bg-white">

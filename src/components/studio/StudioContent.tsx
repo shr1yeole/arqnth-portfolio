@@ -49,7 +49,7 @@ export default function StudioContent() {
 
       {/* 1. First Screen: Hero Image Below Header (1920x1080 / 16:9) */}
       <div className="w-full flex flex-col">
-        <div className="h-[56px] sm:h-[68px] md:h-[76px] shrink-0" aria-hidden="true" />
+        <div className="h-[60px] sm:h-[74px] md:h-[86px] shrink-0" aria-hidden="true" />
         <section className="relative w-full max-w-[1920px] mx-auto aspect-[16/9] overflow-hidden">
           <Image
             src="/images/arqnth-render-1.jpg"

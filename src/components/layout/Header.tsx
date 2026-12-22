@@ -53,11 +53,11 @@ export default function Header({
           hidden && !drawerOpen ? "-translate-y-full" : "translate-y-0"
         }`}
       >
-        <div className="min-h-[48px] sm:min-h-[56px] md:min-h-[64px] py-1 sm:py-1.5 w-full px-4 sm:px-6 md:px-16 flex items-center justify-between">
+        <div className="min-h-[52px] sm:min-h-[62px] md:min-h-[72px] py-1.5 sm:py-2 w-full px-4 sm:px-6 md:px-16 flex items-center justify-between">
           {/* Studio Logo */}
           <div className="flex items-center">
             <Link href="/" className="flex items-center group py-0.5" aria-label="Home">
-              <ArqnthLogo className="h-8 sm:h-10 md:h-12 lg:h-14 w-auto" />
+              <ArqnthLogo className="h-9 sm:h-11 md:h-14 lg:h-16 w-auto" />
             </Link>
           </div>
 
@@ -69,7 +69,7 @@ export default function Header({
             aria-label="Toggle navigation drawer"
             aria-expanded={drawerOpen}
           >
-            {drawerOpen ? <X size={22} /> : <Menu size={22} />}
+            {drawerOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </header>

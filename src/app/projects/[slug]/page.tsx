@@ -56,7 +56,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
       {/* 1. Project Name (Left) & Location (Right) Above Primary Image + Full-Screen Hero (1920x1080 / 16:9) */}
       <div className="w-full flex flex-col">
-        <div className="h-[76px] sm:h-[100px] md:h-[136px] shrink-0" aria-hidden="true" />
+        <div className="h-[64px] sm:h-[80px] md:h-[100px] shrink-0" aria-hidden="true" />
         <div className="w-full max-w-[1920px] mx-auto px-3 sm:px-5 md:px-6 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
           <h1 className="font-headline text-xl sm:text-3xl md:text-4xl font-bold uppercase tracking-tight text-charcoal leading-tight">
             {project.title}

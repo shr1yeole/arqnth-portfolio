@@ -32,6 +32,7 @@ export default function HomeExperience() {
     window.scrollTo(0, 0);
 
     let animId = 0;
+    let unlockTimer: ReturnType<typeof setTimeout> | null = null;
     let deltaX = 0;
     let deltaY = 0;
     let targetScale = 0.35;
@@ -69,6 +70,7 @@ export default function HomeExperience() {
 
     measurePositions();
     window.addEventListener("resize", measurePositions);
+    window.addEventListener("load", measurePositions);
 
     const headerLogoInitial = getHeaderLogo();
     if (headerLogoInitial) {
@@ -76,18 +78,22 @@ export default function HomeExperience() {
     }
 
     const completeSplash = () => {
-      document.documentElement.style.overflow = prevHtmlOverflow;
-      document.body.style.overflow = prevBodyOverflow;
+      autoCompletingRef.current = true;
       const headerLogo = getHeaderLogo();
       if (headerLogo) headerLogo.style.opacity = "1";
       if (floatingLogoRef.current) floatingLogoRef.current.style.display = "none";
       if (splashRef.current) splashRef.current.style.display = "none";
       if (scrimRef.current) scrimRef.current.style.display = "none";
-      if (studioWrapperRef.current) {
-        studioWrapperRef.current.style.transform = "";
-      }
-      setSplashDone(true);
+      window.scrollTo(0, 0);
       window.history.replaceState(null, "", "/studio");
+
+      // Hold page scroll lock briefly so leftover wheel/trackpad inertia from
+      // opening the shutter cannot scroll the Studio page before the header settles.
+      unlockTimer = setTimeout(() => {
+        document.documentElement.style.overflow = prevHtmlOverflow;
+        document.body.style.overflow = prevBodyOverflow;
+        setSplashDone(true);
+      }, 220);
     };
 
     const tick = () => {
@@ -106,7 +112,6 @@ export default function HomeExperience() {
       const scrim = scrimRef.current;
       const floatingLogo = floatingLogoRef.current;
       const enterBadge = enterBadgeRef.current;
-      const studioWrapper = studioWrapperRef.current;
 
       if (splash) {
         splash.style.transform = `translate3d(0, ${-p * 100}%, 0)`;
@@ -114,11 +119,6 @@ export default function HomeExperience() {
 
       if (scrim) {
         scrim.style.opacity = `${Math.max(0, 1 - p)}`;
-      }
-
-      if (studioWrapper) {
-        const revealScale = 1.03 - 0.03 * eased;
-        studioWrapper.style.transform = `scale(${revealScale})`;
       }
 
       if (enterBadge) {
@@ -132,7 +132,7 @@ export default function HomeExperience() {
         }px, 0) scale(${scale})`;
       }
 
-      if (targetProgressRef.current >= 1 && p >= 0.995) {
+      if (targetProgressRef.current >= 1 && p >= 0.999) {
         completeSplash();
         return;
       }
@@ -185,10 +185,12 @@ export default function HomeExperience() {
     window.addEventListener("keydown", onKeyDown);
 
     return () => {
+      if (unlockTimer) clearTimeout(unlockTimer);
       document.documentElement.style.overflow = prevHtmlOverflow;
       document.body.style.overflow = prevBodyOverflow;
       cancelAnimationFrame(animId);
       window.removeEventListener("resize", measurePositions);
+      window.removeEventListener("load", measurePositions);
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);

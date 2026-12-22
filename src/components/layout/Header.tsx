@@ -49,9 +49,8 @@ export default function Header({
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 bg-white border-b border-neutral-200/70 ${
-          hidden && !drawerOpen ? "-translate-y-full" : "translate-y-0"
-        }`}
+        className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 bg-white border-b border-neutral-200/70 ${hidden && !drawerOpen ? "-translate-y-full" : "translate-y-0"
+          }`}
       >
         <div className="min-h-[52px] sm:min-h-[62px] md:min-h-[72px] py-1.5 sm:py-2 w-full px-4 sm:px-6 md:px-16 flex items-center justify-between">
           {/* Studio Logo */}
@@ -99,11 +98,10 @@ export default function Header({
                     className="group flex items-baseline py-2.5 border-b border-border-hairline"
                   >
                     <span
-                      className={`font-headline text-2xl sm:text-3xl transition-colors relative inline-block ${
-                        isActive
+                      className={`font-headline text-2xl sm:text-3xl transition-colors relative inline-block ${isActive
                           ? "text-black font-bold"
                           : "text-neutral-600 font-bold group-hover:text-black"
-                      }`}
+                        }`}
                     >
                       {link.name}
                     </span>

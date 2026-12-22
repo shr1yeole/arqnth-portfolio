@@ -20,6 +20,13 @@ export default function HomeExperience() {
   useEffect(() => {
     if (splashDone) return;
 
+    // Lock page scroll completely while the shutter is opening so StudioContent stays stationary
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    window.scrollTo(0, 0);
+
     let animId = 0;
     let currentProgress = 0;
     let cachedDeltaX = 0;
@@ -128,15 +135,16 @@ export default function HomeExperience() {
 
       if (floatingLogo) {
         const scale = 1 + (cachedScale - 1) * p;
-        floatingLogo.style.transform = `translate3d(${cachedDeltaX * p}px, ${
-          cachedDeltaY * p
-        }px, 0) scale(${scale})`;
+        floatingLogo.style.transform = `translate3d(${cachedDeltaX * p}px, ${cachedDeltaY * p
+          }px, 0) scale(${scale})`;
       }
 
       if (p >= 0.995 && target >= 0.995) {
         if (headerLogo) headerLogo.style.opacity = "1";
         if (floatingLogo) floatingLogo.style.display = "none";
         if (splash) splash.style.display = "none";
+        document.documentElement.style.overflow = prevHtmlOverflow;
+        document.body.style.overflow = prevBodyOverflow;
         setSplashDone(true);
         window.history.replaceState(null, "", "/studio");
         return;
@@ -149,6 +157,8 @@ export default function HomeExperience() {
 
     return () => {
       cancelAnimationFrame(animId);
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
       window.removeEventListener("resize", measurePositions);
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("touchstart", onTouchStart);

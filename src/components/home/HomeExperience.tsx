@@ -25,6 +25,12 @@ export default function HomeExperience() {
   useEffect(() => {
     if (splashDone) return;
 
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    window.scrollTo(0, 0);
+
     let animId = 0;
     let deltaX = 0;
     let deltaY = 0;
@@ -70,6 +76,8 @@ export default function HomeExperience() {
     }
 
     const completeSplash = () => {
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
       const headerLogo = getHeaderLogo();
       if (headerLogo) headerLogo.style.opacity = "1";
       if (floatingLogoRef.current) floatingLogoRef.current.style.display = "none";
@@ -177,6 +185,8 @@ export default function HomeExperience() {
     window.addEventListener("keydown", onKeyDown);
 
     return () => {
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
       cancelAnimationFrame(animId);
       window.removeEventListener("resize", measurePositions);
       window.removeEventListener("wheel", onWheel);

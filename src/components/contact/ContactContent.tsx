@@ -87,7 +87,7 @@ Portfolio Link: ${careerForm.portfolioUrl}
       >
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 w-full">
           <div className="space-y-2">
-            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-tight text-black leading-none">
+            <h1 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-black leading-none">
               Contact + Career
             </h1>
           </div>

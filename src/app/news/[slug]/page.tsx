@@ -55,7 +55,7 @@ export default async function NewsArticlePage({ params }: PageProps) {
       <Header transparentInitially={true} />
 
       {/* Top Header & Breadcrumb */}
-      <article className="w-full pt-32 pb-24">
+      <article className="w-full pt-24 sm:pt-28 md:pt-36 pb-24">
         <div className="max-w-4xl mx-auto px-6 md:px-12">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 sm:pb-8 mb-8 border-b border-border-hairline">
             <Link

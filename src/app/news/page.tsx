@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function NewsPage() {
   return (
-    <main className="relative w-full min-h-screen bg-white flex flex-col justify-center items-center px-6 pt-28 pb-16 text-center">
+    <main className="relative w-full min-h-screen bg-white flex flex-col justify-center items-center px-6 pt-24 sm:pt-28 md:pt-36 pb-16 text-center">
       <Header transparentInitially={true} />
 
       <div className="max-w-lg space-y-4">

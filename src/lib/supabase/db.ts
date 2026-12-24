@@ -157,6 +157,7 @@ export async function recordEnquiry(enquiry: Enquiry): Promise<{ success: boolea
     if (isSupabaseConfigured()) {
       // Uses the SSR server client with RLS rather than bypassing RLS with a service-role key.
       // Public inserts rely on a restricted INSERT RLS policy on the `enquiries` table.
+      // Administrative fields (e.g. `status`) are never accepted from callers.
       const supabase = await createClient();
       const { error } = await supabase
         .from("enquiries")
@@ -164,10 +165,12 @@ export async function recordEnquiry(enquiry: Enquiry): Promise<{ success: boolea
           {
             name: enquiry.name,
             email: enquiry.email,
+            phone: enquiry.phone ?? null,
+            portfolio_url: enquiry.portfolio_url ?? null,
             subject: enquiry.subject,
             message: enquiry.message,
             enquiry_type: enquiry.enquiry_type,
-            created_at: new Date().toISOString(),
+            status: "new",
           },
         ]);
 

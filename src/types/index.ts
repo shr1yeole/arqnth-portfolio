@@ -96,9 +96,12 @@ export interface Enquiry {
   id?: string;
   name: string;
   email: string;
+  phone?: string;
+  portfolio_url?: string;
   subject: string;
   message: string;
   enquiry_type: string;
   created_at?: string;
+  updated_at?: string;
 }
 

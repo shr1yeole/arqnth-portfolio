@@ -91,7 +91,7 @@ export default function StudioContent() {
         <div className="h-[60px] sm:h-[74px] md:h-[86px] shrink-0" aria-hidden="true" />
         <section className="relative w-full max-w-[1920px] mx-auto aspect-[16/9] overflow-hidden">
           <Image
-            src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=90&w=3840&auto=format&fit=crop"
+            src="/images/studio/studio-hero.jpg"
             alt="ArqNTH Designs — Studio Architecture"
             fill
             priority

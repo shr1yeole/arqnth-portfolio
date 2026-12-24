@@ -103,7 +103,7 @@ Portfolio Link: ${careerForm.portfolioUrl}
         <div className="lg:col-span-6 flex flex-col gap-5">
           {/* 01. Contact the Studio (Compact) */}
           <section
-            className={`bg-white rounded-2xl p-5 sm:p-6 border border-neutral-200/90 shadow-sm transition-all duration-1000 delay-150 ease-out transform ${
+            className={`py-2 transition-all duration-1000 delay-150 ease-out transform ${
               mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
@@ -156,7 +156,7 @@ Portfolio Link: ${careerForm.portfolioUrl}
 
           {/* 02. Principal Contact (Compact) */}
           <section
-            className={`bg-white rounded-2xl p-5 sm:p-6 border border-neutral-200/90 shadow-sm transition-all duration-1000 delay-300 ease-out transform ${
+            className={`pt-4 transition-all duration-1000 delay-300 ease-out transform ${
               mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
@@ -201,7 +201,7 @@ Portfolio Link: ${careerForm.portfolioUrl}
 
         {/* RIGHT COLUMN: Embedded Google Map Beside Both Compact Contact Cards */}
         <section
-          className={`lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 border border-neutral-200/90 shadow-sm flex flex-col justify-between transition-all duration-1000 delay-300 ease-out transform ${
+          className={`lg:col-span-6 py-2 flex flex-col justify-between transition-all duration-1000 delay-300 ease-out transform ${
             mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
@@ -243,7 +243,7 @@ Portfolio Link: ${careerForm.portfolioUrl}
           mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
         }`}
       >
-        <div className="bg-white rounded-3xl p-8 sm:p-12 md:p-14 border border-neutral-200/90 shadow-sm w-full">
+        <div className="pt-8 md:pt-12 border-t border-neutral-200/90 w-full">
           <div className="w-full mb-10 pb-6 border-b border-neutral-100">
             <div>
               <span className="font-mono italic text-xs font-normal tracking-wide text-neutral-400 block mb-2">

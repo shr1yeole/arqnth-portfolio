@@ -576,8 +576,29 @@ CREATE POLICY "Admins can delete enquiries"
 -- ============================================================================
 -- 11. SUPABASE STORAGE BUCKETS & POLICIES (PUBLIC ASSETS VS PRIVATE DRAFTS)
 -- ============================================================================
+-- IMPORTANT MEDIA WORKFLOW RULE:
+--   * Public buckets (`projects`, `studio`, `news`, `team`) are for PUBLISHED
+--     website assets only.
+--   * UNPUBLISHED / DRAFT images MUST be uploaded to the private `drafts` bucket
+--     (never to public buckets) and moved to a public bucket only upon publish.
 
--- Create buckets safely without overwriting existing bucket visibility on conflict
+-- Fail safely if a `drafts` bucket already exists with public visibility
+DO $$
+DECLARE
+  v_drafts_public BOOLEAN;
+BEGIN
+  SELECT public INTO v_drafts_public
+  FROM storage.buckets
+  WHERE id = 'drafts';
+
+  IF v_drafts_public IS TRUE THEN
+    RAISE EXCEPTION
+      'Migration aborted: existing storage bucket "drafts" is public (expected private: public = false). Verify and switch it to private manually before re-running.';
+  END IF;
+END $$;
+
+-- Create missing buckets and enforce 10 MB + image MIME restrictions on all five
+-- buckets WITHOUT modifying existing bucket visibility (`public` is not updated)
 INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 VALUES
   ('projects', 'projects', true, 10485760, ARRAY['image/jpeg', 'image/png', 'image/webp', 'image/avif']),
@@ -585,7 +606,10 @@ VALUES
   ('news', 'news', true, 10485760, ARRAY['image/jpeg', 'image/png', 'image/webp', 'image/avif']),
   ('team', 'team', true, 10485760, ARRAY['image/jpeg', 'image/png', 'image/webp', 'image/avif']),
   ('drafts', 'drafts', false, 10485760, ARRAY['image/jpeg', 'image/png', 'image/webp', 'image/avif'])
-ON CONFLICT (id) DO NOTHING;
+ON CONFLICT (id) DO UPDATE
+SET
+  file_size_limit = EXCLUDED.file_size_limit,
+  allowed_mime_types = EXCLUDED.allowed_mime_types;
 
 -- Clean up any older storage policies before creating scoped policies
 DROP POLICY IF EXISTS "Public can view media objects" ON storage.objects;

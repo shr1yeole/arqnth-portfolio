@@ -87,11 +87,11 @@ Portfolio Link: ${careerForm.portfolioUrl}
       >
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 w-full">
           <div className="space-y-2">
-            <h1 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-black leading-none">
-              Contact + Career
+            <h1 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-black leading-none">
+              Contact + career
             </h1>
           </div>
-          <div className="font-mono text-xs sm:text-sm text-neutral-400 uppercase tracking-widest flex items-center gap-2">
+          <div className="font-mono text-xs sm:text-sm text-neutral-400 tracking-wide flex items-center gap-2">
             <span>Balewadi High St, Pune</span>
           </div>
         </div>
@@ -108,15 +108,15 @@ Portfolio Link: ${careerForm.portfolioUrl}
             }`}
           >
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-tight text-black">
-                Contact the Studio
+              <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-black">
+                Contact the studio
               </h2>
               <Building2 className="w-4 h-4 text-neutral-400" />
             </div>
 
             {/* Clean Studio Values (No table lines or field titles) */}
             <div className="flex flex-col space-y-3 w-full text-xs sm:text-sm">
-              <span className="font-display font-bold text-black uppercase tracking-tight">
+              <span className="font-display font-bold text-black tracking-tight">
                 ArqNTH Designs LLP
               </span>
 
@@ -161,7 +161,7 @@ Portfolio Link: ${careerForm.portfolioUrl}
             }`}
           >
             <div className="flex items-center justify-between mb-3">
-              <h2 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-tight text-black">
+              <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-black">
                 Nirupam Kadam
               </h2>
               <User className="w-4 h-4 text-neutral-400" />
@@ -207,7 +207,7 @@ Portfolio Link: ${careerForm.portfolioUrl}
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div>
-              <h2 className="font-display text-lg sm:text-xl font-bold uppercase tracking-tight text-black">
+              <h2 className="font-display text-lg sm:text-xl font-bold tracking-tight text-black">
                 312A, Solitaire Business Hub, Baner
               </h2>
             </div>
@@ -216,10 +216,10 @@ Portfolio Link: ${careerForm.portfolioUrl}
               href="https://maps.google.com/?q=Solitaire+Business+Hub+Balewadi+High+Street+Pune"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-neutral-300 bg-neutral-50 hover:bg-black hover:text-white hover:border-black transition-colors font-mono text-[11px] font-semibold uppercase tracking-wider text-black self-start sm:self-auto shrink-0"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-neutral-300 bg-neutral-50 hover:bg-black hover:text-white hover:border-black transition-colors font-mono text-[11px] font-semibold tracking-wide text-black self-start sm:self-auto shrink-0"
             >
               <MapPin className="w-3.5 h-3.5" />
-              <span>Open Map</span>
+              <span>Open map</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
@@ -246,11 +246,11 @@ Portfolio Link: ${careerForm.portfolioUrl}
         <div className="bg-white rounded-3xl p-8 sm:p-12 md:p-14 border border-neutral-200/90 shadow-sm w-full">
           <div className="w-full mb-10 pb-6 border-b border-neutral-100">
             <div>
-              <span className="font-mono italic text-xs font-normal uppercase tracking-[0.2em] text-neutral-400 block mb-2">
-                Careers // Join Our Team
+              <span className="font-mono italic text-xs font-normal tracking-wide text-neutral-400 block mb-2">
+                Careers // Join our team
               </span>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-black">
-                Grow With Us
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-black">
+                Grow with us
               </h2>
             </div>
           </div>
@@ -258,8 +258,8 @@ Portfolio Link: ${careerForm.portfolioUrl}
             {careerSuccess ? (
               <div className="p-8 sm:p-12 bg-neutral-50 rounded-2xl border border-neutral-200 text-center space-y-4 max-w-xl mx-auto animate-in zoom-in-95 duration-400">
                 <CheckCircle2 className="w-12 h-12 text-black mx-auto stroke-1" />
-                <h3 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-tight text-black">
-                  Application Received
+                <h3 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-black">
+                  Application received
                 </h3>
                 <p className="font-body text-sm text-neutral-600 leading-relaxed font-light">
                   Thank you for sharing your portfolio with ArqNTH. Our studio team will review your work and reach out when relevant roles open.
@@ -267,9 +267,9 @@ Portfolio Link: ${careerForm.portfolioUrl}
                 <button
                   type="button"
                   onClick={() => setCareerSuccess(false)}
-                  className="mt-4 px-6 py-2.5 rounded-full bg-black text-white font-mono text-xs uppercase tracking-wider hover:bg-neutral-800 transition-colors cursor-pointer"
+                  className="mt-4 px-6 py-2.5 rounded-full bg-black text-white font-mono text-xs tracking-wide hover:bg-neutral-800 transition-colors cursor-pointer"
                 >
-                  Submit Another Application
+                  Submit another application
                 </button>
               </div>
             ) : (
@@ -284,8 +284,8 @@ Portfolio Link: ${careerForm.portfolioUrl}
                 {/* Minimal 3-Field Grid: Applicant Name, Email ID, Portfolio Link */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 w-full">
                   <div className="space-y-2">
-                    <label className="block font-mono text-xs uppercase tracking-wider font-semibold text-neutral-600">
-                      Applicant Name <span className="text-red-500">*</span>
+                    <label className="block font-mono text-xs tracking-wide font-semibold text-neutral-600">
+                      Applicant name <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="text"
@@ -298,7 +298,7 @@ Portfolio Link: ${careerForm.portfolioUrl}
                   </div>
 
                   <div className="space-y-2">
-                    <label className="block font-mono text-xs uppercase tracking-wider font-semibold text-neutral-600">
+                    <label className="block font-mono text-xs tracking-wide font-semibold text-neutral-600">
                       Email ID <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -312,8 +312,8 @@ Portfolio Link: ${careerForm.portfolioUrl}
                   </div>
 
                   <div className="space-y-2">
-                    <label className="block font-mono text-xs uppercase tracking-wider font-semibold text-neutral-600">
-                      Portfolio Link <span className="text-red-500">*</span>
+                    <label className="block font-mono text-xs tracking-wide font-semibold text-neutral-600">
+                      Portfolio link <span className="text-red-500">*</span>
                     </label>
                     <input
                       type="url"
@@ -334,9 +334,9 @@ Portfolio Link: ${careerForm.portfolioUrl}
                   <button
                     type="submit"
                     disabled={careerLoading}
-                    className="px-8 py-3.5 rounded-xl bg-black text-white hover:bg-neutral-800 disabled:bg-neutral-400 transition-all duration-200 font-mono text-xs uppercase tracking-widest font-semibold flex items-center justify-center gap-2 group shadow-sm cursor-pointer"
+                    className="px-8 py-3.5 rounded-xl bg-black text-white hover:bg-neutral-800 disabled:bg-neutral-400 transition-all duration-200 font-mono text-xs tracking-wide font-semibold flex items-center justify-center gap-2 group shadow-sm cursor-pointer"
                   >
-                    <span>{careerLoading ? "Submitting..." : "Submit Application"}</span>
+                    <span>{careerLoading ? "Submitting..." : "Submit application"}</span>
                     <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </button>
                 </div>

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ArqnthLogo from "@/components/ui/ArqnthLogo";
 import {
-  LayoutDashboard,
   Building2,
   ExternalLink,
   LogOut,
@@ -14,7 +13,6 @@ export default function AdminNav() {
   const pathname = usePathname();
 
   const links = [
-    { name: "Overview", href: "/admin", icon: LayoutDashboard },
     { name: "Projects", href: "/admin/projects", icon: Building2 },
     // Archived for now: { name: "News & Monographs", href: "/admin/news", icon: Newspaper },
   ];

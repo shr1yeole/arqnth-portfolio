@@ -1,17 +1,15 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { 
-  Building2, 
-  Mail, 
-  Phone, 
-  MapPin, 
-  Globe, 
-  Linkedin, 
-  ArrowUpRight, 
-  CheckCircle2, 
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Globe,
+  Linkedin,
+  ArrowUpRight,
+  CheckCircle2,
   AlertCircle,
-  User
 } from "lucide-react";
 
 export default function ContactContent() {
@@ -97,80 +95,75 @@ Portfolio Link: ${careerForm.portfolioUrl}
         </div>
       </div>
 
-      {/* TOP GRID: Left = Compact 01 & 02 Contact Cards | Right = Interactive Google Map */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 mb-12 md:mb-14 w-full items-stretch">
-        {/* LEFT COLUMN: Compact 01. Contact the Studio & 02. Principal Contact */}
-        <div className="lg:col-span-6 flex flex-col gap-5">
-          {/* 01. Contact the Studio (Compact) */}
+      {/* TOP GRID: Left = Studio & Principal Contact | Right = Minimal Interactive Google Map */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 mb-14 md:mb-16 w-full items-stretch">
+        {/* LEFT COLUMN: Contact the studio & Nirupam Kadam */}
+        <div className="lg:col-span-5 flex flex-col justify-between gap-8 lg:pr-10 lg:border-r lg:border-neutral-200/80">
+          {/* 01. Contact the Studio */}
           <section
-            className={`py-2 transition-all duration-1000 delay-150 ease-out transform ${
+            className={`transition-all duration-1000 delay-150 ease-out transform ${
               mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-black">
-                Contact the studio
-              </h2>
-              <Building2 className="w-4 h-4 text-neutral-400" />
-            </div>
+            <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-black mb-4">
+              Contact the studio
+            </h2>
 
-            {/* Clean Studio Values (No table lines or field titles) */}
-            <div className="flex flex-col space-y-3 w-full text-xs sm:text-sm">
-              <span className="font-display font-bold text-black tracking-tight">
+            <div className="flex flex-col space-y-2.5 w-full text-xs sm:text-sm">
+              <span className="font-display font-semibold text-black tracking-tight">
                 ArqNTH Designs LLP
               </span>
 
-              <p className="font-body text-xs sm:text-sm text-neutral-800 leading-snug">
+              <p className="font-body text-xs sm:text-sm text-neutral-600 leading-relaxed max-w-sm">
                 312A, Solitaire Business Hub, Balewadi High Street, Baner, Pune – 411045
               </p>
 
-              <a
-                href="tel:+917350260200"
-                className="font-mono text-xs sm:text-sm font-semibold text-black hover:text-neutral-600 transition-colors inline-flex items-center gap-2 w-fit"
-              >
-                <Phone className="w-3.5 h-3.5 text-neutral-400" />
-                <span>+91 7350260200</span>
-              </a>
+              <div className="pt-2 flex flex-col space-y-2">
+                <a
+                  href="tel:+917350260200"
+                  className="font-mono text-xs sm:text-sm text-neutral-800 hover:text-black transition-colors inline-flex items-center gap-2.5 w-fit"
+                >
+                  <Phone className="w-3.5 h-3.5 text-neutral-400" />
+                  <span>+91 7350260200</span>
+                </a>
 
-              <a
-                href="mailto:arqnthdesigns@gmail.com"
-                className="font-mono text-xs sm:text-sm font-semibold text-black hover:text-neutral-600 transition-colors inline-flex items-center gap-2 w-fit"
-              >
-                <Mail className="w-3.5 h-3.5 text-neutral-400" />
-                <span>arqnthdesigns@gmail.com</span>
-                <ArrowUpRight className="w-3 h-3 text-neutral-400" />
-              </a>
+                <a
+                  href="mailto:arqnthdesigns@gmail.com"
+                  className="font-mono text-xs sm:text-sm text-neutral-800 hover:text-black transition-colors inline-flex items-center gap-2.5 w-fit"
+                >
+                  <Mail className="w-3.5 h-3.5 text-neutral-400" />
+                  <span>arqnthdesigns@gmail.com</span>
+                  <ArrowUpRight className="w-3 h-3 text-neutral-400" />
+                </a>
 
-              <a
-                href="https://arqnthdesigns.in"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono text-xs sm:text-sm font-semibold text-black hover:text-neutral-600 transition-colors inline-flex items-center gap-2 w-fit"
-              >
-                <Globe className="w-3.5 h-3.5 text-neutral-400" />
-                <span>arqnthdesigns.in</span>
-                <ArrowUpRight className="w-3 h-3 text-neutral-400" />
-              </a>
+                <a
+                  href="https://arqnthdesigns.in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono text-xs sm:text-sm text-neutral-800 hover:text-black transition-colors inline-flex items-center gap-2.5 w-fit"
+                >
+                  <Globe className="w-3.5 h-3.5 text-neutral-400" />
+                  <span>arqnthdesigns.in</span>
+                  <ArrowUpRight className="w-3 h-3 text-neutral-400" />
+                </a>
+              </div>
             </div>
           </section>
 
-          {/* 02. Principal Contact (Compact) */}
+          {/* 02. Principal Contact */}
           <section
-            className={`pt-4 transition-all duration-1000 delay-300 ease-out transform ${
+            className={`pt-7 border-t border-neutral-200/80 transition-all duration-1000 delay-300 ease-out transform ${
               mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
-            <div className="flex items-center justify-between mb-3">
-              <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-black">
-                Nirupam Kadam
-              </h2>
-              <User className="w-4 h-4 text-neutral-400" />
-            </div>
+            <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-black mb-4">
+              Nirupam Kadam
+            </h2>
 
-            <div className="flex flex-col space-y-2.5 font-mono text-xs sm:text-sm">
+            <div className="flex flex-col space-y-2 font-mono text-xs sm:text-sm">
               <a
                 href="mailto:nirupamkadam17@gmail.com"
-                className="font-semibold text-black hover:text-neutral-600 transition-colors inline-flex items-center gap-2 w-fit"
+                className="text-neutral-800 hover:text-black transition-colors inline-flex items-center gap-2.5 w-fit"
               >
                 <Mail className="w-3.5 h-3.5 text-neutral-400" />
                 <span>nirupamkadam17@gmail.com</span>
@@ -179,7 +172,7 @@ Portfolio Link: ${careerForm.portfolioUrl}
 
               <a
                 href="tel:+917350260200"
-                className="font-semibold text-black hover:text-neutral-600 transition-colors inline-flex items-center gap-2 w-fit"
+                className="text-neutral-800 hover:text-black transition-colors inline-flex items-center gap-2.5 w-fit"
               >
                 <Phone className="w-3.5 h-3.5 text-neutral-400" />
                 <span>+91 7350260200</span>
@@ -189,7 +182,7 @@ Portfolio Link: ${careerForm.portfolioUrl}
                 href="https://www.linkedin.com/search/results/all/?keywords=Nirupam%20Kadam"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-black hover:text-neutral-600 transition-colors inline-flex items-center gap-2 w-fit"
+                className="text-neutral-800 hover:text-black transition-colors inline-flex items-center gap-2.5 w-fit"
               >
                 <Linkedin className="w-3.5 h-3.5 text-[#0077b5]" />
                 <span>Nirupam Kadam</span>
@@ -199,24 +192,22 @@ Portfolio Link: ${careerForm.portfolioUrl}
           </section>
         </div>
 
-        {/* RIGHT COLUMN: Embedded Google Map Beside Both Compact Contact Cards */}
+        {/* RIGHT COLUMN: Embedded Google Map */}
         <section
-          className={`lg:col-span-6 py-2 flex flex-col justify-between transition-all duration-1000 delay-300 ease-out transform ${
+          className={`lg:col-span-7 flex flex-col justify-between transition-all duration-1000 delay-300 ease-out transform ${
             mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-            <div>
-              <h2 className="font-display text-lg sm:text-xl font-bold tracking-tight text-black">
-                312A, Solitaire Business Hub, Baner
-              </h2>
-            </div>
+          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-4">
+            <h2 className="font-display text-lg sm:text-xl font-bold tracking-tight text-black">
+              312A, Solitaire Business Hub, Baner
+            </h2>
 
             <a
               href="https://maps.google.com/?q=Solitaire+Business+Hub+Balewadi+High+Street+Pune"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-neutral-300 bg-neutral-50 hover:bg-black hover:text-white hover:border-black transition-colors font-mono text-[11px] font-semibold tracking-wide text-black self-start sm:self-auto shrink-0"
+              className="inline-flex items-center gap-1.5 font-mono text-xs text-neutral-500 hover:text-black transition-colors self-start sm:self-auto shrink-0"
             >
               <MapPin className="w-3.5 h-3.5" />
               <span>Open map</span>
@@ -224,11 +215,11 @@ Portfolio Link: ${careerForm.portfolioUrl}
             </a>
           </div>
 
-          <div className="relative w-full flex-1 min-h-[300px] sm:min-h-[380px] lg:min-h-0 rounded-xl overflow-hidden border border-neutral-200/80 bg-neutral-100">
+          <div className="relative w-full flex-1 min-h-[320px] sm:min-h-[380px] lg:min-h-0 overflow-hidden border border-neutral-200/80 bg-neutral-100">
             <iframe
               title="ArqNTH Designs Studio — Solitaire Business Hub, Balewadi High Street, Pune"
               src="https://maps.google.com/maps?q=Solitaire%20Business%20Hub%2C%20Balewadi%20High%20Street%2C%20Baner%2C%20Pune%20411045&t=&z=15&ie=UTF8&iwloc=&output=embed"
-              className="w-full h-full border-0"
+              className="w-full h-full border-0 grayscale-[35%] hover:grayscale-0 transition-all duration-500"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen

@@ -152,7 +152,7 @@ Portfolio Link: ${careerForm.portfolioUrl}
 
           {/* 02. Principal Contact */}
           <section
-            className={`pt-7 border-t border-neutral-200/80 transition-all duration-1000 delay-300 ease-out transform ${
+            className={`pt-4 transition-all duration-1000 delay-300 ease-out transform ${
               mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
@@ -234,7 +234,7 @@ Portfolio Link: ${careerForm.portfolioUrl}
           mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
         }`}
       >
-        <div className="pt-8 md:pt-12 border-t border-neutral-200/90 w-full">
+        <div className="pt-8 md:pt-12 w-full">
           <div className="w-full mb-10 pb-6 border-b border-neutral-100">
             <div>
               <span className="font-mono italic text-xs font-normal tracking-wide text-neutral-400 block mb-2">

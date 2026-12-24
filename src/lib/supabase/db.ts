@@ -1,11 +1,18 @@
 import { Project, NewsArticle, TeamMember, CareerOpening, Enquiry } from "@/types";
 import { INITIAL_PROJECTS, INITIAL_NEWS, INITIAL_TEAM, INITIAL_CAREERS } from "@/lib/data/initialData";
-import { createServerSupabaseClient, createServiceRoleClient } from "./server";
+import { createClient } from "./server";
+
+function isSupabaseConfigured(): boolean {
+  return Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+  );
+}
 
 export async function getProjects(): Promise<Project[]> {
   try {
-    if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
-      const supabase = await createServerSupabaseClient();
+    if (isSupabaseConfigured()) {
+      const supabase = await createClient();
       const { data, error } = await supabase
         .from("projects")
         .select("*")
@@ -24,8 +31,8 @@ export async function getProjects(): Promise<Project[]> {
 
 export async function getAllProjectsAdmin(): Promise<Project[]> {
   try {
-    if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
-      const supabase = await createServerSupabaseClient();
+    if (isSupabaseConfigured()) {
+      const supabase = await createClient();
       const { data, error } = await supabase
         .from("projects")
         .select("*")
@@ -43,8 +50,8 @@ export async function getAllProjectsAdmin(): Promise<Project[]> {
 
 export async function getProjectBySlug(slug: string): Promise<Project | null> {
   try {
-    if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
-      const supabase = await createServerSupabaseClient();
+    if (isSupabaseConfigured()) {
+      const supabase = await createClient();
       const { data, error } = await supabase
         .from("projects")
         .select("*")
@@ -65,8 +72,8 @@ export async function getProjectBySlug(slug: string): Promise<Project | null> {
 
 export async function getNews(): Promise<NewsArticle[]> {
   try {
-    if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
-      const supabase = await createServerSupabaseClient();
+    if (isSupabaseConfigured()) {
+      const supabase = await createClient();
       const { data, error } = await supabase
         .from("news")
         .select("*")
@@ -85,8 +92,8 @@ export async function getNews(): Promise<NewsArticle[]> {
 
 export async function getNewsBySlug(slug: string): Promise<NewsArticle | null> {
   try {
-    if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
-      const supabase = await createServerSupabaseClient();
+    if (isSupabaseConfigured()) {
+      const supabase = await createClient();
       const { data, error } = await supabase
         .from("news")
         .select("*")
@@ -107,8 +114,8 @@ export async function getNewsBySlug(slug: string): Promise<NewsArticle | null> {
 
 export async function getTeam(): Promise<TeamMember[]> {
   try {
-    if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
-      const supabase = await createServerSupabaseClient();
+    if (isSupabaseConfigured()) {
+      const supabase = await createClient();
       const { data, error } = await supabase
         .from("team")
         .select("*")
@@ -127,8 +134,8 @@ export async function getTeam(): Promise<TeamMember[]> {
 
 export async function getCareers(): Promise<CareerOpening[]> {
   try {
-    if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
-      const supabase = await createServerSupabaseClient();
+    if (isSupabaseConfigured()) {
+      const supabase = await createClient();
       const { data, error } = await supabase
         .from("careers")
         .select("*")
@@ -147,8 +154,10 @@ export async function getCareers(): Promise<CareerOpening[]> {
 
 export async function recordEnquiry(enquiry: Enquiry): Promise<{ success: boolean; error?: string }> {
   try {
-    if (process.env.NEXT_PUBLIC_SUPABASE_URL && (process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)) {
-      const supabase = createServiceRoleClient();
+    if (isSupabaseConfigured()) {
+      // Uses the SSR server client with RLS rather than bypassing RLS with a service-role key.
+      // Public inserts rely on a restricted INSERT RLS policy on the `enquiries` table.
+      const supabase = await createClient();
       const { error } = await supabase
         .from("enquiries")
         .insert([
@@ -171,9 +180,9 @@ export async function recordEnquiry(enquiry: Enquiry): Promise<{ success: boolea
     // Simulation for dev without configured Supabase
     console.log("[DEV ENQUIRY RECORDED]:", enquiry);
     return { success: true };
-  } catch (err: any) {
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : "Failed to record inquiry";
     console.error("Enquiry submission error:", err);
-    return { success: false, error: err.message || "Failed to record inquiry" };
+    return { success: false, error: message };
   }
 }
-

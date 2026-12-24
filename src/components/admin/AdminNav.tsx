@@ -3,15 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ArqnthLogo from "@/components/ui/ArqnthLogo";
-import { 
-  LayoutDashboard, 
-  Building2, 
-  Newspaper, 
-  BookOpen, 
-  Briefcase, 
-  Inbox, 
+import {
+  LayoutDashboard,
+  Building2,
   ExternalLink,
-  LogOut 
+  LogOut,
 } from "lucide-react";
 
 export default function AdminNav() {
@@ -20,10 +16,7 @@ export default function AdminNav() {
   const links = [
     { name: "Overview", href: "/admin", icon: LayoutDashboard },
     { name: "Projects", href: "/admin/projects", icon: Building2 },
-    { name: "News & Monographs", href: "/admin/news", icon: Newspaper },
-    { name: "Studio & Team", href: "/admin/studio", icon: BookOpen },
-    { name: "Careers", href: "/admin/careers", icon: Briefcase },
-    { name: "Enquiries", href: "/admin/enquiries", icon: Inbox },
+    // Archived for now: { name: "News & Monographs", href: "/admin/news", icon: Newspaper },
   ];
 
   return (

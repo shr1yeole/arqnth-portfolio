@@ -1,13 +1,14 @@
 -- ============================================================================
 -- ArqNTH Designs LLP — Supabase PostgreSQL Schema Migration 002
--- Approved 9-Table Relational Architecture, Hardened RLS & Storage Policies
--- Safe for repeat execution (idempotent DDL, triggers, and policy resets)
+-- Upgrades 001_initial_schema.sql safely (no data loss) & creates the
+-- approved 9-table relational architecture, hardened RLS, and Storage policies.
+-- Safe for repeat execution (idempotent DDL, guards, triggers, and policies).
 -- ============================================================================
 
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 -- ============================================================================
--- 0. SHARED TRIGGER & SECURITY HELPER FUNCTIONS
+-- 0. SHARED TRIGGER FUNCTION
 -- ============================================================================
 
 CREATE OR REPLACE FUNCTION public.set_updated_at()
@@ -44,7 +45,7 @@ CREATE TRIGGER trg_admin_users_updated_at
   FOR EACH ROW
   EXECUTE FUNCTION public.set_updated_at();
 
--- Security-definer helper with fixed safe search_path and restricted execution
+-- Security-definer helper: fixed safe search_path, active-only check, restricted execute
 CREATE OR REPLACE FUNCTION public.is_admin()
 RETURNS BOOLEAN
 LANGUAGE sql
@@ -61,10 +62,10 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION public.is_admin() FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.is_admin() TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.is_admin() TO authenticated;
 
 -- ============================================================================
--- 2. PROJECTS & PROJECT DETAILS
+-- 2. PROJECTS & PROJECT DETAILS (Upgrades 001 `public.projects` safely)
 -- ============================================================================
 
 CREATE TABLE IF NOT EXISTS public.projects (
@@ -87,6 +88,16 @@ CREATE TABLE IF NOT EXISTS public.projects (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- Explicit upgrade for databases where 001_initial_schema.sql already created `projects`
+ALTER TABLE public.projects
+  ADD COLUMN IF NOT EXISTS is_featured BOOLEAN NOT NULL DEFAULT false;
+
+ALTER TABLE public.projects
+  ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ NOT NULL DEFAULT NOW();
+
+ALTER TABLE public.projects
+  ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW();
 
 CREATE INDEX IF NOT EXISTS idx_projects_published_sort
   ON public.projects (is_published, sort_order ASC, year DESC);
@@ -275,7 +286,7 @@ CREATE TRIGGER trg_career_openings_updated_at
   EXECUTE FUNCTION public.set_updated_at();
 
 -- ============================================================================
--- 9. ENQUIRIES & CAREER APPLICATIONS
+-- 9. ENQUIRIES & CAREER APPLICATIONS (Upgrades 001 `public.enquiries` safely)
 -- ============================================================================
 
 CREATE TABLE IF NOT EXISTS public.enquiries (
@@ -298,6 +309,42 @@ CREATE TABLE IF NOT EXISTS public.enquiries (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+-- Explicit upgrade for databases where 001_initial_schema.sql already created `enquiries`
+ALTER TABLE public.enquiries ADD COLUMN IF NOT EXISTS phone TEXT;
+ALTER TABLE public.enquiries ADD COLUMN IF NOT EXISTS portfolio_url TEXT;
+ALTER TABLE public.enquiries ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'new';
+ALTER TABLE public.enquiries ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW();
+
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'public.enquiries'::regclass
+      AND conname = 'enquiries_status_check'
+  ) THEN
+    ALTER TABLE public.enquiries
+      ADD CONSTRAINT enquiries_status_check CHECK (status IN ('new', 'reviewed', 'archived'));
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'public.enquiries'::regclass
+      AND conname = 'enquiries_phone_len_check'
+  ) THEN
+    ALTER TABLE public.enquiries
+      ADD CONSTRAINT enquiries_phone_len_check CHECK (phone IS NULL OR char_length(trim(phone)) <= 40);
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conrelid = 'public.enquiries'::regclass
+      AND conname = 'enquiries_portfolio_url_check'
+  ) THEN
+    ALTER TABLE public.enquiries
+      ADD CONSTRAINT enquiries_portfolio_url_check CHECK (portfolio_url IS NULL OR portfolio_url ~* '^https?://');
+  END IF;
+END $$;
+
 CREATE INDEX IF NOT EXISTS idx_enquiries_status_created
   ON public.enquiries (status, created_at DESC);
 
@@ -308,7 +355,7 @@ CREATE TRIGGER trg_enquiries_updated_at
   EXECUTE FUNCTION public.set_updated_at();
 
 -- ============================================================================
--- 10. ROW LEVEL SECURITY (RLS) POLICIES
+-- 10. ROW LEVEL SECURITY (RLS) POLICIES & LEGACY 001 POLICY CLEANUP
 -- ============================================================================
 
 ALTER TABLE public.admin_users ENABLE ROW LEVEL SECURITY;
@@ -321,7 +368,37 @@ ALTER TABLE public.team_members ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.career_openings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.enquiries ENABLE ROW LEVEL SECURITY;
 
--- 10.1 admin_users: Only self-read for authenticated admins; zero client write policies
+-- Drop legacy 001 policies on `projects` and `enquiries` so permissive rules cannot remain
+DROP POLICY IF EXISTS "Allow public read published projects" ON public.projects;
+DROP POLICY IF EXISTS "Admin full access projects" ON public.projects;
+DROP POLICY IF EXISTS "Allow public insert enquiries" ON public.enquiries;
+DROP POLICY IF EXISTS "Admin full access enquiries" ON public.enquiries;
+
+-- Lock down legacy 001 tables if they exist (`news`, `studio`, `team`, `careers`) without deleting data
+DO $$
+BEGIN
+  IF to_regclass('public.news') IS NOT NULL THEN
+    EXECUTE 'DROP POLICY IF EXISTS "Admin full access news" ON public.news';
+    EXECUTE 'CREATE POLICY "Admin full access news" ON public.news FOR ALL TO authenticated USING (public.is_admin()) WITH CHECK (public.is_admin())';
+  END IF;
+
+  IF to_regclass('public.studio') IS NOT NULL THEN
+    EXECUTE 'DROP POLICY IF EXISTS "Admin full access studio" ON public.studio';
+    EXECUTE 'CREATE POLICY "Admin full access studio" ON public.studio FOR ALL TO authenticated USING (public.is_admin()) WITH CHECK (public.is_admin())';
+  END IF;
+
+  IF to_regclass('public.team') IS NOT NULL THEN
+    EXECUTE 'DROP POLICY IF EXISTS "Admin full access team" ON public.team';
+    EXECUTE 'CREATE POLICY "Admin full access team" ON public.team FOR ALL TO authenticated USING (public.is_admin()) WITH CHECK (public.is_admin())';
+  END IF;
+
+  IF to_regclass('public.careers') IS NOT NULL THEN
+    EXECUTE 'DROP POLICY IF EXISTS "Admin full access careers" ON public.careers';
+    EXECUTE 'CREATE POLICY "Admin full access careers" ON public.careers FOR ALL TO authenticated USING (public.is_admin()) WITH CHECK (public.is_admin())';
+  END IF;
+END $$;
+
+-- 10.1 admin_users: Self-read only; zero client INSERT/UPDATE/DELETE policies
 DROP POLICY IF EXISTS "Admins can view own admin record" ON public.admin_users;
 CREATE POLICY "Admins can view own admin record"
   ON public.admin_users
@@ -464,10 +541,14 @@ CREATE POLICY "Public can submit new enquiries"
   TO anon, authenticated
   WITH CHECK (
     status = 'new'
-    AND char_length(trim(name)) > 0
+    AND char_length(trim(name)) BETWEEN 1 AND 200
+    AND char_length(trim(email)) <= 320
     AND email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$'
-    AND char_length(trim(subject)) > 0
-    AND char_length(trim(message)) > 0
+    AND (phone IS NULL OR char_length(trim(phone)) <= 40)
+    AND (portfolio_url IS NULL OR portfolio_url ~* '^https?://')
+    AND char_length(trim(subject)) BETWEEN 1 AND 300
+    AND char_length(trim(message)) BETWEEN 1 AND 5000
+    AND char_length(trim(enquiry_type)) BETWEEN 1 AND 100
   );
 
 DROP POLICY IF EXISTS "Admins can read enquiries" ON public.enquiries;
@@ -493,54 +574,72 @@ CREATE POLICY "Admins can delete enquiries"
   USING (public.is_admin());
 
 -- ============================================================================
--- 11. SUPABASE STORAGE BUCKETS & POLICIES (SEPARATE FROM DATABASE RLS)
+-- 11. SUPABASE STORAGE BUCKETS & POLICIES (PUBLIC ASSETS VS PRIVATE DRAFTS)
 -- ============================================================================
 
-INSERT INTO storage.buckets (id, name, public)
+-- Create buckets safely without overwriting existing bucket visibility on conflict
+INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 VALUES
-  ('projects', 'projects', true),
-  ('studio', 'studio', true),
-  ('news', 'news', true),
-  ('team', 'team', true)
-ON CONFLICT (id) DO UPDATE SET public = EXCLUDED.public;
+  ('projects', 'projects', true, 10485760, ARRAY['image/jpeg', 'image/png', 'image/webp', 'image/avif']),
+  ('studio', 'studio', true, 10485760, ARRAY['image/jpeg', 'image/png', 'image/webp', 'image/avif']),
+  ('news', 'news', true, 10485760, ARRAY['image/jpeg', 'image/png', 'image/webp', 'image/avif']),
+  ('team', 'team', true, 10485760, ARRAY['image/jpeg', 'image/png', 'image/webp', 'image/avif']),
+  ('drafts', 'drafts', false, 10485760, ARRAY['image/jpeg', 'image/png', 'image/webp', 'image/avif'])
+ON CONFLICT (id) DO NOTHING;
 
+-- Clean up any older storage policies before creating scoped policies
 DROP POLICY IF EXISTS "Public can view media objects" ON storage.objects;
-CREATE POLICY "Public can view media objects"
+DROP POLICY IF EXISTS "Public can view published media objects" ON storage.objects;
+DROP POLICY IF EXISTS "Admins can view draft media objects" ON storage.objects;
+DROP POLICY IF EXISTS "Admins can upload media objects" ON storage.objects;
+DROP POLICY IF EXISTS "Admins can update media objects" ON storage.objects;
+DROP POLICY IF EXISTS "Admins can delete media objects" ON storage.objects;
+
+-- Public read ONLY on published-asset buckets (never `drafts`)
+CREATE POLICY "Public can view published media objects"
   ON storage.objects
   FOR SELECT
   TO anon, authenticated
   USING (bucket_id IN ('projects', 'studio', 'news', 'team'));
 
-DROP POLICY IF EXISTS "Admins can upload media objects" ON storage.objects;
+-- Admin-only read on private `drafts` bucket
+CREATE POLICY "Admins can view draft media objects"
+  ON storage.objects
+  FOR SELECT
+  TO authenticated
+  USING (
+    bucket_id = 'drafts'
+    AND public.is_admin()
+  );
+
+-- Admin-only upload, replace, and delete across all media buckets
 CREATE POLICY "Admins can upload media objects"
   ON storage.objects
   FOR INSERT
   TO authenticated
   WITH CHECK (
-    bucket_id IN ('projects', 'studio', 'news', 'team')
+    bucket_id IN ('projects', 'studio', 'news', 'team', 'drafts')
     AND public.is_admin()
   );
 
-DROP POLICY IF EXISTS "Admins can update media objects" ON storage.objects;
 CREATE POLICY "Admins can update media objects"
   ON storage.objects
   FOR UPDATE
   TO authenticated
   USING (
-    bucket_id IN ('projects', 'studio', 'news', 'team')
+    bucket_id IN ('projects', 'studio', 'news', 'team', 'drafts')
     AND public.is_admin()
   )
   WITH CHECK (
-    bucket_id IN ('projects', 'studio', 'news', 'team')
+    bucket_id IN ('projects', 'studio', 'news', 'team', 'drafts')
     AND public.is_admin()
   );
 
-DROP POLICY IF EXISTS "Admins can delete media objects" ON storage.objects;
 CREATE POLICY "Admins can delete media objects"
   ON storage.objects
   FOR DELETE
   TO authenticated
   USING (
-    bucket_id IN ('projects', 'studio', 'news', 'team')
+    bucket_id IN ('projects', 'studio', 'news', 'team', 'drafts')
     AND public.is_admin()
   );

@@ -19,11 +19,16 @@ export interface Project {
     [key: string]: string | undefined;
   };
   cover_image: string;
+  cover_preview_url?: string;
   gallery_images: {
+    id?: string;
     url: string;
+    preview_url?: string;
+    alt_text?: string;
     title?: string;
     caption?: string;
     specimen_ref?: string;
+    sort_order?: number;
   }[];
   additional_content?: {
     concept_title?: string;
@@ -43,6 +48,7 @@ export interface Project {
     }[];
   };
   sort_order: number;
+  is_featured?: boolean;
   is_published: boolean;
   created_at?: string;
   updated_at?: string;

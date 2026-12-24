@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import ArqnthLogo from "@/components/ui/ArqnthLogo";
+import { createClient } from "@/lib/supabase/client";
 import {
   Building2,
   ExternalLink,
@@ -11,11 +13,25 @@ import {
 
 export default function AdminNav() {
   const pathname = usePathname();
+  const router = useRouter();
+  const [signingOut, setSigningOut] = useState(false);
 
   const links = [
     { name: "Projects", href: "/admin/projects", icon: Building2 },
     // Archived for now: { name: "News & Monographs", href: "/admin/news", icon: Newspaper },
   ];
+
+  const handleSignOut = async () => {
+    setSigningOut(true);
+    try {
+      const supabase = createClient();
+      await supabase.auth.signOut();
+      await fetch("/api/admin/logout", { method: "POST" });
+    } finally {
+      router.push("/admin/login");
+      router.refresh();
+    }
+  };
 
   return (
     <aside className="w-full md:w-64 bg-charcoal text-canvas p-6 flex flex-col justify-between min-h-screen border-r border-border-hairline/20">
@@ -38,11 +54,10 @@ export default function AdminNav() {
               <Link
                 key={link.name}
                 href={link.href}
-                className={`flex items-center gap-3 px-3.5 py-2.5 transition-colors ${
-                  active
+                className={`flex items-center gap-3 px-3.5 py-2.5 transition-colors ${active
                     ? "bg-canvas text-charcoal font-medium"
                     : "text-canvas/70 hover:text-canvas hover:bg-canvas/10"
-                }`}
+                  }`}
               >
                 <Icon size={15} />
                 <span>{link.name}</span>
@@ -62,15 +77,16 @@ export default function AdminNav() {
           <ExternalLink size={14} />
           <span>View Public Site</span>
         </Link>
-        <Link
-          href="/admin/login"
-          className="flex items-center gap-2 text-canvas/40 hover:text-error transition-colors text-xs"
+        <button
+          type="button"
+          onClick={handleSignOut}
+          disabled={signingOut}
+          className="flex items-center gap-2 text-canvas/40 hover:text-error transition-colors text-xs cursor-pointer disabled:opacity-50"
         >
           <LogOut size={14} />
-          <span>Exit / Sign Out</span>
-        </Link>
+          <span>{signingOut ? "Signing Out..." : "Exit / Sign Out"}</span>
+        </button>
       </div>
     </aside>
   );
 }
-

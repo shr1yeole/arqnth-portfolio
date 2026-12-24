@@ -8,6 +8,8 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
+export const dynamic = "force-dynamic";
+
 export async function generateStaticParams() {
   const projects = await getProjects();
   return projects.map((p) => ({
@@ -148,7 +150,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             >
               <Image
                 src={plate.url}
-                alt={plate.title || `${project.title} image ${idx + 1}`}
+                alt={plate.alt_text || plate.title || `${project.title} image ${idx + 1}`}
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 50vw, 33vw"

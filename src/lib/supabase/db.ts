@@ -1,6 +1,7 @@
 import { Project, NewsArticle, TeamMember, CareerOpening, Enquiry } from "@/types";
 import { INITIAL_PROJECTS, INITIAL_NEWS, INITIAL_TEAM, INITIAL_CAREERS } from "@/lib/data/initialData";
 import { createClient } from "./server";
+import { resolveAdminPreviewUrl } from "./storage-helpers";
 
 function isSupabaseConfigured(): boolean {
   return Boolean(
@@ -9,18 +10,85 @@ function isSupabaseConfigured(): boolean {
   );
 }
 
+interface GalleryPlateRow {
+  id?: string;
+  image_url: string;
+  alt_text?: string | null;
+  title?: string | null;
+  caption?: string | null;
+  specimen_ref?: string | null;
+  sort_order?: number;
+}
+
+function mapProjectRow(row: Record<string, unknown>): Project {
+  const plates = Array.isArray(row.project_gallery_images)
+    ? [...(row.project_gallery_images as GalleryPlateRow[])]
+        .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
+        .map((g, idx) => ({
+          id: g.id,
+          url: g.image_url,
+          alt_text: g.alt_text ?? undefined,
+          title: g.title ?? undefined,
+          caption: g.caption ?? undefined,
+          specimen_ref: g.specimen_ref ?? undefined,
+          sort_order: g.sort_order ?? idx,
+        }))
+    : [];
+
+  return {
+    id: String(row.id),
+    title: String(row.title),
+    slug: String(row.slug),
+    location: String(row.location),
+    project_type: String(row.project_type),
+    year: Number(row.year),
+    area: (row.area as string | null) ?? undefined,
+    short_description: (row.short_description as string | null) ?? undefined,
+    description: String(row.description),
+    design_approach: (row.design_approach as string | null) ?? undefined,
+    credits: (row.credits as Project["credits"]) ?? undefined,
+    cover_image: String(row.cover_image),
+    gallery_images: plates,
+    additional_content: (row.additional_content as Project["additional_content"]) ?? undefined,
+    sort_order: Number(row.sort_order ?? 0),
+    is_featured: Boolean(row.is_featured),
+    is_published: Boolean(row.is_published),
+    created_at: (row.created_at as string | undefined) ?? undefined,
+    updated_at: (row.updated_at as string | undefined) ?? undefined,
+  };
+}
+
+function mapNewsRow(row: Record<string, unknown>): NewsArticle {
+  return {
+    id: String(row.id),
+    title: String(row.title),
+    slug: String(row.slug),
+    summary: String(row.summary),
+    content: String(row.content),
+    cover_image: String(row.cover_image),
+    published_at: String(row.published_at_label ?? row.published_at ?? ""),
+    category: (row.category as string | null) ?? undefined,
+    read_time: (row.read_time as string | null) ?? undefined,
+    citation_ref: (row.citation_ref as string | null) ?? undefined,
+    is_featured: Boolean(row.is_featured),
+    is_published: Boolean(row.is_published),
+    created_at: (row.created_at as string | undefined) ?? undefined,
+    updated_at: (row.updated_at as string | undefined) ?? undefined,
+  };
+}
+
 export async function getProjects(): Promise<Project[]> {
   try {
     if (isSupabaseConfigured()) {
       const supabase = await createClient();
       const { data, error } = await supabase
         .from("projects")
-        .select("*")
+        .select("*, project_gallery_images(image_url, alt_text, title, caption, specimen_ref, sort_order)")
         .eq("is_published", true)
         .order("sort_order", { ascending: true });
 
       if (!error && data && data.length > 0) {
-        return data as Project[];
+        return data.map((row) => mapProjectRow(row as Record<string, unknown>));
       }
     }
   } catch (err) {
@@ -30,22 +98,32 @@ export async function getProjects(): Promise<Project[]> {
 }
 
 export async function getAllProjectsAdmin(): Promise<Project[]> {
-  try {
-    if (isSupabaseConfigured()) {
-      const supabase = await createClient();
-      const { data, error } = await supabase
-        .from("projects")
-        .select("*")
-        .order("sort_order", { ascending: true });
-
-      if (!error && data && data.length > 0) {
-        return data as Project[];
-      }
-    }
-  } catch (err) {
-    console.warn("Supabase fetch all projects error:", err);
+  if (!isSupabaseConfigured()) {
+    return INITIAL_PROJECTS;
   }
-  return INITIAL_PROJECTS;
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("projects")
+    .select("*, project_gallery_images(id, image_url, alt_text, title, caption, specimen_ref, sort_order)")
+    .order("sort_order", { ascending: true });
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  const mapped = (data ?? []).map((row) => mapProjectRow(row as Record<string, unknown>));
+  return Promise.all(
+    mapped.map(async (project) => ({
+      ...project,
+      cover_preview_url: await resolveAdminPreviewUrl(supabase, project.cover_image),
+      gallery_images: await Promise.all(
+        project.gallery_images.map(async (g) => ({
+          ...g,
+          preview_url: await resolveAdminPreviewUrl(supabase, g.url),
+        }))
+      ),
+    }))
+  );
 }
 
 export async function getProjectBySlug(slug: string): Promise<Project | null> {
@@ -54,13 +132,13 @@ export async function getProjectBySlug(slug: string): Promise<Project | null> {
       const supabase = await createClient();
       const { data, error } = await supabase
         .from("projects")
-        .select("*")
+        .select("*, project_gallery_images(image_url, alt_text, title, caption, specimen_ref, sort_order)")
         .eq("slug", slug)
         .eq("is_published", true)
         .single();
 
       if (!error && data) {
-        return data as Project;
+        return mapProjectRow(data as Record<string, unknown>);
       }
     }
   } catch (err) {
@@ -75,13 +153,13 @@ export async function getNews(): Promise<NewsArticle[]> {
     if (isSupabaseConfigured()) {
       const supabase = await createClient();
       const { data, error } = await supabase
-        .from("news")
+        .from("news_articles")
         .select("*")
         .eq("is_published", true)
         .order("created_at", { ascending: false });
 
       if (!error && data && data.length > 0) {
-        return data as NewsArticle[];
+        return data.map((row) => mapNewsRow(row as Record<string, unknown>));
       }
     }
   } catch (err) {
@@ -90,19 +168,35 @@ export async function getNews(): Promise<NewsArticle[]> {
   return INITIAL_NEWS.filter((n) => n.is_published);
 }
 
+export async function getAllNewsAdmin(): Promise<NewsArticle[]> {
+  if (!isSupabaseConfigured()) {
+    return INITIAL_NEWS;
+  }
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("news_articles")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    throw new Error(error.message);
+  }
+  return (data ?? []).map((row) => mapNewsRow(row as Record<string, unknown>));
+}
+
 export async function getNewsBySlug(slug: string): Promise<NewsArticle | null> {
   try {
     if (isSupabaseConfigured()) {
       const supabase = await createClient();
       const { data, error } = await supabase
-        .from("news")
+        .from("news_articles")
         .select("*")
         .eq("slug", slug)
         .eq("is_published", true)
         .single();
 
       if (!error && data) {
-        return data as NewsArticle;
+        return mapNewsRow(data as Record<string, unknown>);
       }
     }
   } catch (err) {
@@ -117,7 +211,7 @@ export async function getTeam(): Promise<TeamMember[]> {
     if (isSupabaseConfigured()) {
       const supabase = await createClient();
       const { data, error } = await supabase
-        .from("team")
+        .from("team_members")
         .select("*")
         .eq("is_published", true)
         .order("sort_order", { ascending: true });
@@ -137,10 +231,11 @@ export async function getCareers(): Promise<CareerOpening[]> {
     if (isSupabaseConfigured()) {
       const supabase = await createClient();
       const { data, error } = await supabase
-        .from("careers")
+        .from("career_openings")
         .select("*")
+        .eq("is_published", true)
         .eq("is_open", true)
-        .order("created_at", { ascending: false });
+        .order("sort_order", { ascending: true });
 
       if (!error && data && data.length > 0) {
         return data as CareerOpening[];

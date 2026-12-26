@@ -111,3 +111,39 @@ export interface Enquiry {
   updated_at?: string;
 }
 
+export interface StudioImageItem {
+  id: string;
+  studio_id: string;
+  image_url: string;
+  preview_url?: string;
+  alt_text: string;
+  band: 1 | 2;
+  grid_class: string | null;
+  sort_order: number;
+  is_published: boolean;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export type CareerApplicationStatus =
+  | "new"
+  | "reviewing"
+  | "shortlisted"
+  | "rejected"
+  | "hired";
+
+export interface CareerApplication {
+  id: string;
+  applicant_name: string;
+  email: string;
+  phone?: string | null;
+  position?: string | null;
+  portfolio_url: string;
+  resume_path?: string | null;
+  cover_letter?: string | null;
+  admin_notes?: string | null;
+  status: CareerApplicationStatus;
+  created_at: string;
+  updated_at?: string;
+}
+

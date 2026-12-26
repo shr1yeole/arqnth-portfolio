@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireAdminApi } from "@/lib/supabase/admin-auth";
 import {
+  type ManagedBucket,
   parseStorageLocation,
   promoteDraftImageToProjects,
   removeStorageLocations,
@@ -220,7 +221,7 @@ export async function DELETE(
 
     // Clean up associated Storage objects after DB delete succeeds
     if (existing) {
-      const locs: Array<{ bucket: "projects" | "drafts"; path: string }> = [];
+      const locs: Array<{ bucket: ManagedBucket; path: string }> = [];
       const coverLoc = parseStorageLocation(String(existing.cover_image ?? ""));
       if (coverLoc) locs.push(coverLoc);
 

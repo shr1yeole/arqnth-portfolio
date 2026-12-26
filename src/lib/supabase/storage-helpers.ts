@@ -9,18 +9,27 @@ const MIME_BY_EXT: Record<string, string> = {
   avif: "image/avif",
 };
 
+export type ManagedBucket = "projects" | "studio" | "drafts" | "career-applications";
+
 /**
  * Extracts `{ bucket, path }` from either:
- * - A stored draft ref (`"drafts/projects/123-uuid.jpg"`), OR
+ * - A stored draft ref (`"drafts/projects/123-uuid.jpg"` or `"drafts/studio/..."`), OR
  * - A Supabase Storage public URL (`.../storage/v1/object/public/<bucket>/<path>`).
  */
 export function parseStorageLocation(
   value: string
-): { bucket: "projects" | "drafts"; path: string } | null {
+): { bucket: ManagedBucket; path: string } | null {
   if (!value) return null;
 
   if (value.startsWith("drafts/")) {
     return { bucket: "drafts", path: value.slice("drafts/".length) };
+  }
+
+  if (value.startsWith("career-applications/")) {
+    return {
+      bucket: "career-applications",
+      path: value.slice("career-applications/".length),
+    };
   }
 
   const publicMarker = "/storage/v1/object/public/";
@@ -31,8 +40,8 @@ export function parseStorageLocation(
     if (slash > 0) {
       const bucket = rest.slice(0, slash);
       const path = rest.slice(slash + 1).split("?")[0];
-      if (bucket === "projects" && path) {
-        return { bucket: "projects", path };
+      if ((bucket === "projects" || bucket === "studio") && path) {
+        return { bucket, path };
       }
     }
   }
@@ -59,13 +68,14 @@ export async function resolveAdminPreviewUrl(
 }
 
 /**
- * Transfers a private `drafts/...` image into the public `projects` bucket
- * when publishing a project. Returns `{ publicUrl, oldDraftPath }` so the caller
- * can update DB records BEFORE deleting the old draft file.
+ * Transfers a private `drafts/...` image into a target public bucket (`projects` or `studio`)
+ * when publishing. Returns `{ url, oldDraftPath }` so the caller updates DB records
+ * BEFORE deleting the old draft file.
  */
-export async function promoteDraftImageToProjects(
+export async function promoteDraftImageToBucket(
   supabase: SupabaseClient,
-  imageRef: string
+  imageRef: string,
+  targetBucket: "projects" | "studio"
 ): Promise<{ url: string; oldDraftPath: string | null }> {
   if (!imageRef.startsWith("drafts/")) {
     return { url: imageRef, oldDraftPath: null };
@@ -84,37 +94,46 @@ export async function promoteDraftImageToProjects(
 
   const ext = (draftPath.split(".").pop() || "jpg").toLowerCase();
   const contentType = blob.type || MIME_BY_EXT[ext] || "image/jpeg";
-  const publicPath = `projects/${Date.now()}-${crypto.randomUUID()}.${ext}`;
+  const publicPath = `${targetBucket}/${Date.now()}-${crypto.randomUUID()}.${ext}`;
   const buffer = Buffer.from(await blob.arrayBuffer());
 
   const { error: uploadError } = await supabase.storage
-    .from("projects")
+    .from(targetBucket)
     .upload(publicPath, buffer, {
       contentType,
       upsert: false,
     });
 
   if (uploadError) {
-    throw new Error(`Failed to promote image to public bucket: ${uploadError.message}`);
+    throw new Error(`Failed to promote image to ${targetBucket} bucket: ${uploadError.message}`);
   }
 
   const {
     data: { publicUrl },
-  } = supabase.storage.from("projects").getPublicUrl(publicPath);
+  } = supabase.storage.from(targetBucket).getPublicUrl(publicPath);
 
   return { url: publicUrl, oldDraftPath: draftPath };
 }
 
+export async function promoteDraftImageToProjects(
+  supabase: SupabaseClient,
+  imageRef: string
+) {
+  return promoteDraftImageToBucket(supabase, imageRef, "projects");
+}
+
 /**
- * Safely deletes a list of Storage objects from `drafts` or `projects`.
+ * Safely deletes a list of Storage objects from managed buckets.
  */
 export async function removeStorageLocations(
   supabase: SupabaseClient,
-  locations: Array<{ bucket: "projects" | "drafts"; path: string }>
+  locations: Array<{ bucket: ManagedBucket; path: string }>
 ) {
-  const byBucket: Record<"projects" | "drafts", string[]> = {
+  const byBucket: Record<ManagedBucket, string[]> = {
     projects: [],
+    studio: [],
     drafts: [],
+    "career-applications": [],
   };
 
   for (const loc of locations) {
@@ -123,10 +142,9 @@ export async function removeStorageLocations(
     }
   }
 
-  if (byBucket.drafts.length > 0) {
-    await supabase.storage.from("drafts").remove(byBucket.drafts);
-  }
-  if (byBucket.projects.length > 0) {
-    await supabase.storage.from("projects").remove(byBucket.projects);
+  for (const bucket of Object.keys(byBucket) as ManagedBucket[]) {
+    if (byBucket[bucket].length > 0) {
+      await supabase.storage.from(bucket).remove(byBucket[bucket]);
+    }
   }
 }

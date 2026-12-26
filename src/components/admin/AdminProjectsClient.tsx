@@ -92,6 +92,7 @@ export default function AdminProjectsClient({
   const [modalOpen, setModalOpen] = useState(false);
   const [form, setForm] = useState<ProjectFormState>(() => emptyForm(initialProjects.length + 1));
   const [saving, setSaving] = useState(false);
+  const [importing, setImporting] = useState(false);
   const [uploadingCover, setUploadingCover] = useState(false);
   const [uploadingGallery, setUploadingGallery] = useState(false);
   const [statusMsg, setStatusMsg] = useState<{ type: "success" | "error"; text: string } | null>(
@@ -422,14 +423,80 @@ export default function AdminProjectsClient({
           </h1>
         </div>
 
-        <button
-          type="button"
-          onClick={openCreate}
-          className="inline-flex items-center gap-2 px-4 py-2.5 bg-charcoal text-canvas hover:bg-graphite transition-colors font-label-caps text-label-caps uppercase tracking-widest text-xs cursor-pointer"
-        >
-          <Plus size={14} />
-          <span>Add New Monograph</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-3">
+          {projects.length < 10 && (
+            <button
+              type="button"
+              disabled={importing}
+              onClick={async () => {
+                setImporting(true);
+                setStatusMsg(null);
+                try {
+                  const res = await fetch("/api/admin/projects/import-seed", { method: "POST" });
+                  const data = await res.json();
+                  if (!res.ok) {
+                    setStatusMsg({ type: "error", text: data.error || "Import failed." });
+                    return;
+                  }
+                  const mapped: Project[] = (data.projects ?? []).map((row: Record<string, unknown>) => ({
+                    id: String(row.id),
+                    title: String(row.title),
+                    slug: String(row.slug),
+                    location: String(row.location),
+                    project_type: String(row.project_type),
+                    year: Number(row.year),
+                    area: (row.area as string | null) ?? undefined,
+                    short_description: (row.short_description as string | null) ?? undefined,
+                    description: String(row.description),
+                    design_approach: (row.design_approach as string | null) ?? undefined,
+                    credits: (row.credits as Project["credits"]) ?? undefined,
+                    cover_image: String(row.cover_image),
+                    cover_preview_url: String(row.cover_image),
+                    gallery_images: Array.isArray(row.project_gallery_images)
+                      ? [...(row.project_gallery_images as Array<Record<string, unknown>>)]
+                          .sort((a, b) => Number(a.sort_order ?? 0) - Number(b.sort_order ?? 0))
+                          .map((g, idx) => ({
+                            id: g.id as string | undefined,
+                            url: String(g.image_url),
+                            preview_url: String(g.image_url),
+                            alt_text: (g.alt_text as string | null) ?? undefined,
+                            title: (g.title as string | null) ?? undefined,
+                            caption: (g.caption as string | null) ?? undefined,
+                            specimen_ref: (g.specimen_ref as string | null) ?? undefined,
+                            sort_order: Number(g.sort_order ?? idx),
+                          }))
+                      : [],
+                    additional_content: (row.additional_content as Project["additional_content"]) ?? undefined,
+                    sort_order: Number(row.sort_order ?? 0),
+                    is_featured: Boolean(row.is_featured),
+                    is_published: Boolean(row.is_published),
+                  }));
+                  setProjects(mapped);
+                  setStatusMsg({
+                    type: "success",
+                    text: `Imported ${data.createdCount} project(s) and ${data.galleryInsertedCount} gallery plate(s) (${data.skippedCount} already existed).`,
+                  });
+                  router.refresh();
+                } catch {
+                  setStatusMsg({ type: "error", text: "Failed to import existing projects." });
+                } finally {
+                  setImporting(false);
+                }
+              }}
+              className="inline-flex items-center gap-2 px-4 py-2.5 border border-charcoal bg-canvas text-charcoal hover:bg-surface-alt transition-colors font-label-caps text-label-caps uppercase tracking-widest text-xs cursor-pointer disabled:opacity-50"
+            >
+              <span>{importing ? "Importing..." : "Import 10 Public Projects"}</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={openCreate}
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-charcoal text-canvas hover:bg-graphite transition-colors font-label-caps text-label-caps uppercase tracking-widest text-xs cursor-pointer"
+          >
+            <Plus size={14} />
+            <span>Add New Monograph</span>
+          </button>
+        </div>
       </div>
 
       {/* Search & Sort Controls */}

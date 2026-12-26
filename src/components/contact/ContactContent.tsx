@@ -38,22 +38,13 @@ export default function ContactContent() {
     setCareerError("");
 
     try {
-      const subject = `Join Our Team Application — ${careerForm.fullName}`;
-      const fullMessage = `
-Applicant Name: ${careerForm.fullName}
-Email ID: ${careerForm.email}
-Portfolio Link: ${careerForm.portfolioUrl}
-      `.trim();
-
-      const res = await fetch("/api/enquiries", {
+      const res = await fetch("/api/career-applications", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: careerForm.fullName,
+          applicant_name: careerForm.fullName,
           email: careerForm.email,
-          subject,
-          message: fullMessage,
-          enquiry_type: "Career & Collaboration",
+          portfolio_url: careerForm.portfolioUrl,
         }),
       });
 

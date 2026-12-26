@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import StudioContent from "@/components/studio/StudioContent";
+import { getPublishedStudioImages } from "@/lib/supabase/db";
 
 export const metadata: Metadata = {
   title: "Studio — Architectural Practice & Spatial Monograph",
@@ -7,10 +8,14 @@ export const metadata: Metadata = {
     "An architectural monograph practice cultivating radical spatial discipline, monolithic thermal mass, and timeless modern silence across the Indian subcontinent.",
 };
 
-export default function StudioPage() {
+export const dynamic = "force-dynamic";
+
+export default async function StudioPage() {
+  const studioImages = await getPublishedStudioImages();
+
   return (
     <main className="w-full min-h-screen bg-white">
-      <StudioContent />
+      <StudioContent studioImages={studioImages} />
     </main>
   );
 }

@@ -1,5 +1,6 @@
-import { Project, NewsArticle, TeamMember, CareerOpening, Enquiry } from "@/types";
+import { Project, NewsArticle, TeamMember, CareerOpening, Enquiry, StudioImageItem } from "@/types";
 import { INITIAL_PROJECTS, INITIAL_NEWS, INITIAL_TEAM, INITIAL_CAREERS } from "@/lib/data/initialData";
+import { INITIAL_STUDIO_IMAGES } from "@/lib/data/studioSeed";
 import { createClient } from "./server";
 import { resolveAdminPreviewUrl } from "./storage-helpers";
 
@@ -283,4 +284,54 @@ export async function recordEnquiry(enquiry: Enquiry): Promise<{ success: boolea
     console.error("Enquiry submission error:", err);
     return { success: false, error: message };
   }
+}
+
+export async function getPublishedStudioImages(): Promise<StudioImageItem[]> {
+  try {
+    if (isSupabaseConfigured()) {
+      const supabase = await createClient();
+      const { data, error } = await supabase
+        .from("studio_images")
+        .select("*")
+        .eq("is_published", true)
+        .order("band", { ascending: true })
+        .order("sort_order", { ascending: true });
+
+      if (!error && data && data.length > 0) {
+        return data as StudioImageItem[];
+      }
+    }
+  } catch (err) {
+    console.warn("Supabase fetch studio_images error, fallback to seed:", err);
+  }
+
+  return INITIAL_STUDIO_IMAGES.map((img, idx) => ({
+    id: `seed-studio-${idx + 1}`,
+    studio_id: "seed-studio",
+    ...img,
+  }));
+}
+
+export async function getAllStudioImagesAdmin(): Promise<StudioImageItem[]> {
+  if (!isSupabaseConfigured()) {
+    return [];
+  }
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("studio_images")
+    .select("*")
+    .order("band", { ascending: true })
+    .order("sort_order", { ascending: true });
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  const rows = (data ?? []) as StudioImageItem[];
+  return Promise.all(
+    rows.map(async (item) => ({
+      ...item,
+      preview_url: await resolveAdminPreviewUrl(supabase, item.image_url),
+    }))
+  );
 }

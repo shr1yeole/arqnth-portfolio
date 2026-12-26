@@ -2,86 +2,26 @@
 
 import Image from "next/image";
 import Header from "@/components/layout/Header";
+import type { StudioImageItem } from "@/types";
+import { INITIAL_STUDIO_IMAGES } from "@/lib/data/studioSeed";
 
-const STUDIO_GRID_BAND_1 = [
-  {
-    src: "/images/studio/studio-10.jpg",
-    alt: "ArqNTH Designs — Studio Collaborative Table & Glass Partitions",
-    gridClass: "md:col-start-1 md:col-span-5 md:row-start-1 md:row-span-4",
-    sizes: "(max-width: 768px) 50vw, 42vw",
-  },
-  {
-    src: "/images/studio/studio-07.jpg",
-    alt: "ArqNTH Designs — Terracotta Brick Signature Wall",
-    gridClass: "md:col-start-6 md:col-span-4 md:row-start-1 md:row-span-3",
-    sizes: "(max-width: 768px) 50vw, 34vw",
-  },
-  {
-    src: "/images/studio/studio-11.jpg",
-    alt: "ArqNTH Designs — Curated Models & Sculptures Display",
-    gridClass: "md:col-start-10 md:col-span-3 md:row-start-1 md:row-span-3",
-    sizes: "(max-width: 768px) 50vw, 25vw",
-  },
-  {
-    src: "/images/studio/studio-02.jpg",
-    alt: "ArqNTH Designs — Conference & Critique Room",
-    gridClass: "md:col-start-1 md:col-span-5 md:row-start-5 md:row-span-2",
-    sizes: "(max-width: 768px) 50vw, 42vw",
-  },
-  {
-    src: "/images/studio/studio-03.jpg",
-    alt: "ArqNTH Designs — Window Counter & Pendant Lighting",
-    gridClass: "md:col-start-6 md:col-span-3 md:row-start-4 md:row-span-3",
-    sizes: "(max-width: 768px) 50vw, 25vw",
-  },
-  {
-    src: "/images/studio/studio-06.jpg",
-    alt: "ArqNTH Designs — Glass Partition & Timber Column",
-    gridClass: "md:col-start-9 md:col-span-4 md:row-start-4 md:row-span-3",
-    sizes: "(max-width: 768px) 50vw, 34vw",
-  },
-];
+interface StudioContentProps {
+  studioImages?: StudioImageItem[];
+}
 
-const STUDIO_GRID_BAND_2 = [
-  {
-    src: "/images/studio/studio-09.jpg",
-    alt: "ArqNTH Designs — Studio Meeting Room & Terracotta Wall",
-    gridClass: "md:col-start-1 md:col-span-5 md:row-start-1 md:row-span-4",
-    sizes: "(max-width: 768px) 50vw, 42vw",
-  },
-  {
-    src: "/images/studio/studio-08.jpg",
-    alt: "ArqNTH Designs — Architectural Photography Gallery Wall",
-    gridClass: "md:col-start-6 md:col-span-4 md:row-start-1 md:row-span-3",
-    sizes: "(max-width: 768px) 50vw, 34vw",
-  },
-  {
-    src: "/images/studio/studio-04.jpg",
-    alt: "ArqNTH Designs — Principal Architect Cabin",
-    gridClass: "md:col-start-10 md:col-span-3 md:row-start-1 md:row-span-3",
-    sizes: "(max-width: 768px) 50vw, 25vw",
-  },
-  {
-    src: "/images/studio/studio-05.jpg",
-    alt: "ArqNTH Designs — Principal Desk & City Skyline View",
-    gridClass: "md:col-start-1 md:col-span-5 md:row-start-5 md:row-span-2",
-    sizes: "(max-width: 768px) 50vw, 42vw",
-  },
-  {
-    src: "/images/studio/studio-01.jpg",
-    alt: "ArqNTH Designs — Studio Artwork & Planter Detail",
-    gridClass: "md:col-start-6 md:col-span-3 md:row-start-4 md:row-span-3",
-    sizes: "(max-width: 768px) 50vw, 25vw",
-  },
-  {
-    src: "/images/studio/studio-12.jpg",
-    alt: "ArqNTH Designs — Studio Entry & Presentation Screen",
-    gridClass: "md:col-start-9 md:col-span-4 md:row-start-4 md:row-span-3",
-    sizes: "(max-width: 768px) 50vw, 34vw",
-  },
-];
+export default function StudioContent({ studioImages }: StudioContentProps) {
+  const activeImages =
+    studioImages && studioImages.length > 0
+      ? studioImages
+      : INITIAL_STUDIO_IMAGES.map((img, idx) => ({
+        id: `seed-${idx + 1}`,
+        studio_id: "seed",
+        ...img,
+      }));
 
-export default function StudioContent() {
+  const band1Images = activeImages.filter((img) => img.band === 1);
+  const band2Images = activeImages.filter((img) => img.band === 2);
+
   return (
     <div className="relative w-full min-h-screen bg-white">
       <Header transparentInitially={true} />
@@ -117,40 +57,44 @@ export default function StudioContent() {
         </p>
       </section>
 
-      {/* 3. Full-Screen Asymmetrical Studio Photo Grids (12 Real Studio Images) */}
-      <section className="w-full h-[100dvh] grid grid-cols-2 grid-rows-3 md:grid-cols-12 md:grid-rows-6 gap-1.5 sm:gap-2 p-1.5 sm:p-2 pb-0 bg-white">
-        {STUDIO_GRID_BAND_1.map((img) => (
-          <div
-            key={img.src}
-            className={`relative w-full h-full overflow-hidden bg-neutral-100 ${img.gridClass}`}
-          >
-            <Image
-              src={img.src}
-              alt={img.alt}
-              fill
-              className="object-cover"
-              sizes={img.sizes}
-            />
-          </div>
-        ))}
-      </section>
+      {/* 3. Full-Screen Asymmetrical Studio Photo Grids */}
+      {band1Images.length > 0 && (
+        <section className="w-full h-[100dvh] grid grid-cols-2 grid-rows-3 md:grid-cols-12 md:grid-rows-6 gap-1.5 sm:gap-2 p-1.5 sm:p-2 pb-0 bg-white">
+          {band1Images.map((img) => (
+            <div
+              key={img.id}
+              className={`relative w-full h-full overflow-hidden bg-neutral-100 ${img.grid_class ?? ""}`}
+            >
+              <Image
+                src={img.image_url}
+                alt={img.alt_text}
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 50vw, 38vw"
+              />
+            </div>
+          ))}
+        </section>
+      )}
 
-      <section className="w-full h-[100dvh] grid grid-cols-2 grid-rows-3 md:grid-cols-12 md:grid-rows-6 gap-1.5 sm:gap-2 p-1.5 sm:p-2 bg-white">
-        {STUDIO_GRID_BAND_2.map((img) => (
-          <div
-            key={img.src}
-            className={`relative w-full h-full overflow-hidden bg-neutral-100 ${img.gridClass}`}
-          >
-            <Image
-              src={img.src}
-              alt={img.alt}
-              fill
-              className="object-cover"
-              sizes={img.sizes}
-            />
-          </div>
-        ))}
-      </section>
+      {band2Images.length > 0 && (
+        <section className="w-full h-[100dvh] grid grid-cols-2 grid-rows-3 md:grid-cols-12 md:grid-rows-6 gap-1.5 sm:gap-2 p-1.5 sm:p-2 bg-white">
+          {band2Images.map((img) => (
+            <div
+              key={img.id}
+              className={`relative w-full h-full overflow-hidden bg-neutral-100 ${img.grid_class ?? ""}`}
+            >
+              <Image
+                src={img.image_url}
+                alt={img.alt_text}
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 50vw, 38vw"
+              />
+            </div>
+          ))}
+        </section>
+      )}
     </div>
   );
 }

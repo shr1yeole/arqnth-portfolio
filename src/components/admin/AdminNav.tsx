@@ -7,6 +7,8 @@ import ArqnthLogo from "@/components/ui/ArqnthLogo";
 import { createClient } from "@/lib/supabase/client";
 import {
   Building2,
+  Images,
+  FileText,
   ExternalLink,
   LogOut,
 } from "lucide-react";
@@ -18,7 +20,8 @@ export default function AdminNav() {
 
   const links = [
     { name: "Projects", href: "/admin/projects", icon: Building2 },
-    // Archived for now: { name: "News & Monographs", href: "/admin/news", icon: Newspaper },
+    { name: "Studio Images", href: "/admin/studio", icon: Images },
+    { name: "Career Applications", href: "/admin/career-applications", icon: FileText },
   ];
 
   const handleSignOut = async () => {

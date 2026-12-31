@@ -1,16 +1,26 @@
 import AdminNav from "@/components/admin/AdminNav";
 import AdminStudioClient from "@/components/admin/AdminStudioClient";
 import { requireAdminOrRedirect } from "@/lib/supabase/admin-auth";
-import { getAllStudioImagesAdmin } from "@/lib/supabase/db";
-import type { StudioImageItem } from "@/types";
+import {
+  DEFAULT_STUDIO_INFO,
+  getAllStudioImagesAdmin,
+  getStudioInfoAdmin,
+} from "@/lib/supabase/db";
+import type { StudioImageItem, StudioInfo } from "@/types";
 
 export default async function AdminStudioPage() {
   await requireAdminOrRedirect();
 
   let images: StudioImageItem[] = [];
+  let studioInfo: StudioInfo = DEFAULT_STUDIO_INFO;
   let initialError: string | null = null;
   try {
-    images = await getAllStudioImagesAdmin();
+    const [loadedImages, loadedInfo] = await Promise.all([
+      getAllStudioImagesAdmin(),
+      getStudioInfoAdmin(),
+    ]);
+    images = loadedImages;
+    studioInfo = loadedInfo;
   } catch (err: unknown) {
     initialError =
       err instanceof Error ? err.message : "Failed to load studio images from Supabase.";
@@ -21,7 +31,11 @@ export default async function AdminStudioPage() {
       <AdminNav />
 
       <main className="flex-1 p-6 md:p-12 overflow-y-auto">
-        <AdminStudioClient initialImages={images} initialError={initialError} />
+        <AdminStudioClient
+          initialImages={images}
+          initialStudioInfo={studioInfo}
+          initialError={initialError}
+        />
       </main>
     </div>
   );

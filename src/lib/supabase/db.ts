@@ -1,4 +1,4 @@
-import { Project, NewsArticle, TeamMember, CareerOpening, Enquiry, StudioImageItem } from "@/types";
+import { Project, NewsArticle, TeamMember, CareerOpening, Enquiry, StudioImageItem, StudioInfo } from "@/types";
 import { INITIAL_PROJECTS, INITIAL_NEWS, INITIAL_TEAM, INITIAL_CAREERS } from "@/lib/data/initialData";
 import { INITIAL_STUDIO_IMAGES } from "@/lib/data/studioSeed";
 import { createClient } from "./server";
@@ -334,4 +334,60 @@ export async function getAllStudioImagesAdmin(): Promise<StudioImageItem[]> {
       preview_url: await resolveAdminPreviewUrl(supabase, item.image_url),
     }))
   );
+}
+
+export const DEFAULT_STUDIO_INFO: StudioInfo = {
+  id: "seed-studio-info",
+  eyebrow: "About the Studio",
+  headline: "Architecture Beyond Boundaries",
+  description:
+    "ArqNTH Designs is an architecture and urban design practice founded by Nirupam Kadam. The studio explores the relationship between the built environment, architecture, landscape, infrastructure, and the city, creating thoughtful spaces that respond to people and their surroundings.",
+  hero_image_url: "/images/studio/studio-hero.jpg",
+  is_published: true,
+};
+
+export async function getPublishedStudioInfo(): Promise<StudioInfo> {
+  try {
+    if (isSupabaseConfigured()) {
+      const supabase = await createClient();
+      const { data, error } = await supabase
+        .from("studio_info")
+        .select("id, eyebrow, headline, description, hero_image_url, is_published")
+        .eq("is_published", true)
+        .limit(1)
+        .maybeSingle();
+
+      if (!error && data) {
+        return data as StudioInfo;
+      }
+    }
+  } catch (err) {
+    console.warn("Supabase fetch studio_info error, fallback to default:", err);
+  }
+  return DEFAULT_STUDIO_INFO;
+}
+
+export async function getStudioInfoAdmin(): Promise<StudioInfo> {
+  if (!isSupabaseConfigured()) {
+    return DEFAULT_STUDIO_INFO;
+  }
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("studio_info")
+    .select("id, eyebrow, headline, description, hero_image_url, is_published")
+    .limit(1)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  if (!data) {
+    return DEFAULT_STUDIO_INFO;
+  }
+
+  return {
+    ...(data as StudioInfo),
+    hero_preview_url: await resolveAdminPreviewUrl(supabase, String(data.hero_image_url)),
+  };
 }

@@ -4,14 +4,16 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { ChevronDown } from "lucide-react";
 import ArqnthLogo from "@/components/ui/ArqnthLogo";
 import StudioContent from "@/components/studio/StudioContent";
-import type { StudioImageItem } from "@/types";
+import type { StudioImageItem, StudioInfo } from "@/types";
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
 export default function HomeExperience({
   studioImages,
+  studioInfo,
 }: {
   studioImages?: StudioImageItem[];
+  studioInfo?: StudioInfo;
 }) {
   const [splashDone, setSplashDone] = useState(false);
 
@@ -223,7 +225,7 @@ export default function HomeExperience({
             : "fixed inset-0 z-30 w-full h-screen overflow-hidden bg-white"
         }
       >
-        <StudioContent studioImages={studioImages} />
+        <StudioContent studioImages={studioImages} studioInfo={studioInfo} />
       </div>
     </div>
   );

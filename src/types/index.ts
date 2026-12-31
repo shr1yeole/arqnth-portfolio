@@ -111,6 +111,16 @@ export interface Enquiry {
   updated_at?: string;
 }
 
+export interface StudioInfo {
+  id: string;
+  eyebrow?: string | null;
+  headline: string;
+  description: string;
+  hero_image_url: string;
+  hero_preview_url?: string;
+  is_published: boolean;
+}
+
 export interface StudioImageItem {
   id: string;
   studio_id: string;

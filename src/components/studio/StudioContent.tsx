@@ -2,22 +2,30 @@
 
 import Image from "next/image";
 import Header from "@/components/layout/Header";
-import type { StudioImageItem } from "@/types";
+import type { StudioImageItem, StudioInfo } from "@/types";
 import { INITIAL_STUDIO_IMAGES } from "@/lib/data/studioSeed";
 
 interface StudioContentProps {
   studioImages?: StudioImageItem[];
+  studioInfo?: StudioInfo;
 }
 
-export default function StudioContent({ studioImages }: StudioContentProps) {
+export default function StudioContent({ studioImages, studioInfo }: StudioContentProps) {
+  const heroImage = studioInfo?.hero_image_url || "/images/studio/studio-hero.jpg";
+  const eyebrow = studioInfo?.eyebrow ?? "About the Studio";
+  const headline = studioInfo?.headline || "Architecture Beyond Boundaries";
+  const description =
+    studioInfo?.description ||
+    "ArqNTH Designs is an architecture and urban design practice founded by Nirupam Kadam. The studio explores the relationship between the built environment, architecture, landscape, infrastructure, and the city, creating thoughtful spaces that respond to people and their surroundings.";
+
   const activeImages =
     studioImages && studioImages.length > 0
       ? studioImages
       : INITIAL_STUDIO_IMAGES.map((img, idx) => ({
-        id: `seed-${idx + 1}`,
-        studio_id: "seed",
-        ...img,
-      }));
+          id: `seed-${idx + 1}`,
+          studio_id: "seed",
+          ...img,
+        }));
 
   const band1Images = activeImages.filter((img) => img.band === 1);
   const band2Images = activeImages.filter((img) => img.band === 2);
@@ -31,8 +39,8 @@ export default function StudioContent({ studioImages }: StudioContentProps) {
         <div className="h-[60px] sm:h-[74px] md:h-[86px] shrink-0" aria-hidden="true" />
         <section className="relative w-full max-w-[1920px] mx-auto aspect-[16/9] overflow-hidden">
           <Image
-            src="/images/studio/studio-hero.jpg"
-            alt="ArqNTH Designs — Studio Architecture"
+            src={heroImage}
+            alt={headline}
             fill
             priority
             className="object-cover"
@@ -43,17 +51,16 @@ export default function StudioContent({ studioImages }: StudioContentProps) {
 
       {/* 2. Headline & Description About Studio */}
       <section className="w-full max-w-5xl mx-auto px-5 sm:px-8 md:px-16 py-16 sm:py-20 md:py-28">
-        <span className="font-mono italic text-[11px] sm:text-xs uppercase tracking-[0.22em] text-neutral-500 block mb-3">
-          About the Studio
-        </span>
+        {eyebrow && (
+          <span className="font-mono italic text-[11px] sm:text-xs uppercase tracking-[0.22em] text-neutral-500 block mb-3">
+            {eyebrow}
+          </span>
+        )}
         <h1 className="font-headline text-3xl sm:text-4xl md:text-5xl font-bold text-charcoal tracking-tight mb-6 sm:mb-8">
-          Architecture Beyond Boundaries
+          {headline}
         </h1>
         <p className="font-body text-sm sm:text-base md:text-lg text-on-surface-variant font-normal leading-relaxed max-w-3xl">
-          ArqNTH Designs is an architecture and urban design practice founded by Nirupam Kadam.
-          The studio explores the relationship between the built environment, architecture,
-          landscape, infrastructure, and the city, creating thoughtful spaces that respond to
-          people and their surroundings.
+          {description}
         </p>
       </section>
 

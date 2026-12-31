@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
-import { StudioImageItem } from "@/types";
+import { StudioImageItem, StudioInfo } from "@/types";
 import {
   Plus,
   Edit3,
@@ -17,6 +17,7 @@ import {
 
 interface AdminStudioClientProps {
   initialImages: StudioImageItem[];
+  initialStudioInfo: StudioInfo;
   initialError?: string | null;
 }
 
@@ -52,10 +53,20 @@ const emptyStudioForm = (nextOrder: number): StudioFormState => ({
 
 export default function AdminStudioClient({
   initialImages,
+  initialStudioInfo,
   initialError = null,
 }: AdminStudioClientProps) {
   const router = useRouter();
   const [images, setImages] = useState<StudioImageItem[]>(initialImages);
+  const [heroForm, setHeroForm] = useState({
+    eyebrow: initialStudioInfo.eyebrow ?? "About the Studio",
+    headline: initialStudioInfo.headline,
+    description: initialStudioInfo.description,
+    hero_image_url: initialStudioInfo.hero_image_url,
+    hero_preview_url: initialStudioInfo.hero_preview_url ?? initialStudioInfo.hero_image_url,
+  });
+  const [savingHero, setSavingHero] = useState(false);
+  const [uploadingHero, setUploadingHero] = useState(false);
   const [bandFilter, setBandFilter] = useState<"all" | 1 | 2>("all");
   const [modalOpen, setModalOpen] = useState(false);
   const [form, setForm] = useState<StudioFormState>(() => emptyStudioForm(initialImages.length + 1));
@@ -256,6 +267,77 @@ export default function AdminStudioClient({
     }
   };
 
+  const handleHeroUpload = async (file: File) => {
+    setUploadingHero(true);
+    setStatusMsg(null);
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      fd.append("bucket", "studio");
+      fd.append("isPublished", "true");
+
+      const res = await fetch("/api/admin/media", { method: "POST", body: fd });
+      const data = await res.json();
+      if (!res.ok) {
+        setStatusMsg({ type: "error", text: data.error || "Hero upload failed." });
+        return;
+      }
+      setHeroForm((prev) => ({
+        ...prev,
+        hero_image_url: data.url,
+        hero_preview_url: data.previewUrl,
+      }));
+      setStatusMsg({
+        type: "success",
+        text: "Primary Studio image uploaded. Click 'Save Studio Hero & Text' to apply.",
+      });
+    } catch {
+      setStatusMsg({ type: "error", text: "Primary image upload failed." });
+    } finally {
+      setUploadingHero(false);
+    }
+  };
+
+  const handleSaveHero = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSavingHero(true);
+    setStatusMsg(null);
+    try {
+      const res = await fetch("/api/admin/studio/info", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          eyebrow: heroForm.eyebrow,
+          headline: heroForm.headline,
+          description: heroForm.description,
+          hero_image_url: heroForm.hero_image_url,
+          is_published: true,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setStatusMsg({ type: "error", text: data.error || "Failed to save Studio hero & text." });
+        return;
+      }
+      setHeroForm({
+        eyebrow: data.studioInfo.eyebrow ?? "",
+        headline: data.studioInfo.headline,
+        description: data.studioInfo.description,
+        hero_image_url: data.studioInfo.hero_image_url,
+        hero_preview_url: data.studioInfo.hero_preview_url ?? data.studioInfo.hero_image_url,
+      });
+      setStatusMsg({
+        type: "success",
+        text: "Studio primary image and page text updated.",
+      });
+      router.refresh();
+    } catch {
+      setStatusMsg({ type: "error", text: "Network error while saving Studio hero & text." });
+    } finally {
+      setSavingHero(false);
+    }
+  };
+
   return (
     <>
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-8 mb-6 border-b border-border-hairline">
@@ -289,6 +371,116 @@ export default function AdminStudioClient({
           </button>
         </div>
       </div>
+
+      {/* Primary Hero Image & Studio Text Editor */}
+      <form
+        onSubmit={handleSaveHero}
+        className="mb-8 p-6 bg-canvas border border-border-hairline space-y-5"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-border-hairline">
+          <div>
+            <span className="font-label-caps text-[0.625rem] uppercase tracking-[0.2em] text-muted block">
+              Main Studio Page Header
+            </span>
+            <h2 className="font-headline text-xl text-charcoal">
+              Primary Hero Image &amp; Studio Text
+            </h2>
+          </div>
+          <button
+            type="submit"
+            disabled={savingHero || uploadingHero}
+            className="px-4 py-2 bg-charcoal text-canvas hover:bg-graphite text-xs font-label-caps uppercase tracking-wider cursor-pointer disabled:opacity-50 self-start sm:self-auto"
+          >
+            {savingHero ? "Saving..." : "Save Studio Hero & Text"}
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="lg:col-span-5 space-y-3">
+            <label className="block font-label-caps text-[0.625rem] uppercase tracking-wider text-muted">
+              Primary Image (16:9 / 1920×1080)
+            </label>
+            {heroForm.hero_preview_url && !heroForm.hero_preview_url.startsWith("drafts/") && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={heroForm.hero_preview_url}
+                alt={heroForm.headline}
+                className="w-full aspect-[16/9] object-cover border border-border-hairline bg-neutral-100"
+              />
+            )}
+            <div className="flex gap-2">
+              <input
+                type="text"
+                required
+                value={heroForm.hero_image_url}
+                onChange={(e) =>
+                  setHeroForm({
+                    ...heroForm,
+                    hero_image_url: e.target.value,
+                    hero_preview_url: e.target.value,
+                  })
+                }
+                className="flex-1 px-3 py-2 border border-border-hairline bg-background text-xs"
+              />
+              <label className="inline-flex items-center gap-1.5 px-3 py-2 bg-charcoal text-canvas text-xs font-label-caps uppercase tracking-wider cursor-pointer shrink-0">
+                <Upload size={13} />
+                <span>{uploadingHero ? "Uploading..." : "Replace"}</span>
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp,image/avif"
+                  className="hidden"
+                  disabled={uploadingHero}
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) handleHeroUpload(file);
+                  }}
+                />
+              </label>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 space-y-4">
+            <div>
+              <label className="block font-label-caps text-[0.625rem] uppercase tracking-wider text-muted mb-1">
+                Eyebrow Label
+              </label>
+              <input
+                type="text"
+                value={heroForm.eyebrow}
+                onChange={(e) => setHeroForm({ ...heroForm, eyebrow: e.target.value })}
+                placeholder="About the Studio"
+                className="w-full px-3 py-2 border border-border-hairline bg-background text-sm"
+              />
+            </div>
+
+            <div>
+              <label className="block font-label-caps text-[0.625rem] uppercase tracking-wider text-muted mb-1">
+                Headline *
+              </label>
+              <input
+                type="text"
+                required
+                value={heroForm.headline}
+                onChange={(e) => setHeroForm({ ...heroForm, headline: e.target.value })}
+                className="w-full px-3 py-2 border border-border-hairline bg-background text-sm"
+              />
+            </div>
+
+            <div>
+              <label className="block font-label-caps text-[0.625rem] uppercase tracking-wider text-muted mb-1">
+                Studio Description *
+              </label>
+              <textarea
+                required
+                rows={4}
+                value={heroForm.description}
+                onChange={(e) => setHeroForm({ ...heroForm, description: e.target.value })}
+                className="w-full px-3 py-2 border border-border-hairline bg-background text-sm"
+              />
+            </div>
+          </div>
+        </div>
+      </form>
 
       {/* Band Filter */}
       <div className="flex items-center gap-2 mb-6">

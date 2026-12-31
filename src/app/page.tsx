@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import HomeExperience from "@/components/home/HomeExperience";
-import { getPublishedStudioImages } from "@/lib/supabase/db";
+import { getPublishedStudioImages, getPublishedStudioInfo } from "@/lib/supabase/db";
 
 export const metadata: Metadata = {
   title: "Architecture as a Dialogue Between Light, Mass, & Stillness",
@@ -11,11 +11,14 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const studioImages = await getPublishedStudioImages();
+  const [studioImages, studioInfo] = await Promise.all([
+    getPublishedStudioImages(),
+    getPublishedStudioInfo(),
+  ]);
 
   return (
     <main className="w-full min-h-screen bg-white">
-      <HomeExperience studioImages={studioImages} />
+      <HomeExperience studioImages={studioImages} studioInfo={studioInfo} />
     </main>
   );
 }
